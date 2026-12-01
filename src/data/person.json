@@ -67,6 +67,14 @@
       "url": "https://bharath-blazecode.github.io/work/luna/",
       "description": "A Raspberry Pi robot with vision, voice and wireless control, built as a shared university project with Zhirui Lu. Barry's part is offline voice commands that start and stop its existing line-following routine.",
       "contributor": { "@id": "https://bharath-blazecode.github.io/#person" }
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://bharath-blazecode.github.io/work/speedq/#work",
+      "name": "SpeedQ",
+      "url": "https://bharath-blazecode.github.io/work/speedq/",
+      "description": "A customer-support triage prototype built by a team of five in two days at the Westpac Innovation and Coding Competition 2026. An independent team entry, not a Westpac product, and the team was not shortlisted. Barry built the officer dashboard and the Protocol Database and designed the case flow with Amanraj Dhillon, whose rule-based engine ranks the cases.",
+      "contributor": { "@id": "https://bharath-blazecode.github.io/#person" }
     }
   ]
 }

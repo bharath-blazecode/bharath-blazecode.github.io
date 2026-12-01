@@ -194,9 +194,10 @@ async function commonChecks(page, label, theme) {
       }
     }
 
-    // LUNA, Scoreboard and 404.
+    // LUNA, SpeedQ, Scoreboard and 404.
     const pages = [
       { name: 'LUNA', url: '/work/luna/', text: [/Zhirui/, /vendor routine/, /Shared university project/] },
+      { name: 'SpeedQ', url: '/work/speedq/', text: [/The team was not shortlisted/, /not a Westpac product/, /All banking actions are simulated/, /Amanraj Dhillon/] },
       { name: 'Scoreboard', url: '/work/competitions/', text: [/Alan Nguyen/, /Akira Hasuo/, /Every placement here is a team result/, /Certificate of participation/, /used AI tools as a guide/, /not a claim to have solved everything unaided/] },
       { name: '404', url: '/nowhere', text: [/Nothing is filed at this address/] }
     ];
@@ -223,6 +224,9 @@ async function commonChecks(page, label, theme) {
     const luna = fs.readFileSync(path.join(site.dir, 'work/luna/index.html'), 'utf8');
     assert.match(luna, /Zhirui/);
     assert.match(luna, /vendor routine/);
+    const speedq = fs.readFileSync(path.join(site.dir, 'work/speedq/index.html'), 'utf8');
+    assert.match(speedq, /There is no measured effect on call times, fraud losses or waiting/);
+    assert.doesNotMatch(speedq, /\b(won|winner|winning|placed|first place|runner-up)\b/i, 'SpeedQ claims no competition result');
     const board = fs.readFileSync(path.join(site.dir, 'work/competitions/index.html'), 'utf8');
     assert.deepEqual([...board.matchAll(/<section class="spine event" id="([a-z]+)"/g)].map(match => match[1]), ['downtime', 'byteme', 'csaw', 'holmes', 'hackathon', 'cimctf'], 'event order');
     assert.deepEqual([...board.matchAll(/<p class="event-result"><b>([^<]+)<\/b><span>([^<]+)<\/span>/g)].map(match => `${match[1]} | ${match[2]}`), [
@@ -240,17 +244,17 @@ async function commonChecks(page, label, theme) {
     const evidence = [...board.matchAll(/<img\b[^>]*>/g)].length;
     assert.equal(evidence, 4, 'every evidence image stays on the Scoreboard');
 
-    // Writing rules for all five pages and their own styles and scripts.
+    // Writing rules for all six pages and their own styles and scripts.
     const written = checkWriting(site.dir);
-    const mine = /^(work\/homelab\/|work\/classquest\/|work\/luna\/|work\/competitions\/|404\.html)/;
-    assert.deepEqual(written.errors.filter(line => mine.test(line)), [], 'banned characters in the five pages');
-    assert.deepEqual(written.warnings.filter(line => mine.test(line)), [], 'banned words in the five pages');
+    const mine = /^(work\/homelab\/|work\/classquest\/|work\/luna\/|work\/speedq\/|work\/competitions\/|404\.html)/;
+    assert.deepEqual(written.errors.filter(line => mine.test(line)), [], 'banned characters in the six pages');
+    assert.deepEqual(written.warnings.filter(line => mine.test(line)), [], 'banned words in the six pages');
     const banned = /[\u2014\u2013\u2015\u00B7\u2022\u2026\u2190-\u21FF\u2713-\u2718\u2705\u274C\u00D7\u2260\u00E9\u{1F000}-\u{1FAFF}]/u;
     for (const file of ['css/case.css', 'css/homelab.css', 'css/classquest.css', 'css/competitions.css', 'js/homelab.js', 'js/classquest.js']) {
       assert.doesNotMatch(fs.readFileSync(path.join(root, file), 'utf8'), banned, `${file}: banned character`);
     }
 
-    console.log('PASS: home lab notebook, diagram, investigation, themes, widths, keyboard, reduced motion, loop limits, no-JavaScript, print and accessibility; LUNA, Scoreboard and 404 content, overflow, accessibility and writing rules.');
+    console.log('PASS: home lab notebook, diagram, investigation, themes, widths, keyboard, reduced motion, loop limits, no-JavaScript, print and accessibility; LUNA, SpeedQ, Scoreboard and 404 content, overflow, accessibility and writing rules.');
   } finally {
     if (browser) await browser.close();
     site.stop();
