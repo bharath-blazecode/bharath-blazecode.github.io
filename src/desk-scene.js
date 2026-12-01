@@ -121,6 +121,18 @@ export function createDeskScene(canvas, { onSelect, onHover, onFailure, onReady,
   lens.rotation.z = Math.PI / 2;
   for (const z of [-.12, .12]) { const eye = cylinder(robot, '#f2f3ee', .07, .06, [.47, TOP + .36, z], 14); eye.rotation.z = Math.PI / 2; }
 
+  // Desk phone: SpeedQ. A support line, with the handset resting in its cradle and one line lit.
+  const phone = object('speedq', -2.02, -1.12, [0, 1.05, .15], .24);
+  box(phone, '#72816d', [.82, .18, .62], [0, TOP + .09, 0]);
+  box(phone, '#53614e', [.68, .05, .48], [0, TOP + .17, .04]);
+  for (let row = 0; row < 3; row++) for (let col = 0; col < 3; col++) {
+    box(phone, '#f2f3ee', [.12, .04, .09], [-.18 + col * .18, TOP + .21, -.06 + row * .13]);
+  }
+  box(phone, '#dce64e', [.46, .05, .09], [0, TOP + .21, .24]);
+  for (const x of [-.29, .29]) box(phone, '#53614e', [.12, .12, .48], [x, TOP + .24, -.02]);
+  box(phone, '#1c241d', [.74, .12, .18], [0, TOP + .37, -.02]);
+  for (const x of [-.31, .31]) box(phone, '#1c241d', [.17, .2, .23], [x, TOP + .39, -.02]);
+
   // A mug and a chess pawn, for the person at the desk.
   const mug = object(null, 2.2, .45, .6);
   cylinder(mug, '#f2f3ee', .17, .34, [0, TOP + .17, 0]);

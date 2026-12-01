@@ -10,7 +10,7 @@ export const tree = {
 This is a small simulated shell. It reads static text and nothing else.
 
 about/        who I am, education, tools
-work/         homelab, classquest, luna, competitions
+work/         homelab, classquest, luna, speedq, competitions
 experience/   paid work, placements, club roles
 research/     the question I am working on. No results yet
 contact/      email and links
@@ -84,6 +84,23 @@ and repair, support for Flask command routing, PID tuning after Zhirui's first
 implementation, documentation.
 Zhirui Lu: Flask control workflow, ball tracking, initial PID implementation.
 Final integration was shared. The vendor line-following routine is not mine.`
+    },
+    speedq: {
+      'README.md': `SpeedQ. A bank support queue ranked by harm and account evidence.
+Built by Team Astars, five QUT students, in two days at the Westpac
+Innovation and Coding Competition 2026. Submitted 17 November 2026.
+An independent team entry, not a Westpac product. The team was not shortlisted.
+Python, FastAPI, SQLite, plain HTML, CSS and JavaScript.
+Six synthetic customers. All banking actions are simulated. No money moves.`,
+      'my-part.txt': `Mine: the officer dashboard, the Protocol Database, and the case flow
+designed with Amanraj Dhillon on the whiteboard.
+  the ranked queue, with the reason behind every point on screen
+  draft-only actions an officer approves, modifies or takes over
+  explicit pickup, so two officers never hold the same case
+  care insights computed from saved cases
+Amanraj Dhillon built the rule-based ranking engine. Karan Rooprai wrote the
+backend and the first console. Agamvir Bal connected the live assistant.
+Responsibilities are not inferred from commit counts.`
     },
     competitions: {
       'README.md': `Five CTFs and a hackathon, 2026. Every placement is a team result.
@@ -174,7 +191,7 @@ UtcTime="2026-11-12 03:14:09.551" EventID=3 Computer=win11-lab Image="C:\\Window
 export const links = {
   '': '',
   about: '#about', work: '#work', research: 'research/', contact: '#contact', experience: '#experience',
-  'work/homelab': 'work/homelab/', 'work/classquest': 'work/classquest/', 'work/luna': 'work/luna/',
+  'work/homelab': 'work/homelab/', 'work/classquest': 'work/classquest/', 'work/luna': 'work/luna/', 'work/speedq': 'work/speedq/',
   'work/competitions': 'work/competitions/', logs: 'work/homelab/#example',
   'resume.pdf': 'resume/Barry_Sampath_Resume.pdf',
   'experience/sciencegears.txt': '#experience-sciencegears', 'experience/tech.txt': '#experience-tech',
