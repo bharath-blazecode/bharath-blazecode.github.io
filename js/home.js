@@ -187,6 +187,9 @@
         onLayout(anchors) {
           for (const [key, tag] of tags) {
             const spot = anchors[key];
+            // A tag whose object is missing from the scene, after a cached or half-updated
+            // bundle, would otherwise sit untransformed in the corner of the desk.
+            tag.style.opacity = spot ? '' : '0';
             if (spot) tag.style.transform = `translate(${Math.round(spot[0] + 10)}px, ${Math.round(spot[1] - 14)}px)`;
           }
           desk.classList.add('has-tags');
