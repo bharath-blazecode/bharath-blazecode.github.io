@@ -84,8 +84,9 @@
 .desk.has-tags .desk-tag { opacity: .92; }
 .desk.has-tags .desk-tag.is-active { opacity: 1; background: var(--marker); }
 
-/* Project folders. Two sheets sit behind each folder and fan out on hover or focus. */
-.folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.6vw, 40px); margin-top: clamp(118px, 11vw, 156px); perspective: 1600px; }
+/* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
+   The row gap leaves room for a wrapped folder's tab and fanned sheets. */
+.folders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(20px, 2.6vw, 40px); row-gap: clamp(172px, 17.5vw, 248px); margin-top: clamp(118px, 11vw, 156px); perspective: 1600px; }
 .folder { position: relative; display: flex; }
 .folder-sheets { position: absolute; inset: 0 12px auto; height: 0; }
 .sheet { position: absolute; bottom: -64px; overflow: hidden; border: 1px solid #c3c9bb; border-radius: 3px; background: #fbfbf7; color: #1d231c; box-shadow: 0 10px 18px -12px #0007; transition: transform .5s var(--ease); }
@@ -303,7 +304,7 @@ html:not(.js) [data-chess-start] { display: none; }
 
 @media print {
   .desk, .folder-sheets, .responder { display: none !important; }
-  .folders { margin-top: 40px; }
+  .folders { margin-top: 40px; row-gap: 40px; }
   details > * { display: block !important; }
   .experience-path, .experience-empty, .experience-detail-head { display: none !important; }
   .role-list[hidden], .role-list > details.role[hidden] { display: block !important; }

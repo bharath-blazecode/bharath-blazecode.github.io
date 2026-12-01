@@ -13,6 +13,7 @@ The website carries the professional story and project detail. This README is fo
 - [ITDR Home Lab](https://bharath-blazecode.github.io/work/homelab/)
 - [ClassQuest](https://bharath-blazecode.github.io/work/classquest/)
 - [LUNA](https://bharath-blazecode.github.io/work/luna/)
+- [SpeedQ](https://bharath-blazecode.github.io/work/speedq/)
 - [Scoreboard: CTFs and hackathon results](https://bharath-blazecode.github.io/work/competitions/)
 - [AI Cyber Risk Assessment Research](https://bharath-blazecode.github.io/research/)
 
@@ -39,14 +40,14 @@ node node_modules/playwright/cli.js install chromium
 npm run test:all
 ```
 
-`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:desk`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the three case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
+`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:desk`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the four case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
 
 ## How the site is put together
 
 Pages live in `src/pages` and share one layout, header and footer from `src/partials`. `tools/build.cjs` renders them into `dist/`. Each page starts with a short block that names its title, description, stylesheets and scripts. The build inlines the CSS for each page, so the first paint needs one request, and writes a Content-Security-Policy with hashes for the inline theme script and styles. Navigation is edited in one place, `src/partials/header.html`.
 
 ```text
-src/pages/                  the seven pages: home, research, 404 and work/*
+src/pages/                  the eight pages: home, research, 404 and work/*
 src/partials/               layout, header, footer and the research explainer
 src/data/                   JSON-LD for the homepage and the research page
 src/desk-scene.js           source for the 3D desk (bundled with Three.js into assets/desk/)
@@ -113,6 +114,7 @@ Repository changes should preserve the distinction between completed work, share
 - ClassQuest was built by a five-person team, and the People's Choice Award belongs to the team. My individual contribution is supported by the ten linked pull requests.
 - ClassQuest PR #12 separated client filenames from server-generated storage names and bounded the application read. Its four added test cases are linked at the merged patch's commit; the existing compatibility test was retained. It did not add malware scanning, parser isolation, upstream request limits or comprehensive upload protection. The page explains historical evidence and does not claim to rerun the team's application tests.
 - LUNA is shared work with Zhirui Lu. Individual, shared and vendor contributions should remain attributed.
+- SpeedQ was built by Team Astars, five students, in two days at the Westpac Innovation & Coding Competition 2026 and submitted on 17 November 2026. It is an independent team entry, not a Westpac product, and the team was not shortlisted; nothing may suggest a placement. The prototype runs on synthetic customers with simulated banking actions, so do not claim measured call times, fraud detection, wait reductions or compliance with any framework. The rule-based ranking engine is Amanraj Dhillon's work, the backend and first console are Karan Rooprai's and the live assistant is Agamvir Bal's; my part is the officer dashboard, the Protocol Database and the case flow designed with Amanraj. The seven backend suites and 103 browser checks are verification facts from the 19 November 2026 cleanup, not impact.
 - DissentKit is presented as an early experiment without a claim of independently established effectiveness.
 - The VRES research placement began in November 2026. The description reflects the owner's update: exploring AI assessment against ASD Essentials and helping evaluate its trustworthiness with QUT and Flame Tree Cyber. The work is in progress; do not describe its aims as established results or claim an unpublished acceptance rate.
 - Competition results are team results (Team SushiShield for the CTFs; the ClassQuest team for the hackathon), and the notes on the Scoreboard page describe my own work in the first person. ByteMe CTF is a participation certificate with no placement, and nothing may suggest one. Do not describe any event as unaided, solo or fully completed: the Holmes certificate records eight of 111 challenges, and the TryHackMe tabletop score (86% across 15 decisions) is not an overall event score. The "How I worked" note is deliberately general ("AI tools as a guide on some events"); keep it accurate if events are added. Event dates were checked against the organisers' pages (CSAW, TryHackMe, Hack The Box) and the certificates (Holmes, ByteMe) on 29 October 2026. `npm test` pins every result line, so a changed figure fails until it is re-checked against its source.

@@ -1,0 +1,171 @@
+<!--page
+title: SpeedQ | Barry Sampath
+description: A support queue that ranks bank cases by harm and account evidence, shows the reason behind every point and leaves the decision with the officer. A five-person team project built in two days at the Westpac Innovation and Coding Competition 2026.
+css: base case
+scripts: site
+preload: archivo-variable.woff2 source-serif-italic.woff2
+ogImage: projects/speedq-dashboard.jpg
+ogImageAlt: The SpeedQ officer dashboard with a ranked case queue and the reasons behind the top case
+-->
+<main id="main">
+
+<header class="case-head shell">
+  <p class="label crumb"><a href="../../#work">Selected work</a> <span aria-hidden="true">/</span> SpeedQ</p>
+  <h1><span class="h1-mark">SpeedQ</span></h1>
+  <div class="case-top">
+    <div>
+      <p class="case-dek">A bank support queue that ranks by harm and account evidence, shows the reason behind every point, and still leaves the decision with the officer.</p>
+      <p class="case-summary">Built by Team Astars, five QUT students, in two days at the Westpac Innovation &amp; Coding Competition 2026 and submitted on 17 November 2026. An independent team entry, not a Westpac product. The team was not shortlisted.</p>
+    </div>
+    <dl class="facts" aria-label="Project facts">
+      <div><dt class="label">Kind</dt><dd>Team project, two-day competition hosted at QUT</dd></div>
+      <div><dt class="label">My part</dt><dd>I built the <span class="mark">officer dashboard</span> and the Protocol Database, and designed the case flow with Amanraj Dhillon.</dd></div>
+      <div><dt class="label">With</dt><dd>Agamvir Bal, Aishwarya Naidu, Amanraj Dhillon and Karan Rooprai. Amanraj built the ranking engine, Karan the backend and first console, Agamvir the live assistant.</dd></div>
+      <div><dt class="label">How I worked</dt><dd>Hands-on, with AI tools as a guide in places, as the repository history shows. The team records that responsibilities are not inferred from commit counts.</dd></div>
+      <div><dt class="label">Status</dt><dd>Submitted prototype on synthetic data<small>All banking actions are simulated. No money moves.</small></dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="case-section" id="context" aria-labelledby="context-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="num" aria-hidden="true">01</span><span class="label">Context</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="context-title">A queue that cannot tell <em>urgent from routine</em></h2>
+      <p>The competition asked how AI could change the way customers deal with their bank. We picked a narrow problem: a question about a replacement card and an active scam can sit in the same queue in arrival order, and the officer who picks up either one starts from nothing.</p>
+      <p>SpeedQ has three parts. Clario, the assistant, takes the customer&rsquo;s story once and turns it into a service card the customer reviews and confirms. Prorio, a rule-based engine, scores the confirmed card and drafts a response. The officer dashboard puts the ranked queue and its reasons in front of a person, who makes every decision.</p>
+      <p>Amanraj Dhillon and I worked the case flow out on a whiteboard on the first day, arguing route by route until each one made sense: what an assistant can answer on its own, what has to protect the customer first, and what happens when someone simply asks for a person. I then built the officer side of it. Amanraj built Prorio. Karan Rooprai wrote the backend and the first console, and Agamvir Bal connected the live voice and chat.</p>
+      <p>The prototype runs on six synthetic customers and simulated actions. There is no measured effect on call times, fraud losses or waiting, and none is claimed. These are demonstrated workflows.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="built" aria-labelledby="built-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="num" aria-hidden="true">02</span><span class="label">What I built</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="built-title">The screen an officer <em>opens first</em></h2>
+      <p class="lede">The question I designed around was not how to rank a case. It was what a busy officer needs to see in the first few seconds, and what can wait.</p>
+      <p>The dashboard opens on one line, &ldquo;a clear view of who needs you next&rdquo;, and a queue ranked by need. Each row carries the customer, the issue in plain words, the band with its score and how long the person has been waiting. Opening a case shows why it sits where it does before it shows anything else.</p>
+
+      <dl class="spec stage reveal">
+        <div><dt>Queue</dt><dd>Ranked by need, with search, a priority filter and tabs for all cases, urgent care, waiting and mine</dd></div>
+        <div><dt>Reasons</dt><dd>Every point shown with the rule that added it, above the case detail</dd></div>
+        <div><dt>Actions</dt><dd>Proposed steps stay drafts until an officer approves, modifies or takes over</dd></div>
+        <div><dt>Ownership</dt><dd>Explicit pickup, stale writes rejected, each decision tied to a named officer</dd></div>
+        <div><dt>Built with</dt><dd>Python, FastAPI, SQLite, and plain HTML, CSS and JavaScript served by the backend</dd></div>
+      </dl>
+
+      <figure class="shot reveal">
+        <img src="../../assets/projects/speedq-dashboard-960.webp" srcset="../../assets/projects/speedq-dashboard-480.webp 480w, ../../assets/projects/speedq-dashboard-960.webp 960w, ../../assets/projects/speedq-dashboard-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 800px" alt="The SpeedQ priority queue with four case counters, a ranked list of five cases and a case overview panel for a scam in progress" width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption><span class="label">Fig. 1</span><span>The queue, with the counters an officer checks first and the top case already open beside it. Synthetic cases, captured from the running prototype.</span></figcaption>
+      </figure>
+
+      <p class="after-figure">Five decisions shaped the rest of it. Reasons come before detail, so an officer can trust or challenge a rank quickly. A short summary comes before the evidence. Suggested steps are labelled as drafts, including the payment recall, which moves no money. Pickup is explicit, so two officers never work the same scam case at once. And the screen stays calm for routine work while making urgent cases visually distinct, rather than shouting about everything.</p>
+
+      <figure class="shot reveal">
+        <img src="../../assets/projects/speedq-case-review-960.webp" srcset="../../assets/projects/speedq-case-review-480.webp 480w, ../../assets/projects/speedq-case-review-960.webp 960w, ../../assets/projects/speedq-case-review-1440.webp 1440w" sizes="(max-width: 900px) 92vw, 800px" alt="A SpeedQ case workspace showing who claimed the case, the customer need, the reasons behind the priority and a recommended plan with draft actions" width="1600" height="1000" loading="lazy" decoding="async">
+        <figcaption><span class="label">Fig. 2</span><span>One case: who holds it, the three reasons behind its rank, and a proposed plan the officer approves, modifies or takes over.</span></figcaption>
+      </figure>
+
+      <p class="after-figure">I also wrote the Protocol Database the proposals draw on, a set of support scenarios in the team&rsquo;s own words with a public source behind each one. The repository now holds 31. Two days after the submission I made it easy to run again, with a Windows launcher, workflow and architecture notes, a screenshot gallery and a validation run that passed seven backend suites and 103 browser checks on Linux. Those counts are verification facts, not measured impact.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band-stage" id="ranking" aria-labelledby="ranking-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="label">The rule</span><p class="label side-note">Prorio, built by Amanraj Dhillon<br>The screen is mine</p></div>
+    <div class="case-main prose">
+      <h2 id="ranking-title">The assistant drafts. Fixed rules rank. <em>A person decides.</em></h2>
+      <p class="lede">Prorio is plain Python, not a model. The same card, evidence and clock produce the same score, and every point carries a written reason.</p>
+      <p>A confirmed card scores out of 100 across five inputs. Safety rules then override the total.</p>
+      <dl class="spec reveal">
+        <div><dt>Harm</dt><dd>0 to 60, by what is at stake, from a general question up to a scam in progress</dd></div>
+        <div><dt>Time to harm</dt><dd>Up to 20, for money leaving now or still recoverable today</dd></div>
+        <div><dt>Account signals</dt><dd>Up to 20, read from account data only, never from what the customer says</dd></div>
+        <div><dt>Care needs</dt><dd>10 once, for distress, language support or not being able to pay for essentials</dd></div>
+        <div><dt>Waiting</dt><dd>2 for every 10 minutes, to a maximum of 10</dd></div>
+      </dl>
+      <p class="after-figure">Two of the gates matter most for the officer screen. Without a verified account signal a case is capped below the top band and flagged for someone to verify, so typing the word scam cannot jump the queue. And a request to change an address, a device or a limit, which looks like admin and is the first step of an account takeover, is officer-only and never low priority.</p>
+      <p>The ranker never reads the customer&rsquo;s free-text summary. That removes one way of talking your way up the queue, and the repository is careful to call this explainability rather than proven fairness or fraud detection. An officer can re-rank any case, with the reason recorded.</p>
+      <figure class="shot reveal">
+        <img src="../../assets/projects/speedq-workflow.svg" alt="The SpeedQ workflow: four intake routes, a customer-confirmed service card, rule-based scoring and protocol proposals, then an officer decision and a reviewed feedback loop" width="1600" height="1140" loading="lazy" decoding="async">
+        <figcaption><span class="label">Fig. 3</span><span>The flow Amanraj and I drew on the whiteboard, redrawn later and checked against what was built. <a href="../../assets/projects/speedq-workflow.svg">Open the diagram full size</a></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="lessons" aria-labelledby="lessons-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="num" aria-hidden="true">03</span><span class="label">What broke</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="lessons-title">Four things <em>we got wrong first</em></h2>
+      <ol class="steps">
+        <li><b>The customer chat crowded the officer out.</b> The first build showed the conversation permanently beside the queue. It read well in a demo and badly as a work screen, so I moved it into an optional preview under Live intake.</li>
+        <li><b>Two officers could pick up the same case.</b> Nothing stopped a second person opening a case someone else was already handling. I added explicit pickup, rejection of stale writes and a release path back to the queue.</li>
+        <li><b>The engine started as a second assistant.</b> On the whiteboard Prorio was drawn as another AI agent. Amanraj rebuilt it as rules, because who gets help first at a bank has to be consistent and checkable.</li>
+        <li><b>Starting it on Windows took more than a command.</b> The dashboard needed a Windows launch fix on submission day, and a missing image request could take the logo down with it. I added a launcher and embedded the mark so a failed request could not break the branding.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="reflection" aria-labelledby="reflection-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="num" aria-hidden="true">04</span><span class="label">What I&rsquo;d change</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="reflection-title">What I would <em>do next</em></h2>
+      <ol class="steps">
+        <li><b>Put it in front of real officers.</b> Everything on that screen is my judgement of what matters first. Watching someone work a queue would settle in an afternoon what we argued about for two days.</li>
+        <li><b>Replace the demo identities.</b> There is no single sign-on, no multi-factor step, no customer verification and no role separation. For anything beyond a prototype those come before new features.</li>
+        <li><b>Fix the single process.</b> Case claims and conversation mappings live in one worker, which is fine for a demo and wrong for a contact centre.</li>
+        <li><b>Handle a bad day.</b> An outage turns one incident into hundreds of near-identical cases. Grouping them, and handing a live call to a person, are both still unbuilt.</li>
+      </ol>
+      <p class="after-figure">What stayed with me is smaller than the build. The hard part was not ranking the cases. It was deciding what the human sees, in what order, so they can move fast and still be the one deciding.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="evidence" aria-labelledby="evidence-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="num" aria-hidden="true">05</span><span class="label">Evidence</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="evidence-title">Pull requests, repository <em>and the submission</em></h2>
+      <p class="lede">These are my merged pull requests on the team repository. The build was two days long, and the team kept working on it around them.</p>
+      <ul class="evidence evidence-grid">
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/8"><span class="et">Officer dashboard, customer app and side-by-side demo</span><span class="eu">PR #8</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/9"><span class="et">Visual officer workspace and care insights built from saved cases</span><span class="eu">PR #9</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/10"><span class="et">Shared officer ownership and live case creation</span><span class="eu">PR #10</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/21"><span class="et">Customer chat moved to an optional Live intake preview</span><span class="eu">PR #21</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/4"><span class="et">Protocol Database seed, grounded in public sources</span><span class="eu">PR #4</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/5"><span class="et">Protocol Database expanded to 30 scenarios with source notes</span><span class="eu">PR #5</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/14"><span class="et">Dashboard rebranded as Westpac SpeedQ</span><span class="eu">PR #14</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/22"><span class="et">Original support headset mark in place of a bank logo</span><span class="eu">PR #22</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/24"><span class="et">Windows launcher and an embedded mark that cannot fail to load</span><span class="eu">PR #24</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pull/27"><span class="et">Workflow redrawn from the team whiteboard and checked against the build</span><span class="eu">PR #27</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ/pulls?q=is%3Apr+author%3Abharath-blazecode"><span class="et">All of my pull requests on the repository</span><span class="eu">Filtered view</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/SpeedQ"><span class="et">Team repository, with the architecture and limitations written down</span><span class="eu">bharath-blazecode/SpeedQ</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://youtu.be/2Sc_2JRPxVs"><span class="et">The submitted presentation video</span><span class="eu">Video</span><span class="sr-only"> (external site)</span></a></li>
+      </ul>
+      <p class="after-figure">The team code has no repository-wide licence yet, so a public repository is not an offer of reuse. Live voice and chat need an external service account, and the exact live behaviour shown in the submitted recording has not been verified again since.</p>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <nav class="case-next" aria-label="Continue exploring">
+    <a href="../../#work"><span class="label">Back to</span><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 5-5m-5 5 5 5"/></svg>All work</strong></a>
+    <a href="../competitions/"><span class="label">Next</span><strong>Scoreboard<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></strong></a>
+  </nav>
+</div>
+
+<section class="case-close" aria-labelledby="close-title">
+  <div class="shell">
+    <h2 id="close-title">Let&rsquo;s compare notes.</h2>
+    <a class="email" href="mailto:barry.sampath@outlook.com">barry.sampath@outlook.com</a>
+  </div>
+</section>
+
+</main>

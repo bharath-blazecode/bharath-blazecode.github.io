@@ -9,7 +9,7 @@ const { checkWriting } = require('./check-writing.cjs');
 function verify(dir) {
   const read = rel => fs.readFileSync(path.join(dir, rel), 'utf8');
   const routes = listPages();
-  for (const expected of ['index.html', '404.html', 'research/index.html', 'work/homelab/index.html', 'work/classquest/index.html', 'work/luna/index.html', 'work/competitions/index.html']) {
+  for (const expected of ['index.html', '404.html', 'research/index.html', 'work/homelab/index.html', 'work/classquest/index.html', 'work/luna/index.html', 'work/speedq/index.html', 'work/competitions/index.html']) {
     assert.ok(routes.includes(expected), 'Missing page ' + expected);
   }
   let checked = 0;
@@ -57,6 +57,7 @@ function verify(dir) {
   const lab = read('work/homelab/index.html');
   const quest = read('work/classquest/index.html');
   const luna = read('work/luna/index.html');
+  const speedq = read('work/speedq/index.html');
   const comps = read('work/competitions/index.html');
 
   // Light is the default theme; only a saved choice switches to dark.
@@ -97,6 +98,14 @@ function verify(dir) {
   for (const number of [5, 11, 12, 14, 20, 21, 23, 24, 25, 26]) assert.ok(quest.includes(`/pull/${number}"`), 'Missing pull request ' + number);
   assert.match(luna, /Zhirui/);
   assert.match(luna, /vendor routine/);
+  // SpeedQ is a submitted team prototype on synthetic data, and the team was not shortlisted.
+  assert.match(speedq, /The team was not shortlisted/);
+  assert.match(speedq, /not a Westpac product/);
+  assert.match(speedq, /All banking actions are simulated/);
+  assert.match(speedq, /There is no measured effect on call times, fraud losses or waiting/);
+  assert.match(speedq, /Amanraj Dhillon/);
+  assert.doesNotMatch(speedq, /\b(won|winner|winning|shortlisted for|placed|first place|runner-up)\b/i, 'SpeedQ must not suggest a competition result');
+  assert.doesNotMatch(speedq, /compliant|certified|detects fraud/i, 'SpeedQ must not claim compliance or fraud detection');
 
   // Competition results are team results and every figure is pinned.
   const eventIds = [...comps.matchAll(/<section class="spine event" id="([a-z]+)"/g)].map(match => match[1]);
@@ -144,6 +153,7 @@ function verify(dir) {
   JSON.parse(fs.readFileSync(path.join(root, 'src/data/person.json'), 'utf8'));
   assert.ok(read('sitemap.xml').includes(origin + '/work/homelab/'));
   assert.ok(read('sitemap.xml').includes(origin + '/research/'));
+  assert.ok(read('sitemap.xml').includes(origin + '/work/speedq/'));
 
   const writing = checkWriting(dir);
   for (const line of writing.warnings) console.log('warn  ' + line);
