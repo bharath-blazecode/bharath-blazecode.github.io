@@ -9,7 +9,7 @@ const { checkWriting } = require('./check-writing.cjs');
 function verify(dir) {
   const read = rel => fs.readFileSync(path.join(dir, rel), 'utf8');
   const routes = listPages();
-  for (const expected of ['index.html', '404.html', 'research/index.html', 'work/homelab/index.html', 'work/classquest/index.html', 'work/luna/index.html', 'work/speedq/index.html', 'work/competitions/index.html']) {
+  for (const expected of ['index.html', '404.html', 'research/index.html', 'work/homelab/index.html', 'work/kachka/index.html', 'work/classquest/index.html', 'work/luna/index.html', 'work/speedq/index.html', 'work/competitions/index.html']) {
     assert.ok(routes.includes(expected), 'Missing page ' + expected);
   }
   let checked = 0;
