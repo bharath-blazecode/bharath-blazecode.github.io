@@ -11,6 +11,7 @@ The website carries the professional story and project detail. This README is fo
 ## Visit the work
 
 - [ITDR Home Lab](https://bharath-blazecode.github.io/work/homelab/)
+- [Kachka](https://bharath-blazecode.github.io/work/kachka/)
 - [ClassQuest](https://bharath-blazecode.github.io/work/classquest/)
 - [LUNA](https://bharath-blazecode.github.io/work/luna/)
 - [SpeedQ](https://bharath-blazecode.github.io/work/speedq/)
@@ -40,7 +41,7 @@ node node_modules/playwright/cli.js install chromium
 npm run test:all
 ```
 
-`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:desk`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the four case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
+`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:desk`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
 
 ## How the site is put together
 

@@ -47,6 +47,7 @@ main > .case-section:first-of-type .case-grid { border-top: 2px solid var(--ink)
 
 /* Figures read as documents: a hard rule around the image and an offset shadow. */
 .shot { position: relative; margin-top: 30px; }
+.shot-portrait { max-width: 430px; }
 .shot > a, .shot > img, .shot picture { display: block; }
 .shot img { width: 100%; border: 1px solid var(--ink); background: #fff; box-shadow: 6px 6px 0 var(--ink); }
 .shot a:focus-visible { outline-offset: 8px; }

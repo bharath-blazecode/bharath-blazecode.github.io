@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { startSite } = require('./helpers/site.cjs');
 
 const SCENE = 'desk-scene.js';
-const objects = [['homelab', 'work/homelab/'], ['classquest', 'work/classquest/'], ['luna', 'work/luna/'], ['speedq', 'work/speedq/'], ['research', 'research/']];
+const objects = [['homelab', 'work/homelab/'], ['kachka', 'work/kachka/'], ['classquest', 'work/classquest/'], ['luna', 'work/luna/'], ['speedq', 'work/speedq/'], ['research', 'research/']];
 
 // Counts WebGL draw calls and lets a test pretend the tab is hidden.
 function instruments() {
@@ -136,6 +136,12 @@ async function pointOn(page, key) {
           `${key} tag sits inside the desk box (${JSON.stringify(tag)} in ${JSON.stringify(desk)})`);
       }
       assert.equal(await page.locator('[data-desk-start]').isVisible(), false, 'start button is hidden on desktop');
+      const kachkaTag = page.locator('[data-tag="kachka"]');
+      assert.equal(await kachkaTag.evaluate(el => getComputedStyle(el).opacity), '0', 'Kachka label is hidden at rest');
+      const kachkaLink = page.getByRole('link', { name: 'Open the Kachka case study' });
+      await kachkaLink.focus();
+      await page.waitForFunction(el => getComputedStyle(el).opacity === '1', await kachkaTag.elementHandle());
+      await Promise.all([page.waitForURL('**/work/kachka/'), page.keyboard.press('Enter')]);
       await context.close();
     }
 
@@ -172,6 +178,7 @@ async function pointOn(page, key) {
       assert.equal(sceneRequests.length, 1, 'scene is requested once after the tap');
       assert.ok(!(await start.isVisible()), 'start button goes away once the scene is ready');
       assert.deepEqual(errors, [], 'no page errors on a phone');
+      await Promise.all([page.waitForURL('**/work/kachka/'), page.getByRole('link', { name: 'Open the Kachka case study' }).tap()]);
       await context.close();
     }
 
@@ -185,6 +192,7 @@ async function pointOn(page, key) {
       assert.equal(await page.locator('.desk-poster').evaluate(el => getComputedStyle(el).visibility), 'visible');
       assert.ok(await page.locator('.folder h3 a').first().isVisible(), 'folders still work');
       assert.deepEqual(errors, [], 'no page errors without WebGL');
+      await Promise.all([page.waitForURL('**/work/kachka/'), page.getByRole('link', { name: 'Open the Kachka case study' }).click()]);
       await context.close();
     }
 

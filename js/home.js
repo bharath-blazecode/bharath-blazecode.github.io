@@ -205,14 +205,20 @@
     }
   }
 
+  function highlight(key) {
+    if (scene) scene.highlight(key);
+    tags.forEach((tag, name) => tag.classList.toggle('is-active', name === key));
+  }
   folders.forEach((folder, key) => {
-    const on = () => { if (scene) scene.highlight(key); tags.forEach((tag, name) => tag.classList.toggle('is-active', name === key)); };
-    const off = () => { if (scene) scene.highlight(null); tags.forEach(tag => tag.classList.remove('is-active')); };
-    folder.addEventListener('pointerenter', () => { on(); pose('scan'); });
-    folder.addEventListener('pointerleave', off);
-    folder.addEventListener('focusin', on);
-    folder.addEventListener('focusout', off);
+    folder.addEventListener('pointerenter', () => { highlight(key); pose('scan'); });
+    folder.addEventListener('pointerleave', () => highlight(null));
+    folder.addEventListener('focusin', () => highlight(key));
+    folder.addEventListener('focusout', () => highlight(null));
   });
+  for (const link of document.querySelectorAll('[data-desk-link]')) {
+    link.addEventListener('focus', () => highlight(link.dataset.deskLink));
+    link.addEventListener('blur', () => highlight(null));
+  }
 
   // Desktops with a mouse load the scene once the page is idle and the desk is near. Phones and data-saver visitors choose.
   const auto = mouse.matches && wide.matches && !saver && 'IntersectionObserver' in window;

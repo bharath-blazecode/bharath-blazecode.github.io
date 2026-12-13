@@ -10,7 +10,7 @@ export const tree = {
 This is a small simulated shell. It reads static text and nothing else.
 
 about/        who I am, education, tools
-work/         homelab, classquest, luna, speedq, competitions
+work/         homelab, kachka, classquest, luna, speedq, competitions
 experience/   paid work, placements, club roles
 research/     the question I am working on. No results yet
 contact/      email and links
@@ -32,7 +32,9 @@ behind security controls.`,
     'education.txt': `Bachelor of Information Technology, Cybersecurity and AI
   QUT. Expected December 2027. GPA 6.09 / 7.00
 Diploma of Information Technology
-  QUT. Completed November 2025. GPA 6.25 / 7.00`,
+  QUT. Completed November 2025. GPA 6.25 / 7.00
+QUT Faculty of Science Dean’s Scholars Program
+  Selected in December 2026 for the 2027 program.`,
     'tools.txt': `Identity and automation: Entra ID, Microsoft 365, Power Platform, Python, PowerShell
 Security lab: Wazuh, Sysmon, Linux, VMware
 Project stack: SQL, React, TypeScript, FastAPI, Flask, OpenCV, Git`
@@ -57,6 +59,14 @@ Detection rules are future work. No detection or response time is claimed.`,
 3. Indexer stalling: the 50 GB disk hit 99%. Expanded to 100 GB with LVM, no rebuild.
 4. SSH dead on NAT: reverted to bridged. NAT restoration is documented and queued.
 Each fault showed up a layer above its cause.`
+    },
+    kachka: {
+      'README.md': `Kachka: Wired or Wobbly?
+I built this phone app overnight with Miguel Pineda, Jonathan Hsieh and Alan
+Nguyen as Las Nubes at the Tanda AI Hackathon in Brisbane, November 2026.
+It compares body sway and reaction time against your own baseline.
+I built the optional camera pulse step and worked on the results with Miguel.
+The app keeps raw sensor data on the phone. It cannot measure blood alcohol.`,
     },
     classquest: {
       'README.md': `ClassQuest. Lecture material becomes playable quests.
@@ -191,7 +201,7 @@ UtcTime="2026-11-12 03:14:09.551" EventID=3 Computer=win11-lab Image="C:\\Window
 export const links = {
   '': '',
   about: '#about', work: '#work', research: 'research/', contact: '#contact', experience: '#experience',
-  'work/homelab': 'work/homelab/', 'work/classquest': 'work/classquest/', 'work/luna': 'work/luna/', 'work/speedq': 'work/speedq/',
+  'work/homelab': 'work/homelab/', 'work/kachka': 'work/kachka/', 'work/classquest': 'work/classquest/', 'work/luna': 'work/luna/', 'work/speedq': 'work/speedq/',
   'work/competitions': 'work/competitions/', logs: 'work/homelab/#example',
   'resume.pdf': 'resume/Barry_Sampath_Resume.pdf',
   'experience/sciencegears.txt': '#experience-sciencegears', 'experience/tech.txt': '#experience-tech',

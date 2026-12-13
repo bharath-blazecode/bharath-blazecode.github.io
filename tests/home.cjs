@@ -186,9 +186,8 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       }
 
       const folders = page.locator('.folder');
-      assert.equal(await folders.count(), 4);
-      for (let i = 0; i < 4; i++) {
-        const folder = folders.nth(i);
+      assert.deepEqual(await folders.evaluateAll(items => items.map(item => item.dataset.object)), ['homelab', 'kachka', 'classquest', 'luna', 'speedq']);
+      for (const folder of await folders.all()) {
         const key = await folder.getAttribute('data-object');
         const sheet = `.folder[data-object="${key}"] .sheet-shot`;
         await page.mouse.move(2, 2);
@@ -203,7 +202,8 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         assert.equal(await transform(page, sheet), rest, `${key}: sheet returns after hover`);
       }
 
-      for (const [key, href] of [['homelab', 'work/homelab/'], ['classquest', 'work/classquest/'], ['luna', 'work/luna/'], ['speedq', 'work/speedq/']]) {
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
+        const href = `work/${key}/`;
         const link = `.folder[data-object="${key}"] h3 a`;
         assert.equal(await page.locator(link).getAttribute('href'), href);
         const sheet = `.folder[data-object="${key}"] .sheet-shot`;
@@ -238,7 +238,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         await page.waitForTimeout(40);
         assert.equal(await item.evaluate(el => getComputedStyle(el).opacity), '1', `.reveal #${i} is visible without JavaScript`);
       }
-      for (const key of ['homelab', 'classquest', 'luna', 'speedq']) {
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
         const link = page.locator(`.folder[data-object="${key}"] h3 a`);
         assert.ok(await link.isVisible(), `${key} link visible`);
         assert.equal(await link.getAttribute('href'), `work/${key}/`);

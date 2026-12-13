@@ -1,0 +1,99 @@
+<!--page
+title: Kachka: Wired or Wobbly? | Barry Sampath
+description: Las Nubes built Kachka overnight at the Tanda AI Hackathon. The phone app compares body sway and reaction time with a personal baseline and prints a receipt.
+css: base case
+scripts: site
+preload: archivo-variable.woff2 source-serif-italic.woff2
+ogImage: projects/kachka-receipt.jpg
+ogImageAlt: A simulated receipt from Kachka with a Tipsy stamp and a get-a-ride message
+-->
+<main id="main">
+
+<header class="case-head shell">
+  <p class="label crumb"><a href="../../#work">Selected work</a> <span aria-hidden="true">/</span> Kachka</p>
+  <h1><span class="h1-mark">Kachka:</span> Wired or Wobbly?</h1>
+  <div class="case-top">
+    <div>
+      <p class="case-dek">We built a phone app that compares how much you sway and how fast you tap with your own baseline. The result comes out as a receipt.</p>
+      <p class="case-summary">I built Kachka with Miguel Pineda, Jonathan Hsieh and Alan Nguyen. We worked overnight as Las Nubes at the Tanda AI Hackathon in Brisbane in November 2026.</p>
+    </div>
+    <dl class="facts" aria-label="Project facts">
+      <div><dt class="label">Event</dt><dd>Tanda AI Hackathon, November 2026</dd></div>
+      <div><dt class="label">Team</dt><dd>Las Nubes, a team of four</dd></div>
+      <div><dt class="label">My part</dt><dd>I built the optional <span class="mark">camera pulse step</span> and worked on the results screens with Miguel.</dd></div>
+      <div><dt class="label">Status</dt><dd>Hackathon prototype with post-event updates</dd></div>
+    </dl>
+  </div>
+</header>
+
+<section class="case-section" id="build" aria-labelledby="build-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="label">The build</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="build-title">Why we switched to <em>body sway</em></h2>
+      <p>We started with an idea to measure hand tremor. While we were researching the build, we moved the phone to the chest so its motion sensors could record how the body sways during ten seconds of standing still.</p>
+      <p>To record a baseline, you stand still with the phone against your chest and tap squares as they light up. You can log a coffee or a drink later and repeat the check. The app compares the readings with your baseline and prints a receipt marked Steady, Wired, Tipsy or Wobbly.</p>
+      <p>We built the installable web app in React, TypeScript and Vite. Hono on Node serves the live room and optional commentary. Redis can keep the shared room data across restarts, and the app runs in Docker behind Cloudflare.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="contribution" aria-labelledby="contribution-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="label">My contribution</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="contribution-title">From camera reading <em>to receipt</em></h2>
+      <div class="split">
+        <div>
+          <p>I helped research and plan the build, then built the optional pulse step. You hold a fingertip over the phone camera and the app estimates a pulse from changes in light. I worked on making that reading more reliable across phone cameras.</p>
+          <p>Miguel and I worked on the results screens together. After the hackathon I kept working on privacy controls, reading reliability and release checks.</p>
+          <p>The pulse estimate is experimental. When the signal is good enough and there is a compatible pulse baseline, it can contribute to the comparison. Approximate readings are displayed on their own.</p>
+        </div>
+        <figure class="shot shot-portrait reveal">
+          <img src="../../assets/projects/kachka-receipt-480.webp" srcset="../../assets/projects/kachka-receipt-480.webp 480w, ../../assets/projects/kachka-receipt-860.webp 860w" sizes="(max-width: 480px) 90vw, 430px" alt="A Kachka sample receipt with sway and reaction-time traces, a Tipsy stamp and a get-a-ride message" width="860" height="1936" loading="lazy" decoding="async">
+          <figcaption>Kachka’s sample receipt from the running app, with simulated readings.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="privacy" aria-labelledby="privacy-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="label">Privacy and limits</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="privacy-title">The raw readings <em>stay on the phone</em></h2>
+      <p>The app keeps raw motion readings and camera frames on the phone. Sharing to the public room is opt-in. You can watch without joining, and posting a receipt takes a separate confirmation. Optional AI commentary uses a limited summary when enabled. The app’s own rules decide the result.</p>
+      <p>Kachka is a toy for comparing readings with your own baseline. It offers no blood alcohol estimate and cannot tell you whether you’re sober or fit to drive. A logged alcoholic drink adds a get-a-ride message even if the receipt says Steady.</p>
+    </div>
+  </div>
+</section>
+
+<section class="case-section" id="evidence" aria-labelledby="evidence-title">
+  <div class="shell case-grid">
+    <div class="case-side"><span class="label">Project links</span></div>
+    <div class="case-main prose">
+      <h2 class="reveal" id="evidence-title">Try Kachka or <em>read the code</em></h2>
+      <ul class="evidence evidence-grid">
+        <li><a class="ext" href="https://kachka.fun/"><span class="et">Open the app</span><span class="eu">kachka.fun</span><span class="sr-only"> (external site)</span></a></li>
+        <li><a class="ext" href="https://github.com/bharath-blazecode/kachka"><span class="et">Las Nubes source and build notes</span><span class="eu">GitHub</span><span class="sr-only"> (external site)</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="shell">
+  <nav class="case-next" aria-label="Continue exploring">
+    <a href="../../#work"><span class="label">Back to</span><strong><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m0 0 5-5m-5 5 5 5"/></svg>All work</strong></a>
+    <a href="../classquest/"><span class="label">Next case study</span><strong>ClassQuest<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></strong></a>
+  </nav>
+</div>
+
+<section class="case-close" aria-labelledby="close-title">
+  <div class="shell">
+    <h2 id="close-title">Let’s compare notes.</h2>
+    <a class="email" href="mailto:barry.sampath@outlook.com">barry.sampath@outlook.com</a>
+  </div>
+</section>
+
+</main>

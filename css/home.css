@@ -82,7 +82,9 @@
 .desk-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .desk-tag i { font-style: normal; opacity: .55; }
 .desk.has-tags .desk-tag { opacity: .92; }
+.desk.has-tags .desk-tag-on-demand { opacity: 0; }
 .desk.has-tags .desk-tag.is-active { opacity: 1; background: var(--marker); }
+.desk-project-link { margin-top: 6px; color: var(--link); }
 
 /* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
    Four across on a wide screen, two when the cards would be too narrow for their tabs. */
@@ -92,6 +94,7 @@
 .sheet { position: absolute; bottom: -64px; overflow: hidden; border: 1px solid #c3c9bb; border-radius: 3px; background: #fbfbf7; color: #1d231c; box-shadow: 0 10px 18px -12px #0007; transition: transform .5s var(--ease); }
 .sheet-shot { right: 2%; width: 60%; aspect-ratio: 4 / 3; transform: translateY(-34px) rotate(3deg); }
 .sheet-shot img { width: 100%; height: 100%; object-fit: cover; }
+.sheet-receipt img { object-position: center top; }
 .sheet-note { left: 3%; width: 54%; aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; transform: translateY(-18px) rotate(-4deg); }
 .sheet-note .label { color: #566052; font-size: .62rem; }
 .sheet-note em { font-size: clamp(1rem, 1.5vw, 1.32rem); line-height: 1.08; }
@@ -122,7 +125,7 @@
 /* Four across once the cards are wide enough. Type and padding come down with the
    card so each one keeps a folder's shape rather than turning into a tall column. */
 @media (min-width: 1340px) {
-  .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 1.3vw, 22px); row-gap: 0; }
+  .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 1.3vw, 22px); row-gap: 130px; }
   .folder-tab { height: 28px; padding: 0 10px; font-size: clamp(.56rem, .72vw, .7rem); }
   .folder-front { gap: 8px; padding: 17px 16px 15px; }
   .folder h3 { font-size: clamp(1.5rem, 1.72vw, 1.8rem); }
@@ -249,6 +252,8 @@ details[open] > summary .plus::after { transform: rotate(0deg); }
 .edu div + div { margin-top: 12px; }
 .edu dt { font-weight: 700; }
 .edu dd { color: var(--muted); }
+.education-recognition { margin-top: 16px; }
+.education-recognition p { margin-top: 4px; color: var(--muted); }
 .about-more { border-block: 1px solid var(--ink); }
 .about-more summary { position: relative; display: flex; align-items: center; min-height: 54px; padding-right: 40px; font-weight: 700; cursor: pointer; list-style: none; }
 .about-more summary::-webkit-details-marker { display: none; }
@@ -280,7 +285,7 @@ html:not(.js) [data-chess-start] { display: none; }
   .proof-item, .proof-item + .proof-item { padding: 20px 0 22px; border-left: 0; }
   .proof-item + .proof-item { border-top: 1px solid var(--line); }
   .desk { aspect-ratio: 1.25; }
-  .desk-tags, .desk-hint { display: none; }
+  .desk-tag:not(.desk-tag-on-demand), .desk-hint { display: none; }
   .desk-caption { right: 20px; bottom: auto; top: 14px; }
   .folders { grid-template-columns: 1fr; gap: 156px; margin-top: 156px; }
   .sheet { max-width: 200px; }
@@ -314,7 +319,7 @@ html:not(.js) [data-chess-start] { display: none; }
 }
 
 @media print {
-  .desk, .folder-sheets, .responder { display: none !important; }
+  .desk, .desk-project-link, .folder-sheets, .responder { display: none !important; }
   .folders { margin-top: 40px; row-gap: 40px; }
   details > * { display: block !important; }
   .experience-path, .experience-empty, .experience-detail-head { display: none !important; }

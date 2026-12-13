@@ -5,6 +5,7 @@
 ## About
 
 - Studying: Bachelor of Information Technology, Cybersecurity and AI, QUT, expected December 2027.
+- QUT Faculty of Science Dean’s Scholars Program. Selected in December 2026 for the 2027 program.
 - Current role: Cybersecurity and IT Automation Analyst at ScienceGears (paid contract, from April 2026). Identity security and access governance in a live Microsoft 365 environment: MFA, Conditional Access and role-based access controls in Microsoft Entra ID, plus email-triage and IT workflow automations in Python.
 - Research (in progress, from November 2026): AI Cyber Risk Assessment Research, QUT Vacation Research Experience Scheme, with Flame Tree Cyber. The question is whether AI can help assess cyber risk, by exploring how large language models analyse security evidence against the ASD Essentials. There are no results yet.
 - Location: Brisbane, Australia.
@@ -12,6 +13,7 @@
 ## Case studies
 
 - [ITDR Home Lab](https://bharath-blazecode.github.io/work/homelab/): a personal security monitoring lab on one laptop. Windows events reach Wazuh. The lab is paused; detection rules are future work.
+- Las Nubes built Kachka overnight at the Tanda AI Hackathon in Brisbane in November 2026. It compares body sway and reaction time with a personal baseline. Barry built the optional camera pulse step and worked on the results screens with Miguel Pineda. [Kachka case study](https://bharath-blazecode.github.io/work/kachka/)
 - [ClassQuest](https://bharath-blazecode.github.io/work/classquest/): a three-day hackathon project built by a team of five, which won the People's Choice Award at Winter Hackathon 2026. The award belongs to the team. Barry's part is shown in ten linked pull requests.
 - [LUNA](https://bharath-blazecode.github.io/work/luna/): a Raspberry Pi robot built as a shared university project with Zhirui Lu. Barry's part is offline voice commands that start and stop its existing line-following routine.
 - [SpeedQ](https://bharath-blazecode.github.io/work/speedq/): a customer-support triage prototype built by a team of five in two days at the Westpac Innovation & Coding Competition 2026. An independent team entry, not a Westpac product, and the team was not shortlisted. Barry built the officer dashboard and the Protocol Database and designed the case flow with Amanraj Dhillon; the rule-based ranking engine is Amanraj's work.
