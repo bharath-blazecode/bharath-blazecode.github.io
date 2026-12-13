@@ -143,13 +143,19 @@ export function createDeskScene(canvas, { onSelect, onHover, onFailure, onReady,
   cylinder(pawn, '#3a4a3c', .09, .26, [0, TOP + .2, 0]);
   sphere(pawn, '#3a4a3c', .12, [0, TOP + .42, 0]);
 
-  // Kachka: a smartphone with the app's green casing and four Choice Tap squares.
-  const mobile = object('kachka', -.09, 1.12, [.22, .32, .14], -.32);
-  box(mobile, '#142619', [.55, .095, .88], [0, TOP + .048, 0]);
-  box(mobile, '#719877', [.47, .02, .76], [0, TOP + .101, 0]);
-  box(mobile, '#20382a', [.14, .012, .028], [0, TOP + .115, -.32]);
-  for (const [index, [x, z]] of [[-.113, -.13], [.113, -.13], [-.113, .10], [.113, .10]].entries()) {
-    box(mobile, index === 1 ? '#dce64e' : '#d3e0cc', [.175, .013, .175], [x, TOP + .116, z]);
+  // Kachka: an upright smartphone with a bright case and four Choice Tap squares.
+  const mobile = object('kachka', .04, 1.2, [0, .24, .22], .42);
+  box(mobile, '#53614e', [.67, .07, .39], [0, TOP + .035, 0]);
+  const handset = new Group();
+  handset.position.set(0, TOP + .53, 0);
+  handset.rotation.x = -.18;
+  mobile.add(handset);
+  box(handset, '#354536', [.59, .96, .09], [0, 0, 0]);
+  box(handset, '#dce64e', [.57, .94, .026], [0, 0, .05]);
+  box(handset, '#263f31', [.47, .81, .016], [0, 0, .07]);
+  box(handset, '#e4ebd6', [.14, .023, .012], [0, .35, .08]);
+  for (const [index, [x, y]] of [[-.112, .12], [.112, .12], [-.112, -.11], [.112, -.11]].entries()) {
+    box(handset, index === 1 ? '#dce64e' : '#8ea992', [.175, .175, .012], [x, y, .08]);
   }
 
   // A drop of highlighter ink. It rests by the notebook and follows a mouse across the desk.

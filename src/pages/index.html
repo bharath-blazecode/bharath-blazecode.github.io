@@ -16,6 +16,7 @@ body: home
     <div class="hero-intro">
       <p class="lede">I work on <span class="mark">identity controls</span> and <span class="mark">IT automation</span>, and research whether AI can assess cyber risk.</p>
       <p class="hero-sub">I’m Barry, a cybersecurity and AI student at QUT, looking for 2027 internships and early-career roles.</p>
+      <a class="textlink hero-recognition" href="#deans-scholars">Selected for QUT’s 2027 Dean’s Scholars cohort</a>
       <div class="hero-actions">
         <a class="button" href="resume/Barry_Sampath_Resume.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Resume (PDF)</a>
         <a class="textlink" href="mailto:barry.sampath@outlook.com">barry.sampath@outlook.com</a>
@@ -26,7 +27,7 @@ body: home
       <dl class="glance" aria-label="At a glance">
         <div><dt class="label">Areas</dt><dd>Blue team, SOC, identity and access, GRC, IT automation</dd></div>
         <div><dt class="label">Now</dt><dd>Cybersecurity and IT Automation Analyst<small>ScienceGears, paid contract</small></dd></div>
-        <div><dt class="label">Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small><a class="textlink glance-recognition" href="#deans-scholars">2027 QUT Dean’s Scholar</a></dd></div>
+        <div><dt class="label">Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small></dd></div>
         <div><dt class="label">Based in</dt><dd>Brisbane, Australia</dd></div>
         <div><dt class="label">Work rights</dt><dd>Subject to student visa conditions</dd></div>
       </dl>
@@ -47,10 +48,10 @@ body: home
       <p>I build projects to understand how systems behave. Each case study says what I did and what the team did.</p>
     </div>
 
-    <div class="desk reveal" data-desk>
+    <div class="desk reveal" data-desk data-desk-src="{{deskScene}}">
       <picture class="desk-poster">
-        <source media="(max-width: 700px)" srcset="assets/desk/poster-narrow.webp" width="900" height="720">
-        <img src="assets/desk/poster-wide.webp" alt="" width="1800" height="766" fetchpriority="low" decoding="async">
+        <source media="(max-width: 900px)" srcset="{{deskPosterNarrow}}" width="882" height="706">
+        <img src="{{deskPosterWide}}" alt="Illustrated desk with the yellow Kachka smartphone beside the keyboard" width="1980" height="842" fetchpriority="low" decoding="async">
       </picture>
       <canvas class="desk-canvas" data-desk-canvas aria-hidden="true"></canvas>
       <div class="desk-tags" data-desk-tags aria-hidden="true">
@@ -59,13 +60,15 @@ body: home
         <span class="desk-tag" data-tag="luna">Robot <i>/</i> LUNA</span>
         <span class="desk-tag" data-tag="speedq">Desk phone <i>/</i> SpeedQ</span>
         <span class="desk-tag" data-tag="research">Notebook <i>/</i> Research</span>
-        <span class="desk-tag desk-tag-on-demand" data-tag="kachka">Kachka</span>
       </div>
-      <p class="label desk-caption">An illustrated desk, drawn in 3D. Not a live system.</p>
-      <p class="label desk-hint" data-desk-hint hidden>Move over the desk. Pick an object.</p>
-      <button class="button marker desk-start" type="button" data-desk-start hidden>Explore the desk in 3D</button>
+      <a class="desk-tag desk-tag-link" data-tag="kachka" data-desk-link="kachka" href="work/kachka/" hidden>Kachka<span class="sr-only"> case study from the desk</span></a>
+      <p class="label desk-hint" data-desk-hint hidden>Select a desk object to open its project.</p>
     </div>
-    <a class="textlink desk-project-link" data-desk-link="kachka" href="work/kachka/">Open the Kachka case study</a>
+    <div class="desk-actions">
+      <button class="button marker desk-start" type="button" data-desk-start hidden>Explore the desk in 3D</button>
+      <a class="textlink desk-project-link" data-desk-link="kachka" href="work/kachka/">Open the Kachka case study</a>
+      <p class="desk-status" data-desk-status role="status"></p>
+    </div>
 
     <div class="folders">
       <article class="folder reveal" data-object="homelab">
@@ -242,9 +245,8 @@ body: home
   <div class="shell about-grid">
     <div class="about-bio reveal">
       <h2 id="about-title">About</h2>
-      <p class="about-lead">I’m comfortable asking <em>the basic question.</em></p>
-      <p>I grew up in the UAE and moved to Brisbane for university. Starting again in a new country made me comfortable working through unfamiliar systems one piece at a time.</p>
-      <p>I’m drawn to blue-team security, identity and access, and the decisions behind security controls. Building something, and keeping useful notes when it goes wrong, is how I make sense of it.</p>
+      <p>I grew up in the UAE and moved to Brisbane to study cybersecurity and AI at QUT.</p>
+      <p>I’m interested in blue-team security and how organisations manage access. I learn by building projects and writing down what broke and how I fixed it.</p>
     </div>
     <div class="about-side">
       <div class="about-block reveal">
