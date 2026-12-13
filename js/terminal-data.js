@@ -34,7 +34,8 @@ behind security controls.`,
 Diploma of Information Technology
   QUT. Completed November 2025. GPA 6.25 / 7.00
 QUT Faculty of Science Dean’s Scholars Program
-  Selected in December 2026 for the 2027 program.`,
+  Academic recognition. Selected in December 2026 for the 2027 cohort.
+  QUT considers academic excellence, leadership potential and community engagement.`,
     'tools.txt': `Identity and automation: Entra ID, Microsoft 365, Power Platform, Python, PowerShell
 Security lab: Wazuh, Sysmon, Linux, VMware
 Project stack: SQL, React, TypeScript, FastAPI, Flask, OpenCV, Git`

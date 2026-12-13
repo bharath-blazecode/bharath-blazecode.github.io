@@ -21,6 +21,8 @@
 .glance dt { padding-top: 3px; }
 .glance dd { font-size: .97rem; line-height: 1.4; }
 .glance small { display: block; color: var(--muted); font-size: .88rem; }
+.glance > div:has(.glance-recognition) { padding-bottom: 0; }
+.glance-recognition { color: var(--link); font-size: .88rem; }
 
 /* The responder stands on the top rule of the list. One sprite sheet per pose. */
 .responder { position: absolute; right: -14px; bottom: calc(100% - 9px); width: 128px; height: 128px; overflow: hidden; cursor: pointer; --sheet: url(../assets/incident-responder/idle.png); --frames: 4; --time: 1.3s; --loops: 3; }
@@ -252,8 +254,11 @@ details[open] > summary .plus::after { transform: rotate(0deg); }
 .edu div + div { margin-top: 12px; }
 .edu dt { font-weight: 700; }
 .edu dd { color: var(--muted); }
-.education-recognition { margin-top: 16px; }
-.education-recognition p { margin-top: 4px; color: var(--muted); }
+.academic-recognition { padding: clamp(18px, 2.2vw, 28px); border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.academic-recognition h3 { margin-block: 8px 14px; font-size: clamp(1.35rem, 2vw, 1.8rem); line-height: 1.18; text-wrap: wrap; }
+.academic-recognition p:not(.label) { font-size: .97rem; }
+.academic-recognition p + p { margin-top: 10px; }
+.academic-recognition .textlink { margin-top: 6px; color: var(--link); font-size: .94rem; }
 .about-more { border-block: 1px solid var(--ink); }
 .about-more summary { position: relative; display: flex; align-items: center; min-height: 54px; padding-right: 40px; font-weight: 700; cursor: pointer; list-style: none; }
 .about-more summary::-webkit-details-marker { display: none; }

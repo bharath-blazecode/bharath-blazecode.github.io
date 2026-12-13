@@ -5,7 +5,7 @@
 ## About
 
 - Studying: Bachelor of Information Technology, Cybersecurity and AI, QUT, expected December 2027.
-- QUT Faculty of Science Dean’s Scholars Program. Selected in December 2026 for the 2027 program.
+- QUT Faculty of Science Dean’s Scholars Program. Barry was selected in December 2026 for the 2027 cohort through a competitive application process. QUT considers academic excellence, leadership potential and commitment to community engagement. [QUT program overview](https://www.qut.edu.au/about/faculty-of-science/insights/top-resources-and-support-services-to-help-you-succeed-at-qut)
 - Current role: Cybersecurity and IT Automation Analyst at ScienceGears (paid contract, from April 2026). Identity security and access governance in a live Microsoft 365 environment: MFA, Conditional Access and role-based access controls in Microsoft Entra ID, plus email-triage and IT workflow automations in Python.
 - Research (in progress, from November 2026): AI Cyber Risk Assessment Research, QUT Vacation Research Experience Scheme, with Flame Tree Cyber. The question is whether AI can help assess cyber risk, by exploring how large language models analyse security evidence against the ASD Essentials. There are no results yet.
 - Location: Brisbane, Australia.
