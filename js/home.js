@@ -141,7 +141,8 @@
   const desk = document.querySelector('[data-desk]');
   if (!desk) return;
   const canvas = desk.querySelector('[data-desk-canvas]');
-  const start = desk.querySelector('[data-desk-start]');
+  const start = document.querySelector('[data-desk-start]');
+  const status = document.querySelector('[data-desk-status]');
   const hint = desk.querySelector('[data-desk-hint]');
   const tags = new Map([...desk.querySelectorAll('[data-tag]')].map(tag => [tag.dataset.tag, tag]));
   const folders = new Map([...document.querySelectorAll('.folder[data-object]')].map(folder => [folder.dataset.object, folder]));
@@ -166,11 +167,20 @@
     if (event && (event.ctrlKey || event.metaKey || event.shiftKey)) window.open(link.href, '_blank', 'noopener');
     else link.click();
   }
+  function showPoster() {
+    failed = true;
+    desk.classList.remove('has-3d', 'has-tags');
+    mark(null);
+    if (scene) { scene.dispose(); scene = null; }
+    if (start) start.hidden = true;
+    if (hint) hint.hidden = true;
+    if (status) status.textContent = 'The 3D desk couldn’t load on this device.';
+  }
   async function load() {
     if (scene || loading || failed) return;
     loading = true;
     try {
-      const { createDeskScene } = await import(new URL('../assets/desk/desk-scene.js', here).href);
+      const { createDeskScene } = await import(new URL(desk.dataset.deskSrc, document.baseURI).href);
       scene = createDeskScene(canvas, {
         reducedMotion: reduced.matches,
         pointerEffects: mouse.matches,
@@ -179,17 +189,11 @@
           if (start) start.hidden = true;
           if (hint && mouse.matches) hint.hidden = false;
         },
-        onFailure() {
-          failed = true;
-          desk.classList.remove('has-3d', 'has-tags');
-          if (scene) { scene.dispose(); scene = null; }
-        },
+        onFailure: showPoster,
         onLayout(anchors) {
           for (const [key, tag] of tags) {
             const spot = anchors[key];
-            // A tag whose object is missing from the scene, after a cached or half-updated
-            // bundle, would otherwise sit untransformed in the corner of the desk.
-            tag.style.opacity = spot ? '' : '0';
+            tag.hidden = !spot;
             if (spot) tag.style.transform = `translate(${Math.round(spot[0] + 10)}px, ${Math.round(spot[1] - 14)}px)`;
           }
           desk.classList.add('has-tags');
@@ -199,7 +203,7 @@
       });
       sync();
     } catch (_) {
-      failed = true; // The still image and the project folders are the complete fallback.
+      showPoster();
     } finally {
       loading = false;
     }

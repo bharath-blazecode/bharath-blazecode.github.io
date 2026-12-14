@@ -42,7 +42,7 @@ async function open(browser, site, options = {}) {
   const sceneRequests = [];
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes(SCENE)) sceneRequests.push(request.url()); });
-  if (options.route) await page.route('**/' + SCENE, options.route);
+  if (options.route) await page.route(url => url.pathname.endsWith('/' + SCENE), options.route);
   await page.goto(site.url + '/', options.wait ? { waitUntil: options.wait } : { waitUntil: 'load' });
   return { context, page, errors, sceneRequests };
 }
@@ -75,12 +75,17 @@ async function settled(page) {
   assert.fail('the scene keeps drawing when nothing is moving');
 }
 
-// Find a point over the object: first a little down and left of its tag anchor, then outwards in every direction.
-const offsets = [[-6, 24]];
+// Try each object's visible centre relative to its label, then search outwards.
+const centres = {
+  homelab: [-37, 75], kachka: [51, -87], classquest: [44, -40],
+  luna: [-11, 75], speedq: [8, 56], research: [71, -9]
+};
+const offsets = [];
 for (let dy = -60; dy <= 90; dy += 10) for (let dx = -60; dx <= 70; dx += 10) offsets.push([dx, dy]);
 offsets.sort((a, b) => Math.hypot(a[0] + 6, a[1] - 24) - Math.hypot(b[0] + 6, b[1] - 24));
 async function pointOn(page, key) {
-  for (const [dx, dy] of offsets) {
+  const candidates = [centres[key], ...offsets];
+  for (const [dx, dy] of candidates) {
     const tag = await page.locator(`[data-tag="${key}"]`).boundingBox();
     const x = tag.x - 10 + dx, y = tag.y + 14 + dy;
     await page.mouse.move(x - 40, y - 40);
@@ -116,6 +121,7 @@ async function pointOn(page, key) {
       });
       await page.waitForTimeout(1200);
       assert.equal(sceneRequests.length, 1, 'scene is requested on a desktop once the page is loaded');
+      assert.match(new URL(sceneRequests[0]).search, /^\?v=[a-f0-9]{12}$/, 'desk scene is versioned with its build');
       const poster = await page.locator('.desk-poster img').evaluate(img => ({ done: img.complete, width: img.naturalWidth, shown: img.getBoundingClientRect().width }));
       assert.ok(poster.done && poster.width > 0, 'still image is decoded before the scene arrives');
       assert.ok(!(await page.locator('[data-desk]').evaluate(el => el.classList.contains('has-3d'))), 'no 3D class while the scene is pending');
@@ -136,11 +142,9 @@ async function pointOn(page, key) {
           `${key} tag sits inside the desk box (${JSON.stringify(tag)} in ${JSON.stringify(desk)})`);
       }
       assert.equal(await page.locator('[data-desk-start]').isVisible(), false, 'start button is hidden on desktop');
-      const kachkaTag = page.locator('[data-tag="kachka"]');
-      assert.equal(await kachkaTag.evaluate(el => getComputedStyle(el).opacity), '0', 'Kachka label is hidden at rest');
-      const kachkaLink = page.getByRole('link', { name: 'Open the Kachka case study' });
+      const kachkaLink = page.getByRole('link', { name: 'Kachka case study from the desk' });
+      assert.equal(await kachkaLink.evaluate(el => getComputedStyle(el).opacity), '1', 'Kachka link is visible at rest');
       await kachkaLink.focus();
-      await page.waitForFunction(el => getComputedStyle(el).opacity === '1', await kachkaTag.elementHandle());
       await Promise.all([page.waitForURL('**/work/kachka/'), page.keyboard.press('Enter')]);
       await context.close();
     }
@@ -178,18 +182,23 @@ async function pointOn(page, key) {
       assert.equal(sceneRequests.length, 1, 'scene is requested once after the tap');
       assert.ok(!(await start.isVisible()), 'start button goes away once the scene is ready');
       assert.deepEqual(errors, [], 'no page errors on a phone');
-      await Promise.all([page.waitForURL('**/work/kachka/'), page.getByRole('link', { name: 'Open the Kachka case study' }).tap()]);
+      const kachkaLink = page.getByRole('link', { name: 'Kachka case study from the desk' });
+      const target = await kachkaLink.boundingBox();
+      assert.ok(target && target.width >= 44 && target.height >= 44, 'the desk link has a full-size touch target');
+      await Promise.all([page.waitForURL('**/work/kachka/'), kachkaLink.tap()]);
       await context.close();
     }
 
     // WebGL unavailable: the still image stays.
     {
-      const { context, page, errors } = await open(browser, site, { noWebGL: true });
-      await page.locator('[data-desk]').evaluate(el => el.scrollIntoView({ block: 'center' }));
-      await page.waitForTimeout(2500);
+      const { context, page, errors } = await open(browser, site, { noWebGL: true, phone: true, viewport: { width: 390, height: 844 } });
+      const start = page.locator('[data-desk-start]');
+      await start.tap();
+      await page.waitForFunction(() => document.querySelector('[data-desk-status]').textContent.length > 0);
       assert.ok(!(await page.locator('[data-desk]').evaluate(el => el.classList.contains('has-3d') || el.classList.contains('has-tags'))), 'no 3D or tag classes without WebGL');
       assert.ok(await page.locator('.desk-poster img').isVisible(), 'still image remains');
       assert.equal(await page.locator('.desk-poster').evaluate(el => getComputedStyle(el).visibility), 'visible');
+      assert.equal(await start.isVisible(), false, 'failed 3D does not leave a disabled button');
       assert.ok(await page.locator('.folder h3 a').first().isVisible(), 'folders still work');
       assert.deepEqual(errors, [], 'no page errors without WebGL');
       await Promise.all([page.waitForURL('**/work/kachka/'), page.getByRole('link', { name: 'Open the Kachka case study' }).click()]);

@@ -14,6 +14,12 @@ const partial = name => read(path.join(partialsDir, name + '.html'));
 const hash = text => `'sha256-${crypto.createHash('sha256').update(text).digest('base64')}'`;
 const escapeAttr = text => String(text).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
 
+function versioned(file) {
+  const content = fs.readFileSync(path.join(root, file));
+  const revision = crypto.createHash('sha256').update(content).digest('hex').slice(0, 12);
+  return `${file}?v=${revision}`;
+}
+
 function listPages(dir = pagesDir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
     const full = path.join(dir, entry.name);
@@ -54,7 +60,10 @@ function renderPage(rel) {
   const css = minifyCss((meta.css || 'base').split(/\s+/).map(name => read(path.join(root, 'css', name + '.css'))).join('\n'))
     .replace(/url\((['"]?)\.\.\//g, `url($1${base}`);
   const scripts = (meta.scripts || 'site').split(/\s+/).filter(Boolean)
-    .map(name => `<script src="${base}js/${name}.js" defer></script>`).join('');
+    .map(name => {
+      const file = `js/${name}.js`;
+      return `<script src="${base}${name === 'home' ? versioned(file) : file}" defer></script>`;
+    }).join('');
   const jsonld = meta.jsonld ? `<script type="application/ld+json">${JSON.stringify(JSON.parse(read(path.join(root, 'src', 'data', meta.jsonld + '.json'))))}</script>` : '';
   const csp = [
     "default-src 'self'", `script-src 'self' ${hash(themeScript)}`, `style-src 'self' ${hash(css)}`,
@@ -66,9 +75,17 @@ function renderPage(rel) {
     preload: (meta.preload || '').split(/\s+/).filter(Boolean).map(file => `<link rel="preload" href="${base}assets/fonts/${file}" as="font" type="font/woff2" crossorigin>`).join(''),
     ogTitle: escapeAttr(meta.ogTitle || meta.title), ogImage: origin + '/assets/' + (meta.ogImage || 'og-portfolio.jpg'),
     ogImageAlt: escapeAttr(meta.ogImageAlt || 'Barry Sampath, cybersecurity and IT automation'),
-    csp: escapeAttr(csp), themeScript, css, scripts, jsonld, content: includes(body)
+    csp: escapeAttr(csp), themeScript, css, scripts, jsonld
   };
-  const html = includes(partial('layout')).replace(/\{\{(\w+)\}\}/g, (whole, key) => (key in vars ? vars[key] : whole));
+  if (meta.body === 'home') {
+    // Keep the HTML, scene and its fallback images in sync across releases.
+    vars.deskScene = base + versioned('assets/desk/desk-scene.js');
+    vars.deskPosterNarrow = base + versioned('assets/desk/poster-narrow.webp');
+    vars.deskPosterWide = base + versioned('assets/desk/poster-wide.webp');
+  }
+  const fill = template => template.replace(/\{\{(\w+)\}\}/g, (whole, key) => (key in vars ? vars[key] : whole));
+  vars.content = fill(includes(body));
+  const html = fill(includes(partial('layout')));
   const missing = html.match(/\{\{\w+\}\}/);
   if (missing) throw new Error(`${rel} has an unknown placeholder ${missing[0]}`);
   return html;

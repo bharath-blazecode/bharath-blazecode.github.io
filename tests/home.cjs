@@ -150,7 +150,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       }
       assert.equal(await page.locator('.glance dt').count(), 5, 'five at-a-glance entries');
       assert.ok(await page.locator('[data-terminal-open]').isVisible(), 'terminal button is present');
-      await page.getByRole('link', { name: '2027 QUT Dean’s Scholar' }).focus();
+      await page.getByRole('link', { name: 'Selected for QUT’s 2027 Dean’s Scholars cohort' }).focus();
       await page.keyboard.press('Enter');
       await page.waitForURL('**/#deans-scholars');
       const recognition = page.getByRole('region', { name: 'QUT Faculty of Science Dean’s Scholars Program' });

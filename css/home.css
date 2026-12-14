@@ -1,4 +1,5 @@
 /* Homepage sections. Tokens and shared components are in base.css. */
+.home main { --section: clamp(44px, 6vw, 88px); }
 
 /* Opening */
 .hero { padding-block: clamp(30px, 4.4vw, 68px) clamp(34px, 4vw, 58px); }
@@ -13,6 +14,7 @@
 .lede .mark { white-space: nowrap; }
 .lede { max-width: 21em; font-size: clamp(1.32rem, 2.35vw, 2rem); line-height: 1.22; font-weight: 550; letter-spacing: -.02em; }
 .hero-sub { max-width: 35em; margin-top: 18px; color: var(--muted); }
+.hero-recognition { margin-top: 6px; color: var(--link); font-size: .94rem; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 26px; margin-top: 26px; }
 
 .glance-wrap { position: relative; }
@@ -21,8 +23,6 @@
 .glance dt { padding-top: 3px; }
 .glance dd { font-size: .97rem; line-height: 1.4; }
 .glance small { display: block; color: var(--muted); font-size: .88rem; }
-.glance > div:has(.glance-recognition) { padding-bottom: 0; }
-.glance-recognition { color: var(--link); font-size: .88rem; }
 
 /* The responder stands on the top rule of the list. One sprite sheet per pose. */
 .responder { position: absolute; right: -14px; bottom: calc(100% - 9px); width: 128px; height: 128px; overflow: hidden; cursor: pointer; --sheet: url(../assets/incident-responder/idle.png); --frames: 4; --time: 1.3s; --loops: 3; }
@@ -74,26 +74,27 @@
 .desk-canvas { opacity: 0; transition: opacity .45s linear; touch-action: pan-y; }
 .desk.has-3d .desk-canvas { opacity: 1; }
 .desk.has-3d .desk-poster { visibility: hidden; transition: visibility 0s .5s; }
-.desk-caption, .desk-hint { position: absolute; bottom: 16px; color: var(--stage-muted); }
-.desk-caption { left: 20px; }
-.desk-hint { right: 20px; }
-.desk-start { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); white-space: nowrap; }
-.desk-start:hover { transform: translateX(-50%) translateY(-2px); }
+.desk-hint { position: absolute; right: 20px; bottom: 16px; color: var(--stage-muted); pointer-events: none; }
 .desk :focus-visible { outline-color: var(--marker); }
 .desk-tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 9px; border-radius: 3px; background: #f3f4ef; color: #1d231c; font-family: var(--mono); font-size: .7rem; letter-spacing: .03em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s linear; will-change: transform; }
 .desk-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
 .desk-tag i { font-style: normal; opacity: .55; }
 .desk.has-tags .desk-tag { opacity: .92; }
-.desk.has-tags .desk-tag-on-demand { opacity: 0; }
 .desk.has-tags .desk-tag.is-active { opacity: 1; background: var(--marker); }
-.desk-project-link { margin-top: 6px; color: var(--link); }
+.desk:not(.has-3d) .desk-tag-link { display: none; }
+.desk.has-tags .desk-tag-link { min-height: 44px; translate: calc(-50% - 10px) 22px; opacity: 1; background: var(--marker); color: var(--marker-ink); pointer-events: auto; font-weight: 700; }
+.desk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 10px; }
+.desk-project-link { color: var(--link); }
+.desk-status { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
+.desk-status:empty { position: absolute; }
 
 /* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
    Four across on a wide screen, two when the cards would be too narrow for their tabs. */
-.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.2vw, 34px); row-gap: clamp(250px, 26vw, 345px); margin-top: clamp(118px, 11vw, 156px); perspective: 1600px; }
+.work { padding-bottom: calc(var(--section) / 2); }
+.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.2vw, 34px); row-gap: clamp(136px, 13vw, 156px); margin-top: clamp(108px, 10vw, 144px); perspective: 1600px; }
 .folder { position: relative; display: flex; }
 .folder-sheets { position: absolute; inset: 0 12px auto; height: 0; }
-.sheet { position: absolute; bottom: -64px; overflow: hidden; border: 1px solid #c3c9bb; border-radius: 3px; background: #fbfbf7; color: #1d231c; box-shadow: 0 10px 18px -12px #0007; transition: transform .5s var(--ease); }
+.sheet { position: absolute; bottom: -64px; max-width: 160px; overflow: hidden; border: 1px solid #c3c9bb; border-radius: 3px; background: #fbfbf7; color: #1d231c; box-shadow: 0 10px 18px -12px #0007; transition: transform .5s var(--ease); }
 .sheet-shot { right: 2%; width: 60%; aspect-ratio: 4 / 3; transform: translateY(-34px) rotate(3deg); }
 .sheet-shot img { width: 100%; height: 100%; object-fit: cover; }
 .sheet-receipt img { object-position: center top; }
@@ -102,15 +103,6 @@
 .sheet-note em { font-size: clamp(1rem, 1.5vw, 1.32rem); line-height: 1.08; }
 .folder:hover .sheet-shot, .folder:focus-within .sheet-shot { transform: translate(8%, -96px) rotate(8deg); }
 .folder:hover .sheet-note, .folder:focus-within .sheet-note { transform: translate(-6%, -74px) rotate(-9deg); }
-/* Touch screens have no hover, so the sheets fan out as each folder scrolls through the screen. */
-@keyframes fan-shot { to { transform: translate(6%, -58px) rotate(7deg); } }
-@keyframes fan-note { to { transform: translate(-5%, -44px) rotate(-8deg); } }
-@media (hover: none) and (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sheet-shot { animation: fan-shot linear both; animation-timeline: view(); animation-range: cover 22% cover 46%; }
-    .sheet-note { animation: fan-note linear both; animation-timeline: view(); animation-range: cover 22% cover 46%; }
-  }
-}
 .folder-front { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 26px 26px 24px; border: 1px solid var(--line); border-radius: 0 8px 8px 8px; background: var(--panel); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
 .folder:hover .folder-front, .folder:focus-within .folder-front { transform: rotateX(-7deg); }
 .folder-tab { position: absolute; left: -1px; bottom: 100%; display: flex; align-items: center; max-width: 100%; height: 32px; padding: 0 12px; font-size: clamp(.58rem, .92vw, .72rem); letter-spacing: .02em; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--panel); color: var(--ink); overflow: hidden; white-space: nowrap; }
@@ -137,18 +129,19 @@
 }
 
 /* The home lab question, as one line that runs in the terminal. */
-.trace-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px 26px; align-items: center; margin-top: clamp(40px, 5vw, 72px); padding: 6px 24px 6px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+.trace-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px 26px; align-items: center; margin-top: clamp(30px, 4vw, 56px); padding: 6px 24px 6px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .trace-responder { position: relative; right: auto; bottom: auto; margin: -18px -22px -6px -18px; cursor: default; }
 .trace-line { font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; }
 .trace-cmd { padding: 8px 12px; border-radius: 4px; background: var(--stage); color: var(--marker); font-size: .82rem; white-space: nowrap; }
 .js .trace-fallback { display: none; }
 
-.aside-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 8px var(--gap); align-items: baseline; margin-top: clamp(40px, 5vw, 72px); padding-top: 22px; border-top: 2px solid var(--ink); }
+.aside-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) auto; gap: 8px var(--gap); align-items: baseline; margin-top: clamp(30px, 4vw, 56px); padding-top: 18px; border-top: 2px solid var(--ink); }
 .aside-row .chip { grid-column: 1 / -1; }
 .aside-row h3 { font-size: clamp(1.5rem, 2.4vw, 2rem); }
 .aside-row p { font-size: .97rem; color: var(--muted); }
 
 /* Experience: roles are points on a path; one role at a time opens in the panel below. */
+.experience { padding-top: calc(var(--section) / 2); }
 .experience-path { margin-bottom: clamp(26px, 3vw, 40px); }
 .experience-swipe { display: none; margin-bottom: 10px; }
 .experience-map { view-timeline: --xp block; }
@@ -219,7 +212,7 @@ details[open] > summary .plus::after { transform: rotate(0deg); }
 .has-experience-path .experience-layout { border-bottom: 1px solid var(--line); }
 
 /* Research on the homepage is a short teaser on a yellow band; the page at /research/ has the detail. */
-.research { color-scheme: light; --paper: #f3f4ef; --ink: #1d231c; --muted: #3f4a3b; --line: rgba(29, 35, 28, .28); background: var(--marker); color: var(--ink); padding-block: clamp(56px, 7vw, 96px); }
+.research { color-scheme: light; --paper: #f3f4ef; --ink: #1d231c; --muted: #3f4a3b; --line: rgba(29, 35, 28, .28); background: var(--marker); color: var(--ink); }
 .research-teaser { display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4fr); gap: var(--gap); align-items: end; }
 .research h2 { margin-top: 14px; font-size: clamp(2rem, 4.6vw, 4rem); }
 .research-question em { font-size: clamp(1.5rem, 2.4vw, 2.1rem); line-height: 1.1; }
@@ -244,8 +237,7 @@ details[open] > summary .plus::after { transform: rotate(0deg); }
 .about { background: var(--panel); }
 .about-grid { display: grid; grid-template-columns: minmax(0, 7.4fr) minmax(0, 4fr); gap: var(--gap); align-items: start; }
 .about h2 { font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
-.about-lead { margin: clamp(22px, 3vw, 40px) 0 22px; max-width: 16em; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.08; font-weight: 750; letter-spacing: -.03em; }
-.about-bio > p:not(.about-lead) { max-width: 34em; margin-top: 14px; font-size: 1.1rem; }
+.about-bio > p { max-width: 34em; margin-top: 14px; font-size: 1.1rem; }
 .about-side { display: grid; gap: 26px; }
 .about-block { padding-top: 14px; border-top: 2px solid var(--ink); }
 .about-block h3, .background-ledger h3 { margin-bottom: 10px; font-weight: 400; }
@@ -285,20 +277,23 @@ html:not(.js) [data-chess-start] { display: none; }
 
 @media (max-width: 900px) {
   .hero-grid, .research-grid, .about-grid { grid-template-columns: 1fr; }
-  .hero-grid { gap: 86px; }
+  .hero-grid { gap: 60px; }
+  .hero .responder { scale: .8; transform-origin: bottom right; }
   .proof { grid-template-columns: 1fr; }
   .proof-item, .proof-item + .proof-item { padding: 20px 0 22px; border-left: 0; }
   .proof-item + .proof-item { border-top: 1px solid var(--line); }
   .desk { aspect-ratio: 1.25; }
-  .desk-tag:not(.desk-tag-on-demand), .desk-hint { display: none; }
-  .desk-caption { right: 20px; bottom: auto; top: 14px; }
-  .folders { grid-template-columns: 1fr; gap: 156px; margin-top: 156px; }
-  .sheet { max-width: 200px; }
+  .desk-tags, .desk-hint { display: none; }
+  .folders { grid-template-columns: 1fr; gap: 78px; margin-top: 70px; }
+  .sheet-note { display: none; }
+  .sheet-shot { bottom: -47px; max-width: 132px; transform: translateY(-10px) rotate(4deg); }
+  .folder:hover .sheet-shot, .folder:focus-within .sheet-shot { transform: translateY(-16px) rotate(7deg); }
   .folder-tab { font-size: .66rem; }
   .aside-row { grid-template-columns: 1fr; }
   .trace-strip { grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px 16px 4px; }
   .trace-cmd, .trace-strip .button, .trace-fallback { grid-column: 1 / -1; justify-self: start; margin-left: 14px; white-space: normal; }
 
+  .about-grid { gap: 24px; }
   .role summary, .role-detail, .research-teaser { grid-template-columns: 1fr; gap: 10px; }
   .role-time span { display: inline; margin-left: 12px; }
   .role-detail > * { grid-column: 1; }
@@ -324,7 +319,7 @@ html:not(.js) [data-chess-start] { display: none; }
 }
 
 @media print {
-  .desk, .desk-project-link, .folder-sheets, .responder { display: none !important; }
+  .desk, .desk-actions, .folder-sheets, .responder { display: none !important; }
   .folders { margin-top: 40px; row-gap: 40px; }
   details > * { display: block !important; }
   .experience-path, .experience-empty, .experience-detail-head { display: none !important; }
