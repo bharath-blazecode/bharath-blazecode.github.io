@@ -80,7 +80,7 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const [landmarkX, landmarkY] = locationOf(landmark);
-    walk([landmarkX - 7, landmarkY + 8]);
+    walk([landmarkX - 11, landmarkY + 5]);
     choose(landmark, landmark, event.detail === 0);
   }));
   terrain.addEventListener('click', event => {
