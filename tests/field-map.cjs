@@ -15,20 +15,29 @@ const { startSite } = require('./helpers/site.cjs');
       ['ITDR Home Lab', '/work/homelab/'], ['Kachka', '/work/kachka/'], ['ClassQuest', '/work/classquest/'],
       ['LUNA', '/work/luna/'], ['SpeedQ', '/work/speedq/'], ['Research', '/research/']
     ]) {
-      await desktop.locator('[data-landmark]').getByText(name, { exact: true }).click();
-      const dialog = desktop.getByRole('dialog', { name });
-      await dialog.waitFor();
+      const landmark = desktop.locator('[data-landmark]').getByText(name, { exact: true });
+      const selection = desktop.locator('[data-map-selection]');
+      await landmark.hover();
+      assert.equal(await selection.isVisible(), false);
+      await landmark.click();
+      await selection.waitFor();
+      assert.match(await selection.innerText(), new RegExp(name));
       assert.equal(new URL(desktop.url()).pathname, '/');
-      assert.equal(new URL(await dialog.getByRole('link', { name: 'Yes, open page' }).getAttribute('href')).pathname, route);
+      assert.equal(new URL(await selection.getByRole('link', { name: 'Open project' }).getAttribute('href')).pathname, route);
       await desktop.keyboard.press('Escape');
-      await dialog.waitFor({ state: 'hidden' });
+      await selection.waitFor({ state: 'hidden' });
       assert.equal(await desktop.evaluate(() => document.activeElement.dataset.name), name);
     }
     await desktop.reload();
     const terrain = desktop.locator('[data-map-terrain]');
+    const selection = desktop.locator('[data-map-selection]');
     await terrain.focus();
-    for (let i = 0; i < 9 && !(await desktop.getByRole('dialog').isVisible()); i++) await desktop.keyboard.press('ArrowUp');
-    await desktop.getByRole('dialog', { name: 'Kachka' }).waitFor();
+    await desktop.keyboard.press('ArrowLeft');
+    for (let step = 0; step < 10; step++) await desktop.keyboard.press('ArrowUp');
+    assert.equal(await selection.isVisible(), false);
+    await desktop.keyboard.press('Enter');
+    await selection.waitFor();
+    assert.match(await selection.innerText(), /Kachka/);
     await desktop.getByRole('button', { name: 'Stay here' }).click();
     await desktop.waitForFunction(() => document.activeElement.matches('[data-map-terrain]'));
     await desktop.close();
@@ -41,8 +50,8 @@ const { startSite } = require('./helpers/site.cjs');
       assert.ok(box.width >= 44 && box.height >= 44);
     }
     await mobile.locator('.map-luna').tap();
-    await mobile.getByRole('dialog', { name: 'LUNA' }).waitFor();
-    await Promise.all([mobile.waitForURL('**/work/luna/'), mobile.getByRole('link', { name: 'Yes, open page' }).tap()]);
+    await mobile.locator('[data-map-selection]').waitFor();
+    await Promise.all([mobile.waitForURL('**/work/luna/'), mobile.getByRole('link', { name: 'Open project' }).tap()]);
     await mobile.close();
 
     const fallback = await browser.newPage({ javaScriptEnabled: false });
