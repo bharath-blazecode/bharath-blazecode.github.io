@@ -162,7 +162,6 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
     // 5. Reduced motion.
     {
       const { context, page } = await open(browser, site, { reducedMotion: 'reduce' });
-      // The desk poster hides after a 0.5s visibility delay once the scene loads, so let that settle first.
       await page.waitForTimeout(1500);
       assert.equal(await running(page), 0, 'no animation running after load');
       await scrollThrough(page);
@@ -249,7 +248,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         assert.ok(await link.isVisible(), `${key} link visible`);
         assert.equal(await link.getAttribute('href'), `work/${key}/`);
       }
-      assert.ok(await page.locator('.desk-poster img').isVisible(), 'desk still image shows');
+      assert.equal(await page.locator('[data-landmark]').count(), 6, 'all map links are available without JavaScript');
       assert.equal(await page.locator('[data-experience-path]').isVisible(), false, 'experience path stays hidden');
       assert.equal(await page.locator('#experience.has-experience-path').count(), 0, 'no path class without JavaScript');
       const roleOpen = await page.locator('[data-experience-roles] > details.role').evaluateAll(items => items.map(item => item.open));
@@ -297,7 +296,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       const foreign = [];
       page.on('response', async response => {
         const url = new URL(response.url());
-        if (url.pathname.endsWith('.js') && !/desk-scene/.test(url.pathname)) scripts.push(url.pathname);
+        if (url.pathname.endsWith('.js')) scripts.push(url.pathname);
       });
       page.on('pageerror', error => problems.push('pageerror: ' + error.message));
       page.on('console', message => { if (message.type() === 'error') problems.push('console: ' + message.text()); });

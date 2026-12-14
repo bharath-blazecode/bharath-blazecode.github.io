@@ -14,7 +14,6 @@
     "test:all": "node tests/run-all.cjs",
     "test:browser": "node tests/browser.cjs",
     "test:home": "node tests/home.cjs",
-    "test:desk": "node tests/desk.cjs",
     "test:terminal": "node tests/terminal.cjs",
     "test:explainer": "node tests/explainer.cjs",
     "test:homelab": "node tests/homelab.cjs",
@@ -22,16 +21,14 @@
     "test:mobile": "node tests/mobile.cjs",
     "test:writing": "node tests/writing.cjs",
     "check:writing": "node tools/check-writing.cjs",
-    "bundle:desk": "node tools/bundle-desk.cjs && node tools/desk-poster.cjs",
     "images": "node tools/images.cjs",
     "test:experience": "node tests/experience.cjs",
     "test:research": "node tests/research.cjs",
-    "test:chess": "node tests/chess.cjs"
+    "test:chess": "node tests/chess.cjs",
+    "test:field-map": "node tests/field-map.cjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",
-    "esbuild": "0.28.2",
-    "playwright": "1.62.1",
-    "three": "0.187.0"
+    "playwright": "1.62.1"
   }
 }

@@ -66,27 +66,45 @@
 .proof-go .icon, .folder-go .icon { transition: transform .3s var(--ease); }
 .proof-item:hover .proof-go .icon, .folder:hover .folder-go .icon { transform: translateX(5px); }
 
-/* The desk */
-.desk { position: relative; isolation: isolate; aspect-ratio: 2.35; overflow: hidden; border-radius: 8px; background: radial-gradient(ellipse at 50% 60%, var(--stage-2), var(--stage) 74%); color: var(--stage-ink); }
-[data-theme=dark] .desk { outline: 1px solid var(--line); }
-.desk-poster, .desk-poster img, .desk-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.desk-poster img { object-fit: cover; }
-.desk-canvas { opacity: 0; transition: opacity .45s linear; touch-action: pan-y; }
-.desk.has-3d .desk-canvas { opacity: 1; }
-.desk.has-3d .desk-poster { visibility: hidden; transition: visibility 0s .5s; }
-.desk-hint { position: absolute; right: 20px; bottom: 16px; color: var(--stage-muted); pointer-events: none; }
-.desk :focus-visible { outline-color: var(--marker); }
-.desk-tag { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px 6px 9px; border-radius: 3px; background: #f3f4ef; color: #1d231c; font-family: var(--mono); font-size: .7rem; letter-spacing: .03em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .3s linear; will-change: transform; }
-.desk-tag::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.desk-tag i { font-style: normal; opacity: .55; }
-.desk.has-tags .desk-tag { opacity: .92; }
-.desk.has-tags .desk-tag.is-active { opacity: 1; background: var(--marker); }
-.desk:not(.has-3d) .desk-tag-link { display: none; }
-.desk.has-tags .desk-tag-link { min-height: 44px; translate: calc(-50% - 10px) 22px; opacity: 1; background: var(--marker); color: var(--marker-ink); pointer-events: auto; font-weight: 700; }
-.desk-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-top: 10px; }
-.desk-project-link { color: var(--link); }
-.desk-status { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
-.desk-status:empty { position: absolute; }
+/* Riverside Field Map */
+.field-map { --map-ink: #f7ebcb; --map-panel: #192f2b; overflow: hidden; border: 1px solid #57705c; border-radius: 9px; background: var(--map-panel); color: var(--map-ink); }
+.field-map-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 15px clamp(14px, 3vw, 28px); }
+.field-map-header h3 { font-size: clamp(1.15rem, 2vw, 1.48rem); letter-spacing: -.015em; }
+.field-map-header p { color: #d7dfc3; font-size: .86rem; }
+.map-terrain { position: relative; isolation: isolate; aspect-ratio: 1.8; background: #47634b url(../assets/map/riverside.png) center / 100% 100% no-repeat; image-rendering: pixelated; }
+.map-terrain:focus-visible { outline: 2px solid #f1dc81; outline-offset: -4px; }
+.map-landmark { position: absolute; z-index: 2; left: var(--map-x); top: var(--map-y); translate: -50% -50%; display: grid; justify-items: center; gap: 4px; min-width: 44px; min-height: 44px; text-decoration: none; text-align: center; }
+.map-landmark img { width: clamp(36px, 6.4vw, 78px); height: auto; image-rendering: pixelated; filter: drop-shadow(3px 4px 0 #192f2b63); }
+.map-landmark span { padding: 3px 7px; border-radius: 3px; background: #1a322c; color: #fff0cc; font: .78rem/1.25 var(--mono); white-space: nowrap; }
+.map-landmark:hover span, .map-landmark:focus-visible span { background: #f1dc81; color: #18322a; }
+.map-landmark:focus-visible { outline-color: #f1dc81; }
+.map-homelab, .map-luna { --map-x: 18%; }
+.map-kachka, .map-speedq { --map-x: 50%; }
+.map-classquest, .map-research { --map-x: 82%; }
+.map-homelab, .map-kachka, .map-classquest { --map-y: 25%; }
+.map-luna, .map-speedq, .map-research { --map-y: 73%; }
+.map-luna { padding-inline: 12px; }
+.map-bird { position: absolute; z-index: 3; left: 50%; top: 49%; width: clamp(30px, 5vw, 56px); height: auto; transform: translate(-50%, -50%) scaleX(var(--facing, 1)); image-rendering: pixelated; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .map-bird.is-walking { animation: bird-step .24s steps(2) infinite; }
+  .field-map.is-playable .map-luna img { animation: robot-patrol 5s ease-in-out infinite alternate; }
+  .field-map.is-reading .map-luna img, .field-map .map-luna:hover img, .field-map .map-luna:focus-within img { animation-play-state: paused; }
+}
+@keyframes bird-step { 50% { margin-top: -4px; } }
+@keyframes robot-patrol { from { transform: translate(-12%, 4%); } to { transform: translate(15%, -8%); } }
+.map-dialog { width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 25px; border: 1px solid #728368; border-radius: 9px; background: var(--map-panel); color: var(--map-ink); }
+.map-dialog::backdrop { background: #101d19b8; }
+.map-dialog h3 { font-size: 1.6rem; }
+.map-dialog p { margin-top: 12px; }
+.map-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
+.map-dialog-actions .tool { border-color: #9cad91; }
+.map-dialog :focus-visible { outline-color: #f1dc81; }
+
+@media (max-width: 560px) {
+  .map-terrain { aspect-ratio: 1.3; }
+  .map-landmark span { padding-inline: 4px; font-size: .65rem; }
+  .field-map-header p { font-size: .8rem; }
+}
 
 /* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
    Four across on a wide screen, two when the cards would be too narrow for their tabs. */
@@ -282,8 +300,6 @@ html:not(.js) [data-chess-start] { display: none; }
   .proof { grid-template-columns: 1fr; }
   .proof-item, .proof-item + .proof-item { padding: 20px 0 22px; border-left: 0; }
   .proof-item + .proof-item { border-top: 1px solid var(--line); }
-  .desk { aspect-ratio: 1.25; }
-  .desk-tags, .desk-hint { display: none; }
   .folders { grid-template-columns: 1fr; gap: 78px; margin-top: 70px; }
   .sheet-note { display: none; }
   .sheet-shot { bottom: -47px; max-width: 132px; transform: translateY(-10px) rotate(4deg); }
@@ -319,7 +335,7 @@ html:not(.js) [data-chess-start] { display: none; }
 }
 
 @media print {
-  .desk, .desk-actions, .folder-sheets, .responder { display: none !important; }
+  .field-map, .folder-sheets, .responder { display: none !important; }
   .folders { margin-top: 40px; row-gap: 40px; }
   details > * { display: block !important; }
   .experience-path, .experience-empty, .experience-detail-head { display: none !important; }

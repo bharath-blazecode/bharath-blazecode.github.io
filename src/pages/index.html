@@ -2,7 +2,7 @@
 title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
 css: base home
-scripts: site home
+scripts: site home field-map
 preload: archivo-variable.woff2 source-serif-italic.woff2
 jsonld: person
 body: home
@@ -48,27 +48,29 @@ body: home
       <p>I build projects to understand how systems behave. Each case study says what I did and what the team did.</p>
     </div>
 
-    <div class="desk reveal" data-desk data-desk-src="{{deskScene}}">
-      <picture class="desk-poster">
-        <source media="(max-width: 900px)" srcset="{{deskPosterNarrow}}" width="882" height="706">
-        <img src="{{deskPosterWide}}" alt="Illustrated desk with the yellow Kachka smartphone beside the keyboard" width="1980" height="842" fetchpriority="low" decoding="async">
-      </picture>
-      <canvas class="desk-canvas" data-desk-canvas aria-hidden="true"></canvas>
-      <div class="desk-tags" data-desk-tags aria-hidden="true">
-        <span class="desk-tag" data-tag="homelab">Monitor <i>/</i> ITDR Home Lab</span>
-        <span class="desk-tag" data-tag="classquest">Game folder <i>/</i> ClassQuest</span>
-        <span class="desk-tag" data-tag="luna">Robot <i>/</i> LUNA</span>
-        <span class="desk-tag" data-tag="speedq">Desk phone <i>/</i> SpeedQ</span>
-        <span class="desk-tag" data-tag="research">Notebook <i>/</i> Research</span>
+    <section class="field-map reveal" aria-labelledby="field-map-title" data-field-map>
+      <div class="field-map-header">
+        <h3 id="field-map-title">Riverside Field Map</h3>
+        <p id="field-map-help" data-map-help hidden>Tap a landmark or use the arrow keys to walk.</p>
       </div>
-      <a class="desk-tag desk-tag-link" data-tag="kachka" data-desk-link="kachka" href="work/kachka/" hidden>Kachka<span class="sr-only"> case study from the desk</span></a>
-      <p class="label desk-hint" data-desk-hint hidden>Select a desk object to open its project.</p>
-    </div>
-    <div class="desk-actions">
-      <button class="button marker desk-start" type="button" data-desk-start hidden>Explore the desk in 3D</button>
-      <a class="textlink desk-project-link" data-desk-link="kachka" href="work/kachka/">Open the Kachka case study</a>
-      <p class="desk-status" data-desk-status role="status"></p>
-    </div>
+      <div class="map-terrain" data-map-terrain>
+        <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab.png" width="32" height="32" alt=""><span>ITDR Home Lab</span></a>
+        <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka.png" width="32" height="32" alt=""><span>Kachka</span></a>
+        <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest.png" width="32" height="32" alt=""><span>ClassQuest</span></a>
+        <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna.png" width="32" height="32" alt=""><span>LUNA</span></a>
+        <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq.png" width="32" height="32" alt=""><span>SpeedQ</span></a>
+        <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research.png" width="32" height="32" alt=""><span>Research</span></a>
+        <img class="map-bird" data-map-bird src="assets/map/bird.png" width="32" height="32" alt="" aria-hidden="true">
+      </div>
+      <dialog class="map-dialog" data-map-dialog aria-labelledby="map-dialog-title" aria-describedby="map-dialog-copy">
+        <h3 id="map-dialog-title" data-map-destination></h3>
+        <p id="map-dialog-copy">Leave the map and open this project page?</p>
+        <div class="map-dialog-actions">
+          <form method="dialog"><button class="tool" autofocus>Stay here</button></form>
+          <a class="button marker" data-map-continue href="#work">Yes, open page</a>
+        </div>
+      </dialog>
+    </section>
 
     <div class="folders">
       <article class="folder reveal" data-object="homelab">
