@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 130" role="img" aria-label="Kachka’s Dr. Bin Chicken mascot">
+  <title>Dr. Bin Chicken</title>
+  <desc>Original Kachka mascot by Las Nubes. Steady pose extracted from src/ui/Ibis.tsx at revision 21474368e99d9d604898c61a705e9944668fe87f.</desc>
+  <g fill="none" stroke="#1c1f25" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M46 90L44 108L40 122M40 122l-7 3M40 122l6 4"/>
+    <path d="M60 90L62 108L60 122M60 122l-7 3M60 122l6 4"/>
+  </g>
+  <path fill="#1c1f25" d="M24 66L8 60L18 70L6 74L20 78L10 86L28 82Z"/>
+  <ellipse fill="#fafaf4" stroke="#1c1f25" stroke-width="3" cx="52" cy="72" rx="30" ry="21"/>
+  <path fill="none" stroke="#1c1f25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M36 70Q52 84 70 72"/>
+  <path fill="none" stroke="#1c1f25" stroke-width="9" stroke-linecap="round" d="M72 62Q84 52 86 34"/>
+  <circle fill="#1c1f25" cx="87" cy="28" r="10"/>
+  <path fill="none" stroke="#1c1f25" stroke-width="5" stroke-linecap="round" d="M95 27Q116 28 113 62"/>
+  <circle fill="#fafaf4" cx="89" cy="25" r="4.2"/>
+  <circle fill="#1c1f25" cx="90" cy="26.5" r="1.7"/>
+  <path fill="#1c1f25" d="M84.6 25a4.4 4.4 0 0 1 8.8 0z"/>
+</svg>

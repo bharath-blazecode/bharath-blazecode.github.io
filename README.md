@@ -82,7 +82,9 @@ The primary content and navigation are ordinary HTML. There is one header naviga
 
 Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-The Riverside Field Map in Selected work is original pixel artwork. Tap a landmark or walk the traveler with the arrow keys and press Enter nearby. The map shows a confirmation below the artwork before opening a project page. The landmark links work without JavaScript. To add a landmark, add its project link and sprite in the homepage map, then set its position in the homepage stylesheet. The movement and confirmation logic reads the landmark links from the page.
+The Moonlit Field Map in Selected work uses painted scenery and transparent landmark sprites. Dr. Bin Chicken is the original Kachka mascot by Las Nubes, extracted from the canonical steady pose. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
+
+Tap a landmark or walk the traveler with the arrow keys and press Enter nearby. The map shows a confirmation below the artwork before opening a project page. The landmark links work without JavaScript. To add a landmark, add its project link and sprite in the homepage map, then set its position for the desktop and mobile compositions in the homepage stylesheet. The movement and confirmation logic reads the landmark links from the page.
 
 The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 

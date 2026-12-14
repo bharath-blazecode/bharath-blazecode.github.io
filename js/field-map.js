@@ -12,7 +12,7 @@
   const landmarks = [...map.querySelectorAll('[data-landmark]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const steps = { ArrowUp: [0, -3], ArrowDown: [0, 3], ArrowLeft: [-2, 0], ArrowRight: [2, 0] };
-  let x = 50, y = 49, frame = 0;
+  let x = 37, y = 53, frame = 0;
   let returnFocus = null;
 
   terrain.tabIndex = 0;
@@ -80,7 +80,8 @@
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const [landmarkX, landmarkY] = locationOf(landmark);
-    walk([landmarkX - 11, landmarkY + 5]);
+    // Stop on the clearing side of the landmark, away from the shoreline.
+    walk([landmarkX + (landmarkX < 50 ? 11 : -11), landmarkY + (landmarkY < 50 ? 6 : -6)]);
     choose(landmark, landmark, event.detail === 0);
   }));
   terrain.addEventListener('click', event => {
