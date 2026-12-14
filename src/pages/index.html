@@ -1,7 +1,7 @@
 <!--page
 title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
-css: base home
+css: base home field-effects
 scripts: site home field-map
 preload: archivo-variable.woff2 source-serif-italic.woff2
 jsonld: person
@@ -51,16 +51,26 @@ body: home
     <section class="field-map reveal" aria-labelledby="field-map-title" data-field-map>
       <div class="field-map-header">
         <h3 id="field-map-title">Moonlit Field Map</h3>
-        <p id="field-map-help" data-map-help hidden><span class="map-help-touch">Tap a landmark to choose it.</span><span class="map-help-keyboard">Choose a landmark, or walk with the arrow keys and press Enter nearby.</span></p>
+        <p id="field-map-help" data-map-help hidden><span class="map-help-touch">Tap the ground to walk. Tap a landmark to choose it.</span><span class="map-help-keyboard">Choose a landmark, or walk with the arrow keys and press Enter nearby.</span></p>
+      </div>
+      <div class="map-controls" data-map-controls hidden>
+        <div class="map-traveler-options" role="group" aria-label="Traveler">
+          <button class="tool" type="button" data-map-character="woman" aria-pressed="true">Woman</button>
+          <button class="tool" type="button" data-map-character="man" aria-pressed="false">Man</button>
+        </div>
+        <button class="tool map-motion-toggle" type="button" data-map-motion>Pause scenery</button>
       </div>
       <div class="map-terrain" data-map-terrain>
-        <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab-moonlit.webp" width="340" height="225" alt=""><span>ITDR Home Lab</span></a>
-        <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka-canonical-ibis.svg" width="120" height="130" alt=""><span>Kachka</span></a>
-        <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest-moonlit.webp" width="340" height="220" alt=""><span>ClassQuest</span></a>
-        <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna-moonlit.webp" width="340" height="327" alt=""><span>LUNA</span></a>
-        <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq-moonlit.webp" width="340" height="255" alt=""><span>SpeedQ</span></a>
-        <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research-moonlit.webp" width="340" height="275" alt=""><span>Research</span></a>
-        <img class="map-traveler" data-map-traveler src="assets/map/traveler-moonlit.webp" width="119" height="340" alt="" aria-hidden="true">
+        <div class="map-world" data-map-world>
+          <!-- @include field-effects -->
+          <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab-moonlit.webp" width="340" height="225" alt=""><span>ITDR Home Lab</span></a>
+          <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka-canonical-ibis.svg" width="120" height="130" alt=""><span>Kachka</span></a>
+          <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest-moonlit.webp" width="340" height="220" alt=""><span>ClassQuest</span></a>
+          <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna-moonlit.webp" width="340" height="327" alt=""><span>LUNA</span></a>
+          <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq-moonlit.webp" width="340" height="255" alt=""><span>SpeedQ</span></a>
+          <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research-moonlit.webp" width="340" height="275" alt=""><span>Research</span></a>
+          <span class="map-traveler" data-map-traveler aria-hidden="true"></span>
+        </div>
       </div>
       <div class="map-selection" data-map-selection hidden>
         <p>Open <strong data-map-destination></strong>?</p>
