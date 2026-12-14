@@ -75,13 +75,16 @@ async function settled(page) {
   assert.fail('the scene keeps drawing when nothing is moving');
 }
 
-// Find a point over the object: first a little down and left of its tag anchor, then outwards in every direction.
-const offsets = [[-6, 24]];
+// Try each object's visible centre relative to its label, then search outwards.
+const centres = {
+  homelab: [-37, 75], kachka: [51, -87], classquest: [44, -40],
+  luna: [-11, 75], speedq: [8, 56], research: [71, -9]
+};
+const offsets = [];
 for (let dy = -60; dy <= 90; dy += 10) for (let dx = -60; dx <= 70; dx += 10) offsets.push([dx, dy]);
 offsets.sort((a, b) => Math.hypot(a[0] + 6, a[1] - 24) - Math.hypot(b[0] + 6, b[1] - 24));
 async function pointOn(page, key) {
-  // Kachka’s link sits below the phone so it does not cover the other objects.
-  const candidates = key === 'kachka' ? [[47, -70], ...offsets] : offsets;
+  const candidates = [centres[key], ...offsets];
   for (const [dx, dy] of candidates) {
     const tag = await page.locator(`[data-tag="${key}"]`).boundingBox();
     const x = tag.x - 10 + dx, y = tag.y + 14 + dy;
