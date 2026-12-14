@@ -77,12 +77,6 @@ function renderPage(rel) {
     ogImageAlt: escapeAttr(meta.ogImageAlt || 'Barry Sampath, cybersecurity and IT automation'),
     csp: escapeAttr(csp), themeScript, css, scripts, jsonld
   };
-  if (meta.body === 'home') {
-    // Keep the HTML, scene and its fallback images in sync across releases.
-    vars.deskScene = base + versioned('assets/desk/desk-scene.js');
-    vars.deskPosterNarrow = base + versioned('assets/desk/poster-narrow.webp');
-    vars.deskPosterWide = base + versioned('assets/desk/poster-wide.webp');
-  }
   const fill = template => template.replace(/\{\{(\w+)\}\}/g, (whole, key) => (key in vars ? vars[key] : whole));
   vars.content = fill(includes(body));
   const html = fill(includes(partial('layout')));

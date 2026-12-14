@@ -41,17 +41,17 @@ node node_modules/playwright/cli.js install chromium
 npm run test:all
 ```
 
-`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:desk`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
+`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:field-map`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
 
 ## How the site is put together
 
 Pages live in `src/pages` and share one layout, header and footer from `src/partials`. `tools/build.cjs` renders them into `dist/`. Each page starts with a short block that names its title, description, stylesheets and scripts. The build inlines the CSS for each page, so the first paint needs one request, and writes a Content-Security-Policy with hashes for the inline theme script and styles. Navigation is edited in one place, `src/partials/header.html`.
 
 ```text
-src/pages/                  the eight pages: home, research, 404 and work/*
+src/pages/                  home, research, 404 and work/*
 src/partials/               layout, header, footer and the research explainer
 src/data/                   JSON-LD for the homepage and the research page
-src/desk-scene.js           source for the 3D desk (bundled with Three.js into assets/desk/)
+js/field-map.js             bird movement and project confirmation
 css/base.css                design tokens and shared components
 css/home.css                homepage sections
 css/case.css                case studies, Scoreboard and 404
@@ -60,19 +60,19 @@ css/terminal.css            terminal overlay
 css/explainer.css           research explainer
 js/theme.js                 applies a saved theme before first paint
 js/site.js                  theme control, menu, scroll reveals, terminal loader
-js/home.js                  desk loading, project folders, responder, Experience path
+js/home.js                  responder and Experience path
 js/chess.js                 chess game, loaded on request; js/chess-engine.js is its search
 js/terminal.js              terminal engine; js/terminal-data.js holds its files
 js/explainer.js, js/homelab.js, js/classquest.js   page components
-assets/                     images, fonts, the desk bundle and still images
+assets/                     images, fonts, the field map and sprites
 resume/                     downloadable resume PDF
-tools/                      build, serve, verify, writing check, image and desk helpers
+tools/                      build, serve, verify, writing check, and image helpers
 tests/                      Playwright suites
 llms.txt                    plain-text summary for tools that read sites
 past looks/                 dated screenshots of earlier designs (not published)
 ```
 
-After editing `src/desk-scene.js`, run `npm run bundle:desk` to rebuild the bundle and the still images. `npm run images` remakes the WebP copies of the screenshots. Three.js 0.187.0 is MIT-licensed; its licence is in `assets/desk/THREE-LICENSE.txt`.
+`npm run images` remakes the WebP copies of the screenshots.
 
 ## Design and behaviour
 
@@ -80,9 +80,9 @@ The site opens in the light theme. The header control switches to dark and the c
 
 The primary content and navigation are ordinary HTML. There is one header navigation and one mobile menu. Without JavaScript every section, project and role is readable, and the theme and terminal buttons are not shown.
 
-Motion uses `transform` and `opacity` only. Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
+Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-The desk in Selected work is an original procedural 3D illustration, not a live system. A still image shows first. On a desktop with a mouse the scene loads after the page is idle; on phones and with data saver it loads only when asked. Its objects open the projects, and the same links are in the folders below. A drop of highlighter ink follows a mouse across the desk. The scene draws only when something changes, stops off screen and in background tabs, and falls back to the still image if WebGL is unavailable.
+The Riverside Field Map in Selected work is original pixel artwork. Tap a landmark or walk the bird with the arrow keys. The map asks before opening a project page. The landmark links work without JavaScript.
 
 The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 
