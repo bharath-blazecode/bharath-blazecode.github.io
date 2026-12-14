@@ -70,40 +70,39 @@
 .field-map { --map-ink: #f7ebcb; --map-panel: #192f2b; overflow: hidden; border: 1px solid #57705c; border-radius: 9px; background: var(--map-panel); color: var(--map-ink); }
 .field-map-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 15px clamp(14px, 3vw, 28px); }
 .field-map-header h3 { font-size: clamp(1.15rem, 2vw, 1.48rem); letter-spacing: -.015em; }
-.field-map-header p { color: #d7dfc3; font-size: .86rem; }
-.map-terrain { position: relative; isolation: isolate; aspect-ratio: 1.8; background: #47634b url(../assets/map/riverside.png) center / 100% 100% no-repeat; image-rendering: pixelated; }
+.field-map-header p { color: #d7dfc3; font-size: 1rem; }
+.map-terrain { position: relative; isolation: isolate; aspect-ratio: 1.8; background: #193637 url(../assets/map/river-at-dusk.png) center / 100% 100% no-repeat; image-rendering: pixelated; }
 .map-terrain:focus-visible { outline: 2px solid #f1dc81; outline-offset: -4px; }
 .map-landmark { position: absolute; z-index: 2; left: var(--map-x); top: var(--map-y); translate: -50% -50%; display: grid; justify-items: center; gap: 4px; min-width: 44px; min-height: 44px; text-decoration: none; text-align: center; }
+.map-landmark { -webkit-tap-highlight-color: transparent; }
 .map-landmark img { width: clamp(36px, 6.4vw, 78px); height: auto; image-rendering: pixelated; filter: drop-shadow(3px 4px 0 #192f2b63); }
 .map-landmark span { padding: 3px 7px; border-radius: 3px; background: #1a322c; color: #fff0cc; font: .78rem/1.25 var(--mono); white-space: nowrap; }
-.map-landmark:hover span, .map-landmark:focus-visible span { background: #f1dc81; color: #18322a; }
+.map-landmark:hover span, .map-landmark:focus-visible span, .map-landmark.is-near span { background: #f1dc81; color: #18322a; }
 .map-landmark:focus-visible { outline-color: #f1dc81; }
-.map-homelab, .map-luna { --map-x: 18%; }
-.map-kachka, .map-speedq { --map-x: 50%; }
-.map-classquest, .map-research { --map-x: 82%; }
-.map-homelab, .map-kachka, .map-classquest { --map-y: 25%; }
-.map-luna, .map-speedq, .map-research { --map-y: 73%; }
+/* Each landmark has its own placement, independent of the navigation code. */
+.map-homelab { --map-x: 20%; --map-y: 29%; }
+.map-kachka { --map-x: 47%; --map-y: 23%; }
+.map-classquest { --map-x: 79%; --map-y: 31%; }
+.map-luna { --map-x: 24%; --map-y: 71%; }
+.map-speedq { --map-x: 53%; --map-y: 78%; }
+.map-research { --map-x: 81%; --map-y: 68%; }
 .map-luna { padding-inline: 12px; }
-.map-bird { position: absolute; z-index: 3; left: 50%; top: 49%; width: clamp(30px, 5vw, 56px); height: auto; transform: translate(-50%, -50%) scaleX(var(--facing, 1)); image-rendering: pixelated; pointer-events: none; }
+.map-traveler { position: absolute; z-index: 3; left: 50%; top: 49%; width: clamp(30px, 5vw, 56px); height: auto; transform: translate(-50%, -50%) scaleX(var(--facing, 1)); image-rendering: pixelated; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .map-bird.is-walking { animation: bird-step .24s steps(2) infinite; }
+  .map-traveler.is-walking { animation: traveler-step .24s steps(2) infinite; }
   .field-map.is-playable .map-luna img { animation: robot-patrol 5s ease-in-out infinite alternate; }
-  .field-map.is-reading .map-luna img, .field-map .map-luna:hover img, .field-map .map-luna:focus-within img { animation-play-state: paused; }
+  .field-map .map-luna:hover img, .field-map .map-luna:focus-within img { animation-play-state: paused; }
 }
-@keyframes bird-step { 50% { margin-top: -4px; } }
+@keyframes traveler-step { 50% { margin-top: -4px; } }
 @keyframes robot-patrol { from { transform: translate(-12%, 4%); } to { transform: translate(15%, -8%); } }
-.map-dialog { width: min(420px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 25px; border: 1px solid #728368; border-radius: 9px; background: var(--map-panel); color: var(--map-ink); }
-.map-dialog::backdrop { background: #101d19b8; }
-.map-dialog h3 { font-size: 1.6rem; }
-.map-dialog p { margin-top: 12px; }
-.map-dialog-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 20px; }
-.map-dialog-actions .tool { border-color: #9cad91; }
-.map-dialog :focus-visible { outline-color: #f1dc81; }
+.map-selection { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; border-top: 1px solid #57705c; padding: 12px clamp(14px, 3vw, 28px); }
+.map-selection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.map-selection-actions .tool { border-color: #9cad91; }
+.map-selection :focus-visible { outline-color: #f1dc81; }
 
 @media (max-width: 560px) {
   .map-terrain { aspect-ratio: 1.3; }
   .map-landmark span { padding-inline: 4px; font-size: .65rem; }
-  .field-map-header p { font-size: .8rem; }
 }
 
 /* Project folders. Two sheets sit behind each folder and fan out on hover or focus.

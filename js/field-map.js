@@ -4,20 +4,19 @@
   const map = document.querySelector('[data-field-map]');
   if (!map) return;
   const terrain = map.querySelector('[data-map-terrain]');
-  const bird = map.querySelector('[data-map-bird]');
-  const dialog = map.querySelector('[data-map-dialog]');
-  if (typeof dialog.showModal !== 'function') return;
-  const destination = dialog.querySelector('[data-map-destination]');
-  const continueLink = dialog.querySelector('[data-map-continue]');
+  const traveler = map.querySelector('[data-map-traveler]');
+  const selection = map.querySelector('[data-map-selection]');
+  const stay = selection.querySelector('[data-map-stay]');
+  const destination = selection.querySelector('[data-map-destination]');
+  const continueLink = selection.querySelector('[data-map-continue]');
   const landmarks = [...map.querySelectorAll('[data-landmark]')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const steps = { ArrowUp: [0, -3], ArrowDown: [0, 3], ArrowLeft: [-2, 0], ArrowRight: [2, 0] };
   let x = 50, y = 49, frame = 0;
-  let lastLandmark = null;
   let returnFocus = null;
 
   terrain.tabIndex = 0;
-  terrain.setAttribute('aria-label', 'Walk the bird around the project map');
+  terrain.setAttribute('aria-label', 'Walk the traveler around the project map');
   terrain.setAttribute('aria-describedby', 'field-map-help');
   map.querySelector('[data-map-help]').hidden = false;
   map.classList.add('is-playable');
@@ -31,23 +30,39 @@
     return position(icon.left + icon.width / 2, icon.top + icon.height / 2);
   }
   function place(nextX, nextY) {
-    const facing = nextX === x ? bird.style.getPropertyValue('--facing') : Math.sign(nextX - x);
+    const facing = nextX === x ? traveler.style.getPropertyValue('--facing') : Math.sign(nextX - x);
     x = Math.min(95, Math.max(5, nextX));
     y = Math.min(89, Math.max(9, nextY));
-    bird.style.left = x + '%';
-    bird.style.top = y + '%';
-    if (facing) bird.style.setProperty('--facing', facing);
+    traveler.style.left = x + '%';
+    traveler.style.top = y + '%';
+    if (facing) traveler.style.setProperty('--facing', facing);
   }
-  function open(landmark, source) {
-    lastLandmark = landmark;
+  function nearbyLandmark() {
+    return landmarks.find(landmark => {
+      const [landmarkX, landmarkY] = locationOf(landmark);
+      return Math.hypot((landmarkX - x) / 1.5, landmarkY - y) < 9;
+    });
+  }
+  function markNearby(nearby) {
+    for (const landmark of landmarks) landmark.classList.toggle('is-near', landmark === nearby);
+  }
+  function choose(landmark, source, keyboard) {
     returnFocus = source;
     destination.textContent = landmark.dataset.name;
     continueLink.href = landmark.href;
-    map.classList.add('is-reading');
-    dialog.showModal();
+    markNearby(landmark);
+    selection.hidden = false;
+    if (keyboard) stay.focus();
+    else selection.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   }
-  function walk(target, landmark) {
+  function clearSelection(restoreFocus = false) {
+    selection.hidden = true;
+    markNearby(null);
+    if (restoreFocus) returnFocus?.focus({ preventScroll: true });
+  }
+  function walk(target) {
     cancelAnimationFrame(frame);
+    markNearby(null);
     const startX = x, startY = y, start = performance.now();
     const duration = reduced.matches ? 0 : Math.min(740, 180 + Math.hypot(target[0] - x, target[1] - y) * 7);
     function tick(now) {
@@ -55,41 +70,44 @@
       place(startX + (target[0] - startX) * progress, startY + (target[1] - startY) * progress);
       if (progress < 1) frame = requestAnimationFrame(tick);
       else {
-        bird.classList.remove('is-walking');
-        if (landmark) open(landmark, landmark);
+        traveler.classList.remove('is-walking');
       }
     }
-    bird.classList.add('is-walking');
+    traveler.classList.add('is-walking');
     frame = requestAnimationFrame(tick);
   }
   landmarks.forEach(landmark => landmark.addEventListener('click', event => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    walk(locationOf(landmark), landmark);
+    const [landmarkX, landmarkY] = locationOf(landmark);
+    walk([landmarkX - 11, landmarkY + 5]);
+    choose(landmark, landmark, event.detail === 0);
   }));
   terrain.addEventListener('click', event => {
     if (event.target !== terrain) return;
     terrain.focus({ preventScroll: true });
-    lastLandmark = null;
+    clearSelection();
     walk(position(event.clientX, event.clientY));
   });
   terrain.addEventListener('keydown', event => {
-    if (event.target !== terrain || !Object.hasOwn(steps, event.key)) return;
-    event.preventDefault();
-    cancelAnimationFrame(frame);
-    bird.classList.remove('is-walking');
-    const [dx, dy] = steps[event.key];
-    place(x + dx, y + dy);
-    const nearby = landmarks.find(landmark => {
-      const [landmarkX, landmarkY] = locationOf(landmark);
-      return Math.hypot((landmarkX - x) / 1.5, landmarkY - y) < 6;
-    });
-    if (nearby && nearby !== lastLandmark) open(nearby, terrain);
-    if (!nearby) lastLandmark = null;
+    if (event.target !== terrain) return;
+    if (Object.hasOwn(steps, event.key)) {
+      event.preventDefault();
+      cancelAnimationFrame(frame);
+      traveler.classList.remove('is-walking');
+      clearSelection();
+      const [dx, dy] = steps[event.key];
+      place(x + dx, y + dy);
+      markNearby(nearbyLandmark());
+    } else if (event.key === 'Enter' && !event.repeat) {
+      event.preventDefault();
+      const nearby = nearbyLandmark();
+      if (nearby) choose(nearby, terrain, true);
+    }
   });
-  dialog.addEventListener('close', () => {
-    map.classList.remove('is-reading');
-    returnFocus?.focus({ preventScroll: true });
+  map.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !selection.hidden) clearSelection(true);
   });
-  continueLink.addEventListener('click', () => dialog.close());
+  stay.addEventListener('click', () => clearSelection(true));
+  continueLink.addEventListener('click', () => clearSelection(true));
 })();

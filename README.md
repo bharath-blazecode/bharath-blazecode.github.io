@@ -82,7 +82,7 @@ The primary content and navigation are ordinary HTML. There is one header naviga
 
 Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-The Riverside Field Map in Selected work is original pixel artwork. Tap a landmark or walk the bird with the arrow keys. The map asks before opening a project page. The landmark links work without JavaScript.
+The Riverside Field Map in Selected work is original pixel artwork. Tap a landmark or walk the traveler with the arrow keys and press Enter nearby. The map shows a confirmation below the artwork before opening a project page. The landmark links work without JavaScript. To add a landmark, add its project link and sprite in the homepage map, then set its position in the homepage stylesheet. The movement and confirmation logic reads the landmark links from the page.
 
 The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 
