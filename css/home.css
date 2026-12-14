@@ -70,7 +70,7 @@
 .field-map { --map-ink: #f7ebcb; --map-panel: #192f2b; overflow: hidden; border: 1px solid #57705c; border-radius: 9px; background: var(--map-panel); color: var(--map-ink); }
 .field-map-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; padding: 15px clamp(14px, 3vw, 28px); }
 .field-map-header h3 { font-size: clamp(1.15rem, 2vw, 1.48rem); letter-spacing: -.015em; }
-.field-map-header p { color: #d7dfc3; font-size: .86rem; }
+.field-map-header p { color: #d7dfc3; font-size: 1rem; }
 .map-terrain { position: relative; isolation: isolate; aspect-ratio: 1.8; background: #193637 url(../assets/map/river-at-dusk.png) center / 100% 100% no-repeat; image-rendering: pixelated; }
 .map-terrain:focus-visible { outline: 2px solid #f1dc81; outline-offset: -4px; }
 .map-landmark { position: absolute; z-index: 2; left: var(--map-x); top: var(--map-y); translate: -50% -50%; display: grid; justify-items: center; gap: 4px; min-width: 44px; min-height: 44px; text-decoration: none; text-align: center; }
@@ -103,7 +103,6 @@
 @media (max-width: 560px) {
   .map-terrain { aspect-ratio: 1.3; }
   .map-landmark span { padding-inline: 4px; font-size: .65rem; }
-  .field-map-header p { font-size: .8rem; }
 }
 
 /* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
