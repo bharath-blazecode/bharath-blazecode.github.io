@@ -3,38 +3,48 @@ title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
 css: base home
 scripts: site home
-preload: archivo-variable.woff2 source-serif-italic.woff2
+preload: archivo-variable.woff2 source-serif-roman.woff2
 jsonld: person
 body: home
 -->
 <main id="main">
 
-<section class="hero shell" aria-labelledby="hero-title">
-  <p class="label hero-eyebrow">Brisbane, Australia</p>
-  <h1 id="hero-title"><span class="hl">Security is in</span> <span class="hl">the <em class="details">details.<span class="stroke-wrap" aria-hidden="true"><svg class="stroke" viewBox="0 0 340 28" preserveAspectRatio="none" focusable="false"><path d="M8 17 C72 9 155 15 225 12 S300 12 332 9"/></svg></span></em></span></h1>
-  <div class="hero-grid">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-grid shell">
     <div class="hero-intro">
-      <p class="lede">I work on <span class="mark">identity controls</span> and <span class="mark">IT automation</span>, and research whether AI can assess cyber risk.</p>
-      <p class="hero-sub">I study cybersecurity and AI at QUT and am looking for 2027 internships and early-career roles.</p>
-      <a class="textlink hero-recognition" href="#deans-scholars">Selected for QUT’s 2027 Dean’s Scholars cohort</a>
+      <p class="hero-location">Brisbane, Australia</p>
+      <h1 id="hero-title">Identity security<br>&amp; IT automation</h1>
+      <p class="lede">I work on Microsoft 365 identity controls at ScienceGears and research how AI can assess cyber risk at QUT.</p>
+      <p class="hero-sub">I’m looking for 2027 internships and early-career roles.</p>
       <div class="hero-actions">
         <a class="button hero-work" href="#work">View projects</a>
-        <a class="button" href="resume/Barry_Sampath_Resume.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Resume (PDF)</a>
+        <a class="button" href="resume/Barry_Sampath_Resume.pdf">Resume (PDF)</a>
         <a class="textlink" href="mailto:barry.sampath@outlook.com">Email Barry</a>
       </div>
+      <a class="textlink hero-recognition" href="#deans-scholars">Selected for QUT’s 2027 Dean’s Scholars cohort</a>
     </div>
-    <div class="glance-wrap">
-      <span class="responder" data-responder data-pose="idle" aria-hidden="true"></span>
-      <dl class="glance" aria-label="At a glance">
-        <div><dt class="label">Areas</dt><dd>Blue team, SOC, identity and access, GRC, IT automation</dd></div>
-        <div><dt class="label">Now</dt><dd>Cybersecurity and IT Automation Analyst<small>ScienceGears, paid contract</small></dd></div>
-        <div><dt class="label">Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small></dd></div>
-        <div><dt class="label">Based in</dt><dd>Brisbane, Australia</dd></div>
-        <div><dt class="label">Work rights</dt><dd>Subject to student visa conditions</dd></div>
-      </dl>
+    <div class="hero-evidence">
+      <a href="work/homelab/">
+        <div class="hero-evidence-image">
+          <img src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 860px) 90vw, 45vw" alt="" width="1280" height="673" fetchpriority="high" decoding="async">
+        </div>
+        <div class="hero-evidence-caption">
+          <span><strong>ITDR Home Lab</strong><span>Wazuh monitoring dashboard</span></span>
+          <svg class="icon evidence-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
+        </div>
+      </a>
     </div>
   </div>
 </section>
+
+<div class="shell">
+  <dl class="glance" aria-label="At a glance">
+    <div><dt>Now</dt><dd>Cybersecurity and IT Automation Analyst<small>ScienceGears, paid contract</small></dd></div>
+    <div><dt>Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small></dd></div>
+    <div><dt>Areas</dt><dd>Blue team, SOC, identity and access, GRC, IT automation</dd></div>
+    <div><dt>Work rights</dt><dd>Subject to student visa conditions</dd></div>
+  </dl>
+</div>
 
 <div class="shell"><section class="proof" aria-label="Three things to check first">
   <a class="proof-item" href="#experience"><span class="label">Current role</span><strong>Identity and access in a live Microsoft 365 environment</strong><span class="proof-detail">Entra ID, MFA, Conditional Access and Python automation at ScienceGears.</span><span class="proof-go">Experience<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span></a>
@@ -49,18 +59,30 @@ body: home
       <p>I build projects to understand how systems behave. Each case study says what I did and what the team did.</p>
     </div>
 
+    <details class="project-jump">
+      <summary>Jump to a project</summary>
+      <nav aria-label="Jump to a project">
+        <a href="#project-homelab">ITDR Home Lab</a>
+        <a href="#project-kachka">Kachka</a>
+        <a href="#project-classquest">ClassQuest</a>
+        <a href="#project-luna">LUNA</a>
+        <a href="#project-speedq">SpeedQ</a>
+        <a href="#project-research">Research</a>
+      </nav>
+    </details>
+
     <div class="project-gallery">
-      <article class="project-entry project-feature" data-object="homelab">
+      <article class="project-entry project-feature" data-object="homelab" id="project-homelab">
         <div class="project-copy">
           <p class="project-context">Personal security lab</p>
           <h3><a class="project-link" href="work/homelab/">ITDR Home Lab</a></h3>
           <p>I built a monitoring lab on one laptop and traced the storage, networking and indexing faults that kept Windows events from appearing in Wazuh.</p>
           <p class="project-detail">Log collection is complete. Detection rules are future work.</p>
         </div>
-        <img class="project-media" src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 760px) 90vw, 52vw" alt="Wazuh overview showing connected agents and alerts by severity" width="1280" height="673" loading="lazy" decoding="async">
+        <img class="project-media" src="assets/projects/sysmon-install-480.webp" srcset="assets/projects/sysmon-install-480.webp 480w, assets/projects/sysmon-install-960.webp 960w" sizes="(max-width: 760px) 90vw, 52vw" alt="Sysmon installation output from the Windows test machine" width="1974" height="1010" loading="lazy" decoding="async">
       </article>
 
-      <article class="project-entry" data-object="kachka">
+      <article class="project-entry" data-object="kachka" id="project-kachka">
         <div class="project-copy">
           <p class="project-context">Tanda AI Hackathon</p>
           <h3><a class="project-link" href="work/kachka/">Kachka: Wired or Wobbly?</a></h3>
@@ -73,7 +95,7 @@ body: home
         </div>
       </article>
 
-      <article class="project-entry" data-object="classquest">
+      <article class="project-entry" data-object="classquest" id="project-classquest">
         <div class="project-copy">
           <p class="project-context">Winter Hackathon People’s Choice Award</p>
           <h3><a class="project-link" href="work/classquest/">ClassQuest</a></h3>
@@ -83,7 +105,7 @@ body: home
         <img class="project-media" src="assets/projects/classquest-gameplay-480.webp" srcset="assets/projects/classquest-gameplay-480.webp 480w, assets/projects/classquest-gameplay-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="A playable ClassQuest level" width="1280" height="720" loading="lazy" decoding="async">
       </article>
 
-      <article class="project-entry" data-object="luna">
+      <article class="project-entry" data-object="luna" id="project-luna">
         <div class="project-copy">
           <p class="project-context">University project with Zhirui Lu</p>
           <h3><a class="project-link" href="work/luna/">LUNA</a></h3>
@@ -93,7 +115,7 @@ body: home
         <img class="project-media project-robot" src="assets/projects/luna-robot-480.webp" srcset="assets/projects/luna-robot-480.webp 480w, assets/projects/luna-robot-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="Photograph of the LUNA robot" width="1600" height="1600" loading="lazy" decoding="async">
       </article>
 
-      <article class="project-entry" data-object="speedq">
+      <article class="project-entry" data-object="speedq" id="project-speedq">
         <div class="project-copy">
           <p class="project-context">Westpac competition, team of five</p>
           <h3><a class="project-link" href="work/speedq/">SpeedQ</a></h3>
@@ -103,7 +125,7 @@ body: home
         <img class="project-media" src="assets/projects/speedq-dashboard-480.webp" srcset="assets/projects/speedq-dashboard-480.webp 480w, assets/projects/speedq-dashboard-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="SpeedQ officer dashboard with a ranked support queue" width="1600" height="1000" loading="lazy" decoding="async">
       </article>
 
-      <article class="project-entry project-research" data-object="research">
+      <article class="project-entry project-research" data-object="research" id="project-research">
         <div class="project-copy">
           <p class="project-context">QUT research placement, in progress</p>
           <h3><a class="project-link" href="research/">AI Cyber Risk Assessment</a></h3>
@@ -113,7 +135,6 @@ body: home
     </div>
 
     <div class="trace-strip reveal">
-      <span class="responder trace-responder" data-pose="scan" aria-hidden="true"></span>
       <div>
         <p class="label">From the home lab, illustrative events</p>
         <p class="trace-line">Word starts PowerShell on a lab machine. The sample logs are in the terminal.</p>

@@ -1,29 +1,7 @@
-// Homepage responder, chess launcher and Experience path.
+// Homepage chess launcher and Experience path.
 (() => {
   'use strict';
   const here = document.currentScript ? document.currentScript.src : location.href;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Responder: one short loop per pose, then still. Other poses are fetched ahead so a change never flashes.
-  const responder = document.querySelector('[data-responder]');
-  function pose(name) {
-    if (!responder || reduced.matches) return;
-    responder.classList.remove('is-playing');
-    responder.dataset.pose = name;
-    void responder.getBoundingClientRect();
-    responder.classList.add('is-playing');
-  }
-  if (responder && matchMedia('(min-width: 761px)').matches) {
-    responder.addEventListener('animationend', () => {
-      responder.classList.remove('is-playing');
-      responder.dataset.pose = 'idle';
-    });
-    responder.addEventListener('pointerenter', () => pose('point'));
-    responder.addEventListener('click', () => { const opener = document.querySelector('[data-terminal-open]'); if (opener) opener.click(); });
-    const actions = document.querySelector('.hero-actions');
-    if (actions) actions.addEventListener('pointerenter', () => pose('point'));
-  }
-
   // Chess loads only when asked for.
   const chess = document.querySelector('[data-chess]');
   if (chess) {
