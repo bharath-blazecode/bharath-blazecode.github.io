@@ -12,14 +12,14 @@
 .gallery .shot:nth-child(3) { margin-top: 56px; }
 
 /* The upload decision. */
-.upload-decision h2 { max-width: 14em; margin-bottom: 26px; font-weight: 900; font-size: clamp(2.3rem, 5.6vw, 4.8rem); line-height: .95; letter-spacing: -.05em; }
+.upload-decision h2 { max-width: 14em; margin-bottom: 26px; font-weight: 800; font-size: clamp(2.3rem, 5.6vw, 4.8rem); line-height: .95; letter-spacing: -.05em; }
 .upload-decision h2 .hl { display: block; }
 .upload-decision h2 em { color: var(--marker); }
 .upload-summary { max-width: 38em; color: var(--stage-muted); font-size: 1.1rem; }
 .upload-credit { max-width: 38em; margin-top: 16px; padding-left: 14px; border-left: 4px solid var(--marker); font-size: .95rem; }
 .upload-sheet { margin-top: 36px; padding: clamp(18px, 3vw, 38px); }
 .upload-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
-.upload-controls button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-weight: 650; transition: transform .2s var(--ease); }
+.upload-controls button { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-weight: 600; transition: transform .2s var(--ease); }
 .upload-controls button span { font-family: var(--mono); font-size: .72rem; }
 .upload-controls button:hover { transform: translateY(-2px); }
 .upload-controls button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
@@ -29,7 +29,7 @@
 .is-enhanced .upload-panel { grid-area: 1 / 1; }
 .is-enhanced .upload-panel + .upload-panel { margin: 0; padding: 0; border: 0; }
 .is-enhanced .upload-panel[aria-hidden="true"] { visibility: hidden; }
-.upload-panel h3 { margin: 10px 0 22px; font-weight: 900; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -.045em; }
+.upload-panel h3 { margin: 10px 0 22px; font-weight: 800; font-size: clamp(1.7rem, 3.4vw, 2.7rem); line-height: 1; letter-spacing: -.045em; }
 .upload-panel p { max-width: 40em; }
 .upload-panel p + p, .upload-panel figure + p, .upload-panel p + .upload-code-note, .upload-panel p + .upload-read { margin-top: 16px; }
 .upload-panel .small { font-size: .9rem; }
@@ -53,14 +53,14 @@
 .upload-bytes { display: flex; align-items: center; gap: 6px; }
 .upload-bytes span, .upload-bytes b { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--ink); border-radius: 3px; font-family: var(--mono); font-size: .9rem; }
 .upload-bytes span { background: var(--panel); }
-.upload-bytes b { background: var(--marker); color: var(--marker-ink); font-weight: 700; }
+.upload-bytes b { background: var(--marker); color: var(--marker-ink); font-weight: 800; }
 .upload-bytes i { width: 30px; height: 10px; margin-left: 4px; background: radial-gradient(circle, var(--ink) 2px, transparent 2.6px) 0 50% / 10px 10px repeat-x; }
 .upload-byte-note figcaption { margin-top: 12px; max-width: 40em; color: var(--muted); font-size: .92rem; }
 .upload-read pre { margin-top: 12px; }
 .upload-test-notes { margin: 20px 0; border-top: 2px solid var(--ink); }
 .upload-test-notes li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 4px 12px; padding: 16px 0; border-bottom: 1px solid var(--line); }
-.upload-case-number { font-family: var(--mono); font-weight: 700; font-size: 1.1rem; }
-.upload-test-notes strong { font-weight: 750; }
+.upload-case-number { font-family: var(--mono); font-weight: 800; font-size: 1.1rem; }
+.upload-test-notes strong { font-weight: 800; }
 .upload-test-notes p { margin-top: 4px; font-size: .96rem; }
 .upload-test-notes code, .upload-panel p code { overflow-wrap: anywhere; }
 .upload-source { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px; margin-top: 34px; padding-top: 14px; border-top: 2px solid var(--ink); }

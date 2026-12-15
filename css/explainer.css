@@ -18,7 +18,7 @@
 .explainer.is-on .ex-pick { display: block; }
 .ex-pick-label { margin-bottom: 12px; }
 .ex-tabs { display: grid; gap: 12px; }
-.ex-tab { position: relative; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-weight: 700; text-align: left; line-height: 1.25; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s var(--ease); }
+.ex-tab { position: relative; display: flex; align-items: center; gap: 14px; min-height: 56px; padding: 8px 18px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); color: var(--ink); font-weight: 800; text-align: left; line-height: 1.25; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s var(--ease); }
 .ex-tab-no { display: grid; place-items: center; flex: none; min-width: 34px; height: 26px; border: 1px solid var(--ink); border-radius: 13px; font-family: var(--mono); font-size: .94rem; font-weight: 400; }
 .ex-tab:hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--ink); }
 .ex-tab[aria-selected=true] { background: var(--ink); color: var(--paper); transform: translate(4px, 4px); box-shadow: 0 0 0 var(--ink); }
@@ -34,7 +34,7 @@
 .ex-doc-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 6px 16px; border-bottom: 1px solid var(--ink); background: var(--panel); }
 .ex-stamp { padding: 3px 10px; border: 1px solid var(--ink); border-radius: var(--radius); background: var(--marker); font-family: var(--mono); font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; transform: rotate(-2deg); }
 .ex-doc-body { padding: clamp(16px, 2.4vw, 26px); font-family: var(--mono); font-size: .88rem; line-height: 1.55; }
-.ex-doc-title { margin-bottom: 14px; font-size: 1rem; font-weight: 700; }
+.ex-doc-title { margin-bottom: 14px; font-size: 1rem; font-weight: 800; }
 .ex-lines > div { display: grid; grid-template-columns: minmax(6rem, 8.5rem) minmax(0, 1fr); gap: 4px 14px; padding: 7px 0; border-top: 1px dashed var(--line); }
 .ex-lines dt { color: var(--muted); }
 .ex-lines dd { grid-column: 2; overflow-wrap: anywhere; }
@@ -47,7 +47,7 @@
 
 .ex-mapcol { grid-area: map; display: grid; gap: 22px; min-width: 0; }
 .ex-card { min-width: 0; padding: clamp(16px, 2.4vw, 28px); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--paper); }
-.ex-h { margin-bottom: 14px; font-weight: 700; }
+.ex-h { margin-bottom: 14px; font-weight: 800; }
 
 /* Mapping */
 .ex-map { box-shadow: 6px 6px 0 var(--ink); margin: 0 6px 6px 0; }
@@ -56,7 +56,7 @@
 .ex-pid { display: inline-block; margin-right: 12px; padding: 2px 10px; border-radius: var(--radius); background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 1.25rem; letter-spacing: .02em; vertical-align: middle; }
 .ex-pname { display: inline; font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .ex-action { padding-left: 14px; border-left: 4px solid var(--ink); font-size: 1.06rem; line-height: 1.5; }
-.ex-domain { display: inline-block; padding: 2px 12px; border: 1px solid var(--ink); border-radius: 999px; background: var(--marker); font-weight: 700; }
+.ex-domain { display: inline-block; padding: 2px 12px; border: 1px solid var(--ink); border-radius: 999px; background: var(--marker); font-weight: 800; }
 .ex-domain-note { display: block; margin-top: 8px; color: var(--muted); font-size: .9rem; }
 .ex-caveat { margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--muted); font-family: var(--mono); font-size: .94rem; }
 
@@ -67,7 +67,7 @@
 .ex-cons-name { font-size: 1.1rem; letter-spacing: -.02em; }
 .ex-cons-body { display: grid; gap: 10px; min-width: 0; }
 .ex-cons-body p { position: relative; padding-left: 26px; font-size: .96rem; }
-.ex-cons-body b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.ex-cons-body b { display: block; margin-bottom: 2px; font-family: var(--mono); font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
 .ex-cons-body p > .mk { position: absolute; left: 0; top: 2px; }
 
 /* Markers carry meaning by shape: a filled circle and a hollow diamond */

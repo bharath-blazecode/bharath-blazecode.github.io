@@ -13,7 +13,7 @@
     void responder.getBoundingClientRect();
     responder.classList.add('is-playing');
   }
-  if (responder) {
+  if (responder && matchMedia('(min-width: 761px)').matches) {
     const sprite = name => new URL(`../assets/incident-responder/${name}.png`, here).href;
     responder.addEventListener('animationend', event => {
       if (event.animationName === 'walk-in') { responder.classList.remove('is-walking'); pose('idle'); return; }
@@ -72,6 +72,7 @@
   });
   if (experience && xpPath && xpStops && xpEmpty && xpHead && xpClose && xpStatus && roleInfo.length &&
       roleInfo.every(item => item.role.id && item.role.dataset.pathLabel && item.date && item.organisation && item.title)) {
+    const wide = matchMedia('(min-width: 901px)');
     let selected = null;
     let printing = false;
     const buttons = roleInfo.map(({ role, date, organisation, title }) => {
@@ -119,23 +120,47 @@
     buttons.forEach((button, index) => button.addEventListener('click', () => {
       const next = selected === roles[index] ? null : roles[index];
       selectRole(next);
-      // On phones the path scrolls sideways; keep the chosen point in view.
-      if (next) button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
     }));
     xpClose.addEventListener('click', () => selectRole(null, true));
     experience.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && selected) { event.preventDefault(); selectRole(null, true); }
+      if (wide.matches && event.key === 'Escape' && selected) { event.preventDefault(); selectRole(null, true); }
     });
     roles.forEach(role => {
-      role.querySelector('summary').addEventListener('click', event => event.preventDefault());
-      role.addEventListener('toggle', () => { if (!printing && role === selected && !role.open) selectRole(null, role.contains(document.activeElement)); });
+      role.querySelector('summary').addEventListener('click', event => { if (wide.matches) event.preventDefault(); });
+      role.addEventListener('toggle', () => { if (wide.matches && !printing && role === selected && !role.open) selectRole(null, role.contains(document.activeElement)); });
     });
-    addEventListener('beforeprint', () => { printing = true; roles.forEach(role => { role.open = true; }); });
-    addEventListener('afterprint', () => { printing = false; roles.forEach(role => { role.open = role === selected; }); });
-    experience.classList.add('has-experience-path');
-    // The first role is open to begin with, so the panel is never empty on first view.
-    selectRole(roles[0], false, false);
-    xpPath.hidden = false;
+    let printOpen;
+    addEventListener('beforeprint', () => {
+      printing = true;
+      printOpen = roles.map(role => role.open);
+      roles.forEach(role => { role.open = true; });
+    });
+    addEventListener('afterprint', () => {
+      roles.forEach((role, index) => { role.open = printOpen[index]; });
+      printing = false;
+    });
+    function syncExperience() {
+      const focused = document.activeElement;
+      experience.classList.toggle('has-experience-path', wide.matches);
+      xpPath.hidden = !wide.matches;
+      if (wide.matches) {
+        const next = roles.find(role => role.contains(focused))
+          || roles.find(role => role.open)
+          || roles[0];
+        selectRole(next, false, false);
+        if (next.contains(focused) && focused.matches('summary')) buttons[roles.indexOf(next)].focus({ preventScroll: true });
+        return;
+      }
+      const active = roles.find(role => role.id === focused.dataset.experienceTarget) || selected;
+      xpHead.hidden = xpEmpty.hidden = true;
+      xpRoles.hidden = false;
+      roles.forEach(role => { role.hidden = false; });
+      if (active && (xpPath.contains(focused) || xpHead.contains(focused))) {
+        active.querySelector('summary').focus({ preventScroll: true });
+      }
+    }
+    wide.addEventListener('change', syncExperience);
+    syncExperience();
   }
 
 })();

@@ -87,7 +87,7 @@ The responder is a small pixel sprite that stands on the at-a-glance list. It pl
 
 The terminal opens from the header or with the backtick key. It is a simulation: a small virtual filesystem of text written from the pages, with `ls`, `cd`, `cat`, `grep`, pipes, tab completion and history. The files in `logs` are illustrative Sysmon and Wazuh events for the home lab story and say so. Nothing executes, nothing is fetched and visitor input is inserted as text. Commands such as `nmap` and `ssh` explain why they are not run.
 
-Experience is a path of points, one per role, with the date, organisation and title under each. Choosing a point opens that role in the panel below; choosing it again, Close or Escape closes it. The first role is open on load. On phones the path scrolls sideways and keeps the chosen point in view. The path and points draw in as the section scrolls into view. Without JavaScript and in print the roles are ordinary disclosures and every one is readable.
+Experience offers a timeline on desktop and native role disclosures on smaller screens. Choosing a desktop point opens its role below the timeline. Choosing it again, Close or Escape closes it. The first role is open initially. On phones, each role opens directly under its summary. Without JavaScript and in print, all roles remain available as ordinary disclosures.
 
 Research has its own page at `/research/`; the homepage keeps a short teaser. The explainer on that page places three invented evidence samples against the ASD Essentials. It is labelled as an illustration of the research question. It shows no results and nothing in it is the output of a model.
 
