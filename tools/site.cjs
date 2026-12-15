@@ -62,7 +62,7 @@ function renderPage(rel) {
   const scripts = (meta.scripts || 'site').split(/\s+/).filter(Boolean)
     .map(name => {
       const file = `js/${name}.js`;
-      return `<script src="${base}${['home', 'field-map'].includes(name) ? versioned(file) : file}" defer></script>`;
+      return `<script src="${base}${name === 'home' ? versioned(file) : file}" defer></script>`;
     }).join('');
   const jsonld = meta.jsonld ? `<script type="application/ld+json">${JSON.stringify(JSON.parse(read(path.join(root, 'src', 'data', meta.jsonld + '.json'))))}</script>` : '';
   const csp = [

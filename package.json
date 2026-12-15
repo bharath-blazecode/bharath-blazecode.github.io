@@ -24,8 +24,7 @@
     "images": "node tools/images.cjs",
     "test:experience": "node tests/experience.cjs",
     "test:research": "node tests/research.cjs",
-    "test:chess": "node tests/chess.cjs",
-    "test:field-map": "node tests/field-map.cjs"
+    "test:chess": "node tests/chess.cjs"
   },
   "devDependencies": {
     "axe-core": "4.10.3",

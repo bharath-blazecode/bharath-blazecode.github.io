@@ -1,8 +1,8 @@
 <!--page
 title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
-css: base home field-effects
-scripts: site home field-map
+css: base home
+scripts: site home
 preload: archivo-variable.woff2 source-serif-italic.woff2
 jsonld: person
 body: home
@@ -48,103 +48,65 @@ body: home
       <p>I build projects to understand how systems behave. Each case study says what I did and what the team did.</p>
     </div>
 
-    <section class="field-map reveal" aria-labelledby="field-map-title" data-field-map>
-      <div class="field-map-header">
-        <h3 id="field-map-title">Moonlit Field Map</h3>
-        <p id="field-map-help" data-map-help hidden><span class="map-help-touch">Tap the ground to walk. Tap a landmark to choose it.</span><span class="map-help-keyboard">Choose a landmark, or walk with the arrow keys and press Enter nearby.</span></p>
-      </div>
-      <div class="map-controls" data-map-controls hidden>
-        <div class="map-traveler-options" role="group" aria-label="Traveler">
-          <button class="tool" type="button" data-map-character="woman" aria-pressed="true">Woman</button>
-          <button class="tool" type="button" data-map-character="man" aria-pressed="false">Man</button>
+    <div class="project-gallery">
+      <article class="project-entry project-feature" data-object="homelab">
+        <div class="project-copy">
+          <p class="project-context">Personal security lab</p>
+          <h3><a class="project-link" href="work/homelab/">ITDR Home Lab</a></h3>
+          <p>I built a monitoring lab on one laptop and traced the storage, networking and indexing faults that kept Windows events from appearing in Wazuh.</p>
+          <p class="project-detail">Log collection is complete. Detection rules are future work.</p>
         </div>
-        <button class="tool map-motion-toggle" type="button" data-map-motion>Pause scenery</button>
-      </div>
-      <div class="map-terrain" data-map-terrain>
-        <div class="map-world" data-map-world>
-          <!-- @include field-effects -->
-          <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab-moonlit.webp" width="340" height="225" alt=""><span>ITDR Home Lab</span></a>
-          <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka-canonical-ibis.svg" width="120" height="130" alt=""><span>Kachka</span></a>
-          <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest-moonlit.webp" width="340" height="220" alt=""><span>ClassQuest</span></a>
-          <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna-moonlit.webp" width="340" height="327" alt=""><span>LUNA</span></a>
-          <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq-moonlit.webp" width="340" height="255" alt=""><span>SpeedQ</span></a>
-          <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research-moonlit.webp" width="340" height="275" alt=""><span>Research</span></a>
-          <span class="map-traveler" data-map-traveler aria-hidden="true"></span>
-        </div>
-      </div>
-      <div class="map-selection" data-map-selection hidden>
-        <p>Open <strong data-map-destination></strong>?</p>
-        <div class="map-selection-actions">
-          <button class="tool" type="button" data-map-stay>Stay here</button>
-          <a class="button marker" data-map-continue href="#work">Open project</a>
-        </div>
-      </div>
-    </section>
+        <img class="project-media" src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 760px) 90vw, 52vw" alt="Wazuh overview showing connected agents and alerts by severity" width="1280" height="673" loading="lazy" decoding="async">
+      </article>
 
-    <div class="folders">
-      <article class="folder reveal" data-object="homelab">
-        <div class="folder-sheets" aria-hidden="true">
-          <span class="sheet sheet-shot"><img src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1280" height="673" loading="lazy" decoding="async"></span>
-          <span class="sheet sheet-note"><span class="label">Lab note</span><em>First, get the signal through.</em><span class="label">Wazuh, Sysmon, VMware</span></span>
+      <article class="project-entry" data-object="kachka">
+        <div class="project-media project-kachka">
+          <img class="project-mascot" src="assets/map/kachka-canonical-ibis.svg" alt="" width="120" height="130" loading="lazy" decoding="async">
+          <img class="project-receipt" src="assets/projects/kachka-receipt-480.webp" alt="Kachka results screen showing a comparison with a personal baseline" width="480" height="1081" loading="lazy" decoding="async">
         </div>
-        <div class="folder-front">
-          <span class="folder-tab label">Personal lab / paused</span>
-          <h3><a href="work/homelab/">ITDR Home Lab</a></h3>
-          <p>A security monitoring lab on one laptop. I got Windows events into Wazuh by working through storage, networking and indexing faults.</p>
-          <p class="folder-mine"><b>Status:</b> collection is complete. Detection rules are future work.</p>
-          <span class="folder-go">Inside the home lab<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
-        </div>
-      </article>
-      <article class="folder reveal" data-object="kachka">
-        <div class="folder-sheets" aria-hidden="true">
-          <span class="sheet sheet-shot sheet-receipt"><img src="assets/projects/kachka-receipt-480.webp" alt="" width="480" height="1081" loading="lazy" decoding="async"></span>
-          <span class="sheet sheet-note"><span class="label">Test notes</span><em>Ten seconds of standing still.</em><span class="label">Sway and reaction time</span></span>
-        </div>
-        <div class="folder-front">
-          <span class="folder-tab label">Tanda AI Hackathon</span>
-          <h3><a href="work/kachka/">Kachka: Wired or Wobbly?</a></h3>
+        <div class="project-copy">
+          <p class="project-context">Tanda AI Hackathon</p>
+          <h3><a class="project-link" href="work/kachka/">Kachka: Wired or Wobbly?</a></h3>
           <p>My team built a phone app that compares body sway and reaction time with your own baseline.</p>
-          <p class="folder-mine">I built the optional camera pulse step and worked on the results with Miguel Pineda.</p>
-          <span class="folder-go">Read the case study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+          <p class="project-detail">I built the optional camera pulse step and worked on the results with Miguel Pineda.</p>
         </div>
       </article>
-      <article class="folder reveal" data-object="classquest">
-        <div class="folder-sheets" aria-hidden="true">
-          <span class="sheet sheet-shot"><img src="assets/projects/classquest-gameplay-480.webp" srcset="assets/projects/classquest-gameplay-480.webp 480w, assets/projects/classquest-gameplay-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
-          <span class="sheet sheet-note"><span class="label">Team note</span><em>A little play. A lot to think about.</em><span class="label">Learning, collaboration</span></span>
-        </div>
-        <div class="folder-front">
-          <span class="folder-tab label">Team of five / three-day hackathon</span>
-          <h3><a href="work/classquest/">ClassQuest</a></h3>
-          <p>Lecture material becomes playable quests. I built the demo and frontend foundation, then improved upload handling and cohort features.</p>
-          <p class="folder-mine"><b>My part:</b> shown in ten linked pull requests. The award belongs to the team.</p>
-          <span class="folder-go">See my contribution<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+
+      <article class="project-entry" data-object="classquest">
+        <img class="project-media" src="assets/projects/classquest-gameplay-480.webp" srcset="assets/projects/classquest-gameplay-480.webp 480w, assets/projects/classquest-gameplay-960.webp 960w" sizes="(max-width: 760px) 90vw, 44vw" alt="A playable ClassQuest level" width="1280" height="720" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <p class="project-context">Winter Hackathon People’s Choice Award</p>
+          <h3><a class="project-link" href="work/classquest/">ClassQuest</a></h3>
+          <p>A team of five turned lecture material into playable quests over a three-day hackathon.</p>
+          <p class="project-detail">I built the demo and frontend foundation, then improved uploads and cohort features. The case study links to ten pull requests.</p>
         </div>
       </article>
-      <article class="folder reveal" data-object="luna">
-        <div class="folder-sheets" aria-hidden="true">
-          <span class="sheet sheet-shot"><img src="assets/projects/luna-robot-480.webp" srcset="assets/projects/luna-robot-480.webp 480w, assets/projects/luna-robot-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
-          <span class="sheet sheet-note"><span class="label">Bench note</span><em>Code meets the real world.</em><span class="label">Python, OpenCV, Raspberry Pi</span></span>
-        </div>
-        <div class="folder-front">
-          <span class="folder-tab label">Shared project / with Zhirui Lu</span>
-          <h3><a href="work/luna/">LUNA</a></h3>
-          <p>A Raspberry Pi robot with vision, voice and wireless control, built as a shared university project.</p>
-          <p class="folder-mine"><b>My part:</b> offline voice commands that start and stop its existing line-following routine.</p>
-          <span class="folder-go">Meet LUNA<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+
+      <article class="project-entry" data-object="luna">
+        <img class="project-media project-robot" src="assets/projects/luna-robot-480.webp" srcset="assets/projects/luna-robot-480.webp 480w, assets/projects/luna-robot-960.webp 960w" sizes="(max-width: 760px) 90vw, 44vw" alt="Photograph of the LUNA robot" width="1600" height="1600" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <p class="project-context">University project with Zhirui Lu</p>
+          <h3><a class="project-link" href="work/luna/">LUNA</a></h3>
+          <p>A Raspberry Pi robot with vision, voice and wireless control.</p>
+          <p class="project-detail">I built offline voice commands to start and stop the robot’s existing line-following routine.</p>
         </div>
       </article>
-      <article class="folder reveal" data-object="speedq">
-        <div class="folder-sheets" aria-hidden="true">
-          <span class="sheet sheet-shot"><img src="assets/projects/speedq-dashboard-480.webp" srcset="assets/projects/speedq-dashboard-480.webp 480w, assets/projects/speedq-dashboard-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
-          <span class="sheet sheet-note"><span class="label">Queue note</span><em>Who needs you next.</em><span class="label">Triage, officer decisions</span></span>
+
+      <article class="project-entry" data-object="speedq">
+        <img class="project-media" src="assets/projects/speedq-dashboard-480.webp" srcset="assets/projects/speedq-dashboard-480.webp 480w, assets/projects/speedq-dashboard-960.webp 960w" sizes="(max-width: 760px) 90vw, 44vw" alt="SpeedQ officer dashboard with a ranked support queue" width="1600" height="1000" loading="lazy" decoding="async">
+        <div class="project-copy">
+          <p class="project-context">Westpac competition, team of five</p>
+          <h3><a class="project-link" href="work/speedq/">SpeedQ</a></h3>
+          <p>A bank support queue ranked by harm and account evidence. Officers can see the reason behind each score.</p>
+          <p class="project-detail">I built the officer dashboard and Protocol Database. Amanraj built the ranking engine.</p>
         </div>
-        <div class="folder-front">
-          <span class="folder-tab label">Team of five / Westpac competition</span>
-          <h3><a href="work/speedq/">SpeedQ</a></h3>
-          <p>A bank support queue ranked by harm and account evidence, with the reason behind every point kept on screen.</p>
-          <p class="folder-mine"><b>My part:</b> the officer dashboard and the Protocol Database. The ranking engine is Amanraj&rsquo;s.</p>
-          <span class="folder-go">Inside the officer view<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+      </article>
+
+      <article class="project-entry project-research" data-object="research">
+        <div class="project-copy">
+          <p class="project-context">QUT research placement, in progress</p>
+          <h3><a class="project-link" href="research/">AI Cyber Risk Assessment</a></h3>
+          <p>Can large language models assess cyber risk from security evidence? I’m helping design and evaluate experiments against the ASD Essentials.</p>
         </div>
       </article>
     </div>

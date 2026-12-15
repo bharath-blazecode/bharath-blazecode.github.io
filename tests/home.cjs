@@ -47,7 +47,6 @@ async function scrollThrough(page) {
 }
 
 const running = page => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
-const transform = (page, selector) => page.locator(selector).evaluate(el => getComputedStyle(el).transform);
 const paper = page => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
 (async () => {
@@ -177,7 +176,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       await context.close();
     }
 
-    // 6. Motion allowed: reveals, folders, keyboard.
+    // 6. Motion allowed: reveals and keyboard navigation.
     {
       const { context, page } = await open(browser, site);
       await page.waitForTimeout(1400);
@@ -190,40 +189,21 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
           .catch(() => assert.fail(`.reveal #${i} did not reach opacity 1 when scrolled to`));
       }
 
-      const folders = page.locator('.folder');
-      assert.deepEqual(await folders.evaluateAll(items => items.map(item => item.dataset.object)), ['homelab', 'kachka', 'classquest', 'luna', 'speedq']);
-      for (const folder of await folders.all()) {
-        const key = await folder.getAttribute('data-object');
-        const sheet = `.folder[data-object="${key}"] .sheet-shot`;
-        await page.mouse.move(2, 2);
-        await folder.scrollIntoViewIfNeeded();
-        await page.waitForTimeout(700);
-        const rest = await transform(page, sheet);
-        await folder.locator('.folder-front').hover();
-        await page.waitForFunction(([s, from]) => getComputedStyle(document.querySelector(s)).transform !== from, [sheet, rest], { timeout: 3000 })
-          .catch(() => assert.fail(`${key}: sheet did not move on hover`));
-        await page.mouse.move(2, 2);
-        await page.waitForTimeout(700);
-        assert.equal(await transform(page, sheet), rest, `${key}: sheet returns after hover`);
-      }
-
-      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
-        const href = `work/${key}/`;
-        const link = `.folder[data-object="${key}"] h3 a`;
-        assert.equal(await page.locator(link).getAttribute('href'), href);
-        const sheet = `.folder[data-object="${key}"] .sheet-shot`;
+      const projects = page.locator('.project-gallery .project-entry');
+      assert.deepEqual(await projects.evaluateAll(items => items.map(item => item.dataset.object)), ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']);
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']) {
+        const href = key === 'research' ? 'research/' : `work/${key}/`;
+        const project = page.locator(`.project-entry[data-object="${key}"]`);
+        const link = project.locator('.project-link');
+        assert.equal(await link.getAttribute('href'), href);
         await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement.blur(); });
-        await page.mouse.move(2, 2);
-        await page.waitForTimeout(700);
-        const rest = await transform(page, sheet);
         let reached = false;
         for (let i = 0; i < 80 && !reached; i++) {
           await page.keyboard.press('Tab');
-          reached = await page.locator(link).evaluate(el => el === document.activeElement);
+          reached = await link.evaluate(el => el === document.activeElement);
         }
         assert.ok(reached, `${key}: link reachable with Tab`);
-        await page.waitForFunction(([s, from]) => getComputedStyle(document.querySelector(s)).transform !== from, [sheet, rest], { timeout: 3000 })
-          .catch(() => assert.fail(`${key}: sheet did not move on keyboard focus`));
+        assert.equal(await project.evaluate(el => el.getAnimations({ subtree: true }).length), 0, `${key}: project stays still on focus`);
         await Promise.all([page.waitForURL(url => url.pathname.endsWith('/' + href)), page.keyboard.press('Enter')]);
         await page.goBack({ waitUntil: 'load' });
       }
@@ -243,12 +223,11 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         await page.waitForTimeout(40);
         assert.equal(await item.evaluate(el => getComputedStyle(el).opacity), '1', `.reveal #${i} is visible without JavaScript`);
       }
-      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
-        const link = page.locator(`.folder[data-object="${key}"] h3 a`);
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']) {
+        const link = page.locator(`.project-entry[data-object="${key}"] .project-link`);
         assert.ok(await link.isVisible(), `${key} link visible`);
-        assert.equal(await link.getAttribute('href'), `work/${key}/`);
+        assert.equal(await link.getAttribute('href'), key === 'research' ? 'research/' : `work/${key}/`);
       }
-      assert.equal(await page.locator('[data-landmark]').count(), 6, 'all map links are available without JavaScript');
       assert.equal(await page.locator('[data-experience-path]').isVisible(), false, 'experience path stays hidden');
       assert.equal(await page.locator('#experience.has-experience-path').count(), 0, 'no path class without JavaScript');
       const roleOpen = await page.locator('[data-experience-roles] > details.role').evaluateAll(items => items.map(item => item.open));
@@ -339,9 +318,6 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         const style = getComputedStyle(el);
         if (!box.width || !box.height || style.visibility === 'hidden' || el.closest('[hidden]') || el.classList.contains('skip')) return false;
         if (el.tagName === 'A' && el.closest('p, dd')) return false;
-        // Folder links stretch over the whole card; check the card centre really hits the link.
-        const card = el.closest('.folder');
-        if (card && el.matches('h3 a')) { card.scrollIntoView({ block: 'center' }); const c = card.getBoundingClientRect(); if (document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2) === el) return false; }
         return box.width < 44 || box.height < 44;
       }).map(el => `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}" ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`));
       assert.deepEqual(small, [], 'every control is at least 44 by 44');

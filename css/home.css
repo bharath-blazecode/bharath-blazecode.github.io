@@ -63,198 +63,91 @@
 .proof-item strong { font-size: 1.15rem; line-height: 1.24; font-weight: 750; letter-spacing: -.012em; }
 .proof-detail { color: var(--muted); font-size: .94rem; }
 .proof-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 10px; font-size: .92rem; font-weight: 650; }
-.proof-go .icon, .folder-go .icon { transition: transform .3s var(--ease); }
-.proof-item:hover .proof-go .icon, .folder:hover .folder-go .icon { transform: translateX(5px); }
+.proof-go .icon { transition: transform .3s var(--ease); }
+.proof-item:hover .proof-go .icon { transform: translateX(5px); }
 
-/* Moonlit Field Map */
-.field-map {
-  --map-ink: #f8f0fe;
-  --map-panel: #20172d;
-  --map-border: #665372;
-  --map-light: #ffd9a2;
-  overflow: hidden;
-  border: 1px solid var(--map-border);
-  border-radius: 12px;
-  background: var(--map-panel);
-  color: var(--map-ink);
+/* Selected work */
+@font-face {
+  font-family: 'Source Serif';
+  src: url(../assets/fonts/source-serif-roman.woff2) format('woff2');
+  font-weight: 200 900;
+  font-display: swap;
 }
-.field-map-header { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px 24px; padding: 16px clamp(14px, 3vw, 28px); }
-.field-map-header h3 { font-size: clamp(1.15rem, 2vw, 1.48rem); letter-spacing: -.015em; }
-.field-map-header p { color: #e2d3ec; font-size: 1rem; }
-.map-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 0 clamp(14px, 3vw, 28px) 12px;
-}
-.map-traveler-options { display: inline-flex; gap: 4px; }
-.map-controls .tool { border-color: var(--map-border); }
-.map-traveler-options .tool[aria-pressed=true] { background: var(--map-light); border-color: var(--map-light); color: #271731; }
-.map-controls :focus-visible { outline-color: var(--map-light); }
-.map-help-touch { display: none; }
-@media (hover: none) {
-  .map-help-touch { display: inline; }
-  .map-help-keyboard { display: none; }
-}
-.map-terrain {
-  --map-scenery: url(../assets/map/moonlit-lake.webp);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  aspect-ratio: 1.7;
-  border-block-start: 1px solid var(--map-border);
-  background: #211936;
-}
-.map-world { position: absolute; inset: 0; isolation: isolate; transform: translate3d(var(--camera-x, 0px), var(--camera-y, 0px), 0); }
-.map-world::before {
-  position: absolute;
-  z-index: -1;
-  inset: -4%;
-  background: var(--map-scenery) center / cover no-repeat;
-  content: "";
-  pointer-events: none;
-}
-.map-terrain:focus-visible { outline: 2px solid var(--map-light); outline-offset: -4px; }
-.map-landmark {
-  --prop-size: clamp(60px, 8.5vw, 118px);
-  position: absolute;
-  z-index: 3;
-  left: var(--map-x);
-  top: var(--map-y);
-  translate: -50% -50%;
-  display: grid;
-  grid-template-rows: var(--prop-size) auto;
-  justify-items: center;
-  gap: 3px;
-  min-width: 44px;
-  min-height: 44px;
-  text-decoration: none;
-  text-align: center;
-  -webkit-tap-highlight-color: transparent;
-}
-.map-landmark img {
-  width: var(--prop-size);
-  height: auto;
-  max-height: var(--prop-size);
-  align-self: end;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 5px #140c24d9) drop-shadow(0 0 10px #b784a03d);
-}
-.map-landmark::before {
-  position: absolute;
-  z-index: -1;
-  top: calc(var(--prop-size) - 5px);
-  width: 74%;
-  height: 10px;
-  border-radius: 50%;
-  background: #130b1bbd;
-  filter: blur(4px);
-  content: "";
-  pointer-events: none;
-}
-.map-landmark span {
-  padding: 3px 8px;
-  border: 1px solid #93809c;
-  border-radius: 6px;
-  background: #20172dee;
-  color: var(--map-ink);
-  font: 650 .84rem/1.3 var(--sans);
-  white-space: nowrap;
-}
-.map-landmark:hover span, .map-landmark:focus-visible span, .map-landmark.is-near span { background: var(--map-light); border-color: var(--map-light); color: #271731; }
-.map-landmark:focus-visible { outline-color: var(--map-light); }
-.map-kachka img { width: calc(var(--prop-size) * .8); height: calc(var(--prop-size) * .83); padding: 7%; border: 2px solid #d0a576; border-radius: 48% 48% 38% 38%; background: radial-gradient(ellipse at 47% 29%, #fff1d0, #e4bc89); }
-/* Landmark positions follow the scenery and can be edited independently of the controls. */
-.map-homelab { --map-x: 25%; --map-y: 32%; }
-.map-kachka { --map-x: 25%; --map-y: 63%; }
-.map-classquest { --map-x: 49%; --map-y: 24%; }
-.map-luna { --map-x: 68%; --map-y: 56%; }
-.map-speedq { --map-x: 77%; --map-y: 33%; }
-.map-research { --map-x: 51%; --map-y: 73%; }
-.map-luna { padding-inline: 9px; }
-.map-traveler {
-  position: absolute;
-  z-index: 2;
-  left: 37%;
-  top: 53%;
-  height: clamp(60px, 7.4vw, 104px);
-  aspect-ratio: 176 / 224;
-  background: url(../assets/map/traveler-woman-walk.webp) calc(var(--walk-frame, 0) * 25%) 0 / 500% 100% no-repeat;
-  transform: translate(-50%, -98%) scaleX(var(--facing, 1));
-  filter: drop-shadow(0 2px 2px #140c24) drop-shadow(0 0 4px #f7d9bd77);
-  pointer-events: none;
-}
-[data-traveler=man] .map-traveler { background-image: url(../assets/map/traveler-man-walk.webp); }
-@media (prefers-reduced-motion: no-preference) {
-  .field-map.is-playable.is-in-view:not(.is-motion-paused) .map-luna img { animation: robot-patrol 5s ease-in-out infinite alternate; }
-  .field-map .map-luna:hover img, .field-map .map-luna:focus-within img { animation-play-state: paused; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .map-motion-toggle { display: none; }
-}
-@keyframes robot-patrol { from { transform: translate(-7%, 4%); } to { transform: translate(8%, -7%); } }
-.map-selection { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 18px; border-top: 1px solid var(--map-border); padding: 12px clamp(14px, 3vw, 28px); }
-.map-selection-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.map-selection-actions .tool { border-color: #aa90bb; }
-.map-selection-actions .marker { background: var(--map-light); color: #271731; }
-.map-selection :focus-visible { outline-color: var(--map-light); }
-
-@media (max-width: 600px) {
-  .map-terrain { --map-scenery: url(../assets/map/moonlit-lake-mobile.webp); aspect-ratio: 1.13; }
-  .map-landmark { --prop-size: clamp(60px, 17vw, 86px); }
-  .map-homelab { --map-x: 19%; --map-y: 30%; }
-  .map-kachka { --map-x: 21%; --map-y: 69%; }
-  .map-classquest { --map-x: 50%; --map-y: 23%; }
-  .map-luna { --map-x: 52%; --map-y: 71%; }
-  .map-speedq { --map-x: 82%; --map-y: 30%; }
-  .map-research { --map-x: 82%; --map-y: 69%; }
-  .map-landmark span { padding-inline: 5px; font-size: .72rem; }
-  .map-landmark img { filter: drop-shadow(0 3px 4px #140c24d9); }
-}
-
-/* Project folders. Two sheets sit behind each folder and fan out on hover or focus.
-   Four across on a wide screen, two when the cards would be too narrow for their tabs. */
 .work { padding-bottom: calc(var(--section) / 2); }
-.folders { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(20px, 2.2vw, 34px); row-gap: clamp(136px, 13vw, 156px); margin-top: clamp(108px, 10vw, 144px); perspective: 1600px; }
-.folder { position: relative; display: flex; }
-.folder-sheets { position: absolute; inset: 0 12px auto; height: 0; }
-.sheet { position: absolute; bottom: -64px; max-width: 160px; overflow: hidden; border: 1px solid #c3c9bb; border-radius: 3px; background: #fbfbf7; color: #1d231c; box-shadow: 0 10px 18px -12px #0007; transition: transform .5s var(--ease); }
-.sheet-shot { right: 2%; width: 60%; aspect-ratio: 4 / 3; transform: translateY(-34px) rotate(3deg); }
-.sheet-shot img { width: 100%; height: 100%; object-fit: cover; }
-.sheet-receipt img { object-position: center top; }
-.sheet-note { left: 3%; width: 54%; aspect-ratio: 4 / 3; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 14px; transform: translateY(-18px) rotate(-4deg); }
-.sheet-note .label { color: #566052; font-size: .62rem; }
-.sheet-note em { font-size: clamp(1rem, 1.5vw, 1.32rem); line-height: 1.08; }
-.folder:hover .sheet-shot, .folder:focus-within .sheet-shot { transform: translate(8%, -96px) rotate(8deg); }
-.folder:hover .sheet-note, .folder:focus-within .sheet-note { transform: translate(-6%, -74px) rotate(-9deg); }
-.folder-front { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 26px 26px 24px; border: 1px solid var(--line); border-radius: 0 8px 8px 8px; background: var(--panel); transform-origin: 50% 100%; transition: transform .5s var(--ease); }
-.folder:hover .folder-front, .folder:focus-within .folder-front { transform: rotateX(-7deg); }
-.folder-tab { position: absolute; left: -1px; bottom: 100%; display: flex; align-items: center; max-width: 100%; height: 32px; padding: 0 12px; font-size: clamp(.58rem, .92vw, .72rem); letter-spacing: .02em; border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0; background: var(--panel); color: var(--ink); overflow: hidden; white-space: nowrap; }
-.folder-tab::after { content: ""; position: absolute; inset: auto 0 -2px; height: 3px; background: var(--panel); }
-.folder h3 { font-size: clamp(1.7rem, 2.7vw, 2.4rem); }
-.folder h3 a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; outline: 0; }
-.folder h3 a::after { content: ""; position: absolute; inset: -32px 0 0; z-index: 2; }
-.folder:has(a:focus-visible) .folder-front { outline: 2px solid var(--ink); outline-offset: 4px; }
-.folder p { font-size: .97rem; }
-.folder-mine { padding-top: 12px; border-top: 1px solid var(--line); color: var(--muted); font-size: .92rem; }
-.folder-mine b { color: var(--ink); font-weight: 650; }
-.folder-go { display: inline-flex; align-items: center; gap: 8px; margin-top: auto; padding-top: 6px; font-weight: 650; font-size: .94rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
-.folder.is-linked .folder-front { box-shadow: inset 0 5px 0 var(--marker); }
-/* Four across once the cards are wide enough. Type and padding come down with the
-   card so each one keeps a folder's shape rather than turning into a tall column. */
-@media (min-width: 1340px) {
-  .folders { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: clamp(16px, 1.3vw, 22px); row-gap: 130px; }
-  .folder-tab { height: 28px; padding: 0 10px; font-size: clamp(.56rem, .72vw, .7rem); }
-  .folder-front { gap: 8px; padding: 17px 16px 15px; }
-  .folder h3 { font-size: clamp(1.5rem, 1.72vw, 1.8rem); }
-  .folder p { font-size: .87rem; line-height: 1.44; }
-  .folder-mine { padding-top: 9px; font-size: .8rem; }
-  .folder-go { padding-top: 2px; font-size: .84rem; }
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(24px, 5vw, 72px);
+  row-gap: clamp(26px, 4vw, 54px);
+}
+.project-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.project-feature, .project-research { grid-column: 1 / -1; }
+.project-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  gap: clamp(20px, 5vw, 72px);
+  padding: clamp(20px, 4vw, 44px);
+  border-top: 3px solid var(--ink);
+  background: var(--panel);
+}
+.project-copy { display: grid; justify-items: start; gap: 7px; }
+.project-copy h3 {
+  min-width: 0;
+  overflow-wrap: break-word;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 2.7vw, 2.6rem);
+  letter-spacing: -.035em;
+  line-height: 1.1;
+  text-wrap: pretty;
+}
+.project-feature h3 { font-size: clamp(2.2rem, 4vw, 4rem); }
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  text-decoration-color: var(--line);
+  text-underline-offset: .15em;
+}
+.project-link:hover, .project-link:focus-visible { text-decoration-color: currentColor; }
+.project-copy p { max-width: 52ch; font-size: 1rem; }
+.project-copy .project-context { color: var(--muted); font-size: .94rem; }
+.project-copy .project-detail { color: var(--muted); }
+.project-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--panel);
+  object-fit: cover;
+  object-position: center top;
+}
+.project-feature .project-media { aspect-ratio: 1280 / 673; object-fit: contain; background: var(--stage); }
+.project-kachka {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  justify-items: center;
+  overflow: hidden;
+}
+.project-mascot { width: clamp(50px, 12vw, 118px); padding: 8px; border-radius: 50%; background: var(--paper); }
+.project-receipt { width: 48%; align-self: start; margin-top: 12px; }
+.project-robot { object-position: center 52%; }
+.project-research { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 760px) {
+  .project-gallery, .project-feature { grid-template-columns: minmax(0, 1fr); }
+  .project-entry { gap: 14px; }
+  .project-feature { gap: 18px; }
 }
 
-/* The home lab question, as one line that runs in the terminal. */
 .trace-strip { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 12px 26px; align-items: center; margin-top: clamp(30px, 4vw, 56px); padding: 6px 24px 6px 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .trace-responder { position: relative; right: auto; bottom: auto; margin: -18px -22px -6px -18px; cursor: default; }
 .trace-line { font-weight: 700; font-size: 1.1rem; letter-spacing: -.01em; }
@@ -408,11 +301,6 @@ html:not(.js) [data-chess-start] { display: none; }
   .proof { grid-template-columns: 1fr; }
   .proof-item, .proof-item + .proof-item { padding: 20px 0 22px; border-left: 0; }
   .proof-item + .proof-item { border-top: 1px solid var(--line); }
-  .folders { grid-template-columns: 1fr; gap: 78px; margin-top: 70px; }
-  .sheet-note { display: none; }
-  .sheet-shot { bottom: -47px; max-width: 132px; transform: translateY(-10px) rotate(4deg); }
-  .folder:hover .sheet-shot, .folder:focus-within .sheet-shot { transform: translateY(-16px) rotate(7deg); }
-  .folder-tab { font-size: .66rem; }
   .aside-row { grid-template-columns: 1fr; }
   .trace-strip { grid-template-columns: auto minmax(0, 1fr); padding: 10px 16px 16px 4px; }
   .trace-cmd, .trace-strip .button, .trace-fallback { grid-column: 1 / -1; justify-self: start; margin-left: 14px; white-space: normal; }
@@ -438,13 +326,13 @@ html:not(.js) [data-chess-start] { display: none; }
   .scoreboard li + li { border-left: 0; }
   .scoreboard a { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 0 14px; align-items: center; padding: 14px 0; }
   .scoreboard b { grid-row: span 2; font-size: 1.7rem; }
-  .folder-tab { font-size: .6rem; padding: 0 10px; }
   .tile-name { margin-top: 0; }
 }
 
 @media print {
-  .field-map, .folder-sheets, .responder { display: none !important; }
-  .folders { margin-top: 40px; row-gap: 40px; }
+  .responder { display: none !important; }
+  .project-media { display: none; }
+  .project-entry { break-inside: avoid; }
   details > * { display: block !important; }
   .experience-path, .experience-empty, .experience-detail-head { display: none !important; }
   .role-list[hidden], .role-list > details.role[hidden] { display: block !important; }
