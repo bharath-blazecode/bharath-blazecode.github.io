@@ -83,7 +83,7 @@ Sections fade up with CSS scroll-driven animation where the browser supports it 
 
 Selected work uses a static gallery with direct links to the five case studies and the research page. Source Serif 4 sets the project titles and Archivo carries the text. The gallery uses existing project screenshots and photography. The original Kachka mascot is by Las Nubes. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
 
-The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
+The desktop responder stands beside the at-a-glance list and reacts to the pointer. The homepage omits it on phones.
 
 The terminal opens from the header or with the backtick key. It is a simulation: a small virtual filesystem of text written from the pages, with `ls`, `cd`, `cat`, `grep`, pipes, tab completion and history. The files in `logs` are illustrative Sysmon and Wazuh events for the home lab story and say so. Nothing executes, nothing is fetched and visitor input is inserted as text. Commands such as `nmap` and `ssh` explain why they are not run.
 

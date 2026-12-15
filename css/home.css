@@ -32,9 +32,6 @@
 .responder[data-pose=scan] { --sheet: url(../assets/incident-responder/scan.png); --frames: 9; --time: 1.6s; --loops: 1; }
 [data-theme=dark] .responder { filter: brightness(1.75); }
 @keyframes responder-frames { to { transform: translateX(-100%); } }
-/* The walking frames face left, so they are mirrored while the responder walks in from the left. */
-@keyframes walk-in { from { transform: translateX(-240px) scaleX(-1); } to { transform: scaleX(-1); } }
-
 @keyframes sweep-wrap { from { transform: translateX(-101%); } }
 @keyframes sweep-ink { from { transform: translateX(101%); } }
 @keyframes settle { from { opacity: 0; transform: translateY(18px); } }
@@ -48,11 +45,6 @@
   .glance > div:nth-child(1) { animation-delay: .16s; } .glance > div:nth-child(2) { animation-delay: .22s; } .glance > div:nth-child(3) { animation-delay: .28s; }
   .glance > div:nth-child(4) { animation-delay: .34s; } .glance > div:nth-child(5) { animation-delay: .4s; }
   .responder.is-playing::before, .trace-strip:hover .trace-responder::before { animation: responder-frames var(--time) steps(var(--frames)) var(--loops); }
-  /* The hero responder walks in along the rule once the page has loaded. */
-  .js .hero .responder { opacity: 0; }
-  .js .hero .responder.is-here { opacity: 1; }
-  .hero .responder.is-walking { --frames: 8; --sheet: url(../assets/incident-responder/walk.png); animation: walk-in 1.7s linear both; }
-  .hero .responder.is-walking::before { animation: responder-frames .7s steps(8) infinite; }
 }
 
 /* Three things to check first */
