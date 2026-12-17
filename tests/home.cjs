@@ -323,10 +323,11 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
 
       const printed = await open(browser, site);
       await printed.page.emulateMedia({ media: 'print' });
-      const hidden = await printed.page.$$eval('main details', items => items.flatMap(item => [...item.children].filter(child => child.tagName !== 'SUMMARY')
+      const hidden = await printed.page.$$eval('main details', items => items.filter(item => !item.closest('.field-map')).flatMap(item => [...item.children].filter(child => child.tagName !== 'SUMMARY')
         .filter(child => { const box = child.getBoundingClientRect(); return getComputedStyle(child).display === 'none' || box.height === 0; })
         .map(child => item.id || item.className)));
-      assert.deepEqual(hidden, [], 'print shows the content of every details');
+      assert.deepEqual(hidden, [], 'print shows the content of every portfolio disclosure');
+      assert.equal(await printed.page.locator('.field-map').isVisible(), false, 'print omits the game and its controls');
       await printed.context.close();
     }
 

@@ -22,6 +22,7 @@
     const discovered = root.querySelector('[data-map-discovered]');
     const coinCount = root.querySelector('[data-map-coins]');
     const surfaces = [...platforms, ...groundSections];
+    const picker = root.querySelector('[data-map-picker]');
     const stay = root.querySelector('[data-map-stay]');
     const open = root.querySelector('[data-map-continue]');
     const characters = [...root.querySelectorAll('[data-map-character]')];
@@ -45,7 +46,14 @@
     let visible = true;
     let paused = setting('bs-map-scenery') === 'paused';
 
-    stations.forEach((station, index) => { station.name = links[index].dataset.name; });
+    stations.forEach((station, index) => {
+      station.name = links[index].dataset.name;
+      const option = document.createElement('option');
+      option.value = String(index);
+      option.textContent = station.name;
+      picker.append(option);
+    });
+    root.querySelector('[data-map-links]').open = false;
     for (const control of root.querySelectorAll('[data-map-controls]')) control.hidden = false;
     progress.hidden = false;
     coinCount.textContent = `0 of ${coinLocations.length} coins`;
@@ -72,7 +80,7 @@
     function resize() {
       const { width, height: displayHeight } = canvas.getBoundingClientRect();
       if (!width || !displayHeight) return;
-      state.width = Math.min(1024, Math.round(width * height / displayHeight));
+      state.width = Math.min(worldWidth, Math.round(width * height / displayHeight));
       canvas.width = state.width;
       canvas.height = height;
       centerCamera(1);
@@ -102,7 +110,7 @@
       if (next === state.nearby) return;
       state.nearby = next;
       inspect.setAttribute('aria-disabled', String(next < 0));
-      status.textContent = next < 0 ? 'Find a landmark to inspect.' : `Nearby: ${stations[next].label}.`;
+      status.textContent = next < 0 ? 'Find a landmark to inspect.' : `Nearby: ${stations[next].name}.`;
     }
 
     function closeChoice(restoreFocus) {
@@ -123,6 +131,7 @@
       returnFocus = opener;
       // Keyboard users go directly to the newly available actions.
       if (opener.matches(':focus-visible')) stay.focus({ preventScroll: true });
+      choice.scrollIntoView({ block: 'nearest' });
       render();
     }
 
@@ -253,6 +262,27 @@
       render();
       animate();
     });
+    picker.addEventListener('change', () => {
+      if (picker.value === '') return;
+      const index = Number(picker.value);
+      const station = stations[index];
+      picker.value = '';
+      stopInputs();
+      target = null;
+      airTravel = 0;
+      velocity = 0;
+      grounded = true;
+      state.x = station.x - 16;
+      state.y = station.y;
+      state.shadow = station.y;
+      state.facing = 1;
+      state.pose = 0;
+      checkpoint = groundSections.findLast(bank => bank.x <= station.x);
+      centerCamera(1);
+      updateProximity();
+      discover(index, picker);
+      animate();
+    });
     inspect.addEventListener('click', () => discover(state.nearby, inspect));
     root.querySelector('[data-map-jump]').addEventListener('click', event => {
       jump(event.pointerType === 'touch' && !held.size ? state.facing : 0);
@@ -329,6 +359,7 @@
     }
 
     resize();
+    updateProximity();
     setTraveler(setting('bs-map-traveler') === 'man' ? 'man' : 'woman');
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
     else addEventListener('resize', resize);

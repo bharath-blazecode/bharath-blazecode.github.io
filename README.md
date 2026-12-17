@@ -82,7 +82,7 @@ The primary content and navigation are ordinary HTML. There is one header naviga
 
 Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-Signal Trail in Selected work is a side-scrolling pixel game with six project landmarks. Use the arrow keys or on-screen controls to walk and jump. Tap a landmark or press Enter nearby to inspect it. The case study opens when you choose Open project. The links under the game provide direct access, including without JavaScript.
+Signal Trail in Selected work is a side-scrolling pixel game with six project landmarks. Use the arrow keys or on-screen controls to walk and jump. Tap a landmark or press Enter nearby to inspect it. Go to project moves you directly to any landmark. The case study opens when you choose Open project. The links under the game provide direct access, including without JavaScript.
 
 The camera follows the traveler across the signal district. The landmarks move independently, and jumps carry you over river gaps and up the brick platforms to coins and elevated landmarks. A missed jump returns you to the last bank while keeping your collection. Pause scenery stops ambient effects, and reduced-motion preferences also remove camera easing. The pixel ibis is based on Las Nubes’ Dr. Bin Chicken mascot. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
 

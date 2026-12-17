@@ -1,21 +1,17 @@
 // Art uses a small logical canvas. All sizes and positions are in pixel-art units.
 export const height = 202;
 export const floor = 155;
-export const worldWidth = 1536;
+export const worldWidth = 845;
 export const groundSections = [
-  { x: 0, width: 311 }, { x: 360, width: 263 }, { x: 686, width: 245 },
-  { x: 985, width: 212 }, { x: 1247, width: 289 }
+  { x: 0, width: 255 }, { x: 295, width: 205 }, { x: 540, width: 305 }
 ].map(section => ({ ...section, y: floor }));
 
 export const platforms = [
-  { x: 203, y: 131, width: 49 }, { x: 263, y: 108, width: 43 },
-  { x: 323, y: 88, width: 35 }, { x: 372, y: 65, width: 68 },
-  { x: 479, y: 130, width: 45 }, { x: 544, y: 102, width: 69 },
-  { x: 634, y: 120, width: 36 }, { x: 728, y: 127, width: 42 },
-  { x: 863, y: 131, width: 56 }, { x: 936, y: 109, width: 34 },
-  { x: 989, y: 106, width: 85 }, { x: 1106, y: 130, width: 48 },
-  { x: 1206, y: 126, width: 32 }, { x: 1258, y: 104, width: 40 },
-  { x: 1312, y: 79, width: 64 }, { x: 1397, y: 116, width: 61 }
+  { x: 156, y: 128, width: 52 }, { x: 204, y: 101, width: 61 },
+  { x: 270, y: 131, width: 38 }, { x: 316, y: 121, width: 62 },
+  { x: 474, y: 124, width: 45 }, { x: 524, y: 118, width: 62 },
+  { x: 618, y: 129, width: 45 }, { x: 663, y: 103, width: 46 },
+  { x: 710, y: 78, width: 68 }
 ];
 
 export const coinLocations = platforms.flatMap((platform, index) => {
@@ -27,12 +23,12 @@ export const coinLocations = platforms.flatMap((platform, index) => {
 });
 
 export const stations = [
-  { x: 164, y: 155, label: 'Signal station', accent: '#a4e5a1', description: 'Collect Windows event logs and follow the trail into Wazuh.' },
-  { x: 414, y: 65, label: 'Balance sensor', accent: '#f0d394', description: 'See how the team measured sway, reaction time and optional pulse.' },
-  { x: 581, y: 102, label: 'Quest journal', accent: '#d2b9ff', description: 'Take a look at a game built from lecture material.' },
-  { x: 811, y: 155, label: 'Rover bay', accent: '#8be0cb', description: 'Meet the Raspberry Pi rover and its offline voice controls.' },
-  { x: 1045, y: 106, label: 'Dispatch relay', accent: '#f5bb74', description: 'See how officers review a queue ranked by harm and account evidence.' },
-  { x: 1347, y: 79, label: 'Research sample', accent: '#edb0d4', description: 'Explore how I’m testing whether AI can assess cyber risk from evidence.' }
+  { x: 115, y: 155, accent: '#a4e5a1', description: 'Collect Windows event logs and follow the trail into Wazuh.' },
+  { x: 235, y: 101, accent: '#f0d394', description: 'See how the team measured sway, reaction time and optional pulse.' },
+  { x: 347, y: 121, accent: '#d2b9ff', description: 'Take a look at a game built from lecture material.' },
+  { x: 432, y: 155, accent: '#8be0cb', description: 'Meet the Raspberry Pi rover and its offline voice controls.' },
+  { x: 557, y: 118, accent: '#f5bb74', description: 'See how officers review a queue ranked by harm and account evidence.' },
+  { x: 746, y: 78, accent: '#edb0d4', description: 'Explore how I’m testing whether AI can assess cyber risk from evidence.' }
 ];
 
 function texture(path) {
