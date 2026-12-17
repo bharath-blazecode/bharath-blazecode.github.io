@@ -2,7 +2,7 @@
 .home main { --section: clamp(44px, 6vw, 88px); }
 
 /* Opening */
-.hero { padding-block: clamp(30px, 4.4vw, 68px) clamp(34px, 4vw, 58px); }
+.hero { overflow-x: clip; padding-block: clamp(30px, 4.4vw, 68px) clamp(34px, 4vw, 58px); }
 .hero-eyebrow { margin-bottom: clamp(12px, 1.6vw, 22px); }
 .hero h1 { isolation: isolate; font-weight: 900; font-size: clamp(2rem, 12.5vw, 11.4rem); line-height: .93; letter-spacing: -.055em; word-spacing: .07em; text-wrap: nowrap; }
 .hl { display: block; }
@@ -457,7 +457,7 @@ html:not(.js) [data-chess-start] { display: none; }
   font-display: swap;
 }
 .folder h3 { font-family: var(--serif); font-weight: 600; line-height: 1.03; }
-.about-bio .chess { margin-top: 24px; }
+.about-bio > .about-block, .about-bio .chess { margin-top: 24px; }
 @media screen and (max-width: 760px) {
   .experience-swipe, .experience-wave-clip { display: none; }
   .experience-map { margin: 0; padding: 0; overflow: visible; }
