@@ -52,32 +52,36 @@ body: home
       <div class="map-header">
         <div>
           <h3 id="field-map-title">Signal Trail</h3>
-          <p id="field-map-help" data-map-controls hidden>Jump across gaps and climb brick platforms to collect coins. Tap a nearby landmark or press Enter to inspect it.</p>
+          <p id="field-map-help" data-map-controls hidden>Jump for coins, or use Go to project to skip ahead.</p>
         </div>
         <span class="map-progress" data-map-progress hidden><span data-map-discovered>0 of 6 found</span><span data-map-coins>0 coins</span></span>
       </div>
-      <div class="map-options" data-map-controls hidden>
+      <details class="map-settings" data-map-controls hidden>
+        <summary>Game settings</summary>
+        <div class="map-options">
         <div class="map-traveler-options" role="group" aria-label="Traveler">
           <button class="tool" type="button" data-map-character="woman" aria-pressed="true">Woman</button>
           <button class="tool" type="button" data-map-character="man" aria-pressed="false">Man</button>
         </div>
         <button class="tool" type="button" data-map-motion>Pause scenery</button>
-      </div>
+        </div>
+      </details>
       <div class="map-stage" data-map-controls hidden>
-        <canvas class="map-canvas" data-map-terrain tabindex="0" aria-label="Signal Trail game" aria-describedby="field-map-help">The project links below open each case study.</canvas>
+        <canvas class="map-canvas" data-map-terrain tabindex="0" aria-label="Signal Trail game" aria-describedby="field-map-help field-map-keys">The project links below open each case study.</canvas>
       </div>
-      <div class="map-input" data-map-controls hidden>
-        <div class="map-direction" role="group" aria-label="Move">
-          <button class="tool" type="button" data-map-move="-1">Left</button>
-          <button class="tool" type="button" data-map-move="1">Right</button>
-        </div>
-        <div class="map-direction" role="group" aria-label="Actions">
-          <button class="tool" type="button" data-map-jump>Jump</button>
-          <button class="tool map-accent" type="button" data-map-inspect aria-disabled="true">Inspect</button>
-        </div>
+      <div class="map-input" data-map-controls hidden role="group" aria-label="Game controls">
+        <button class="tool" type="button" data-map-move="-1">Left</button>
+        <button class="tool" type="button" data-map-move="1">Right</button>
+        <button class="tool" type="button" data-map-jump>Jump</button>
+        <button class="tool map-accent" type="button" data-map-inspect aria-disabled="true">Inspect</button>
       </div>
+      <p id="field-map-keys" class="map-keys" data-map-controls hidden>Arrow keys to move and jump. Enter to inspect.</p>
       <div class="map-prompt" data-map-controls hidden>
         <span data-map-nearby role="status">Find a landmark to inspect.</span>
+        <label for="map-project-picker">Go to project</label>
+        <select id="map-project-picker" data-map-picker>
+          <option value="">Choose one</option>
+        </select>
       </div>
       <div class="map-selection" role="region" aria-label="Project discovered" data-map-selection hidden>
         <div>
@@ -89,14 +93,17 @@ body: home
           <a class="button map-accent" data-map-continue href="#work">Open project</a>
         </div>
       </div>
-      <nav class="map-projects" aria-label="Signal Trail project links">
+      <details class="map-links" data-map-links open>
+        <summary>Case study links</summary>
+        <nav class="map-projects" aria-label="Signal Trail project links">
         <a class="map-landmark" href="work/homelab/" data-landmark data-name="ITDR Home Lab">ITDR Home Lab</a>
         <a class="map-landmark" href="work/kachka/" data-landmark data-name="Kachka">Kachka</a>
         <a class="map-landmark" href="work/classquest/" data-landmark data-name="ClassQuest">ClassQuest</a>
         <a class="map-landmark" href="work/luna/" data-landmark data-name="LUNA">LUNA</a>
         <a class="map-landmark" href="work/speedq/" data-landmark data-name="SpeedQ">SpeedQ</a>
         <a class="map-landmark" href="research/" data-landmark data-name="Research">Research</a>
-      </nav>
+        </nav>
+      </details>
     </section>
 
     <div class="folders">

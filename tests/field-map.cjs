@@ -36,6 +36,7 @@ async function start(page, url) {
     const canvas = desktop.locator('[data-map-terrain]');
     await canvas.scrollIntoViewIfNeeded();
     await different(desktop, await pixels(canvas));
+    await desktop.getByText("Game settings", { exact: true }).click();
     await desktop.getByRole('button', { name: 'Pause scenery' }).click();
     await desktop.waitForTimeout(100);
     const paused = await pixels(canvas);
@@ -47,11 +48,12 @@ async function start(page, url) {
     assert.equal(await man.getAttribute('aria-pressed'), 'true');
     await different(desktop, paused);
     await desktop.reload();
+    await desktop.getByText('Game settings', { exact: true }).click();
     assert.equal(await man.getAttribute('aria-pressed'), 'true', 'traveler selection persists');
 
     await canvas.focus();
     await desktop.keyboard.down('ArrowRight');
-    await desktop.getByRole('status').filter({ hasText: 'Signal station' }).waitFor();
+    await desktop.getByRole('status').filter({ hasText: 'ITDR Home Lab' }).waitFor();
     await desktop.keyboard.up('ArrowRight');
     assert.equal(await desktop.locator('[data-map-selection]').isVisible(), false, 'passing a landmark leaves the visitor in the game');
     await desktop.keyboard.press('Enter');
@@ -68,19 +70,19 @@ async function start(page, url) {
     // The balance sensor is high above the river. Traverse the brick staircase to reach it.
     const bounds = await canvas.boundingBox();
     const logicalSize = Number(await canvas.getAttribute('width'));
-    await desktop.mouse.click(bounds.x + 225 * bounds.width / logicalSize, bounds.y + 151 * bounds.height / 202);
+    await desktop.mouse.click(bounds.x + 181 * bounds.width / logicalSize, bounds.y + 170 * bounds.height / 202);
     await desktop.waitForTimeout(1150);
     await desktop.keyboard.press('ArrowUp');
-    await desktop.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+    await desktop.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0, null, { timeout: 4000 });
     await desktop.waitForTimeout(850);
-    for (let step = 0; step < 3; step++) {
+    for (let step = 0; step < 1; step++) {
       await desktop.keyboard.press('ArrowUp');
       await desktop.keyboard.down('ArrowRight');
       await desktop.waitForTimeout(350);
       await desktop.keyboard.up('ArrowRight');
       await desktop.waitForTimeout(650);
     }
-    await desktop.getByRole('status').filter({ hasText: 'Balance sensor' }).waitFor({ timeout: 2500 });
+    await desktop.getByRole('status').filter({ hasText: 'Kachka' }).waitFor({ timeout: 2500 });
     assert.equal(await desktop.locator('[data-map-selection]').isVisible(), false);
     await desktop.keyboard.press('Enter');
     assert.equal(await panel.locator('[data-map-destination]').textContent(), 'Kachka');
@@ -98,7 +100,7 @@ async function start(page, url) {
     assert.equal(await pixels(scene), still, 'reduced motion freezes ambient art');
     const right = mobile.getByRole('button', { name: 'Right', exact: true });
     for (let i = 0; i < 5; i++) await right.tap();
-    await mobile.getByRole('status').filter({ hasText: 'Signal station' }).waitFor();
+    await mobile.getByRole('status').filter({ hasText: 'ITDR Home Lab' }).waitFor();
     await mobile.getByRole('button', { name: 'Inspect' }).tap();
     const mobilePanel = mobile.getByRole('region', { name: 'Project discovered' });
     await mobilePanel.waitFor();
@@ -112,17 +114,22 @@ async function start(page, url) {
     await scene.scrollIntoViewIfNeeded();
     const ground = await scene.boundingBox();
     const logicalWidth = await scene.getAttribute('width');
-    await mobile.touchscreen.tap(ground.x + 161 * ground.width / Number(logicalWidth), ground.y + 125 * ground.height / 202);
+    await mobile.touchscreen.tap(ground.x + 97 * ground.width / Number(logicalWidth), ground.y + 125 * ground.height / 202);
     await mobilePanel.waitFor();
     assert.equal(await mobilePanel.locator('[data-map-destination]').textContent(), 'ITDR Home Lab', 'actual landmark art responds to touch');
 
+    await mobile.getByLabel('Go to project').selectOption({ label: 'ITDR Home Lab' });
     await mobilePanel.getByRole('button', { name: 'Keep exploring' }).tap();
-    await scene.scrollIntoViewIfNeeded();
-    const walk = await scene.boundingBox();
-    await mobile.touchscreen.tap(walk.x + 143 * walk.width / Number(logicalWidth), walk.y + 172 * walk.height / 202);
-    await mobile.waitForTimeout(500);
     await jump.tap();
-    await mobile.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+    await mobile.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0, null, { timeout: 4000 });
+
+    await mobile.getByLabel('Go to project').selectOption({ label: 'Research' });
+    await mobilePanel.waitFor();
+    assert.equal(await mobilePanel.locator('[data-map-destination]').textContent(), 'Research');
+    assert.equal(await mobile.locator('[data-map-nearby]').textContent(), 'Nearby: Research.');
+    assert.equal(new URL(mobile.url()).pathname, '/', 'the shortcut stays in the game');
+    assert.equal(new URL(await mobilePanel.getByRole('link', { name: 'Open project' }).getAttribute('href')).pathname, '/research/');
+    await mobile.getByText('Case study links', { exact: true }).tap();
 
     for (const [name, route] of projects) {
       const link = mobile.getByRole('navigation', { name: 'Signal Trail project links' }).getByRole('link', { name, exact: true });
