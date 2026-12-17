@@ -41,7 +41,7 @@ node node_modules/playwright/cli.js install chromium
 npm run test:all
 ```
 
-`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
+`npm run test:all` runs every suite in turn: `test:browser`, `test:home`, `test:experience`, `test:field-map`, `test:terminal`, `test:explainer`, `test:research`, `test:chess`, `test:homelab`, `test:classquest`, `test:mobile` and `test:writing`. Each can also be run alone. The suites cover the homepage, the research page, the case studies, the Scoreboard and the 404 page at 320, 390, 820 and 1440px in both themes, plus reduced motion, keyboard use, the no-JavaScript path and printing. Axe is included for automated accessibility checks, but an automated pass does not establish WCAG conformance or replace assistive-technology testing.
 
 ## How the site is put together
 
@@ -51,6 +51,7 @@ Pages live in `src/pages` and share one layout, header and footer from `src/part
 src/pages/                  home, research, 404 and work/*
 src/partials/               layout, header, footer and the research explainer
 src/data/                   JSON-LD for the homepage and the research page
+js/field-map.js             bird movement and project confirmation
 css/base.css                design tokens and shared components
 css/home.css                homepage sections
 css/case.css                case studies, Scoreboard and 404
@@ -63,7 +64,7 @@ js/home.js                  responder and Experience path
 js/chess.js                 chess game, loaded on request; js/chess-engine.js is its search
 js/terminal.js              terminal engine; js/terminal-data.js holds its files
 js/explainer.js, js/homelab.js, js/classquest.js   page components
-assets/                     images, fonts and sprites
+assets/                     images, fonts, the field map and sprites
 resume/                     downloadable resume PDF
 tools/                      build, serve, verify, writing check, and image helpers
 tests/                      Playwright suites
@@ -79,13 +80,17 @@ The site opens in the light theme. The header control switches to dark and the c
 
 The primary content and navigation are ordinary HTML. There is one header navigation and one mobile menu. Without JavaScript every section, project and role is readable, and the theme and terminal buttons are not shown.
 
-Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. With `prefers-reduced-motion` the page shows its final state and nothing animates.
+Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-Selected work uses a static gallery with direct links to the five case studies and the research page. Source Serif 4 sets the project titles and Archivo carries the text. The gallery uses existing project screenshots and photography. The original Kachka mascot is by Las Nubes. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
+The Moonlit Field Map in Selected work uses painted scenery and transparent landmark sprites. Dr. Bin Chicken is the original Kachka mascot by Las Nubes, extracted from the canonical steady pose. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
+
+Tap a landmark or walk the traveler with the arrow keys and press Enter nearby. Both travelers use a five-frame sprite strip with an idle pose and four stride poses. Visitors can switch travelers and pause the scenery. The camera follows movement along the clearing, and reduced-motion preferences hold the camera and scenery still. The map shows confirmation below the artwork before opening a project page. The landmark links work without JavaScript. To add a landmark, add its project link and sprite in the homepage map, then position it in the homepage stylesheet for each composition.
+
+The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 
 The terminal opens from the header or with the backtick key. It is a simulation: a small virtual filesystem of text written from the pages, with `ls`, `cd`, `cat`, `grep`, pipes, tab completion and history. The files in `logs` are illustrative Sysmon and Wazuh events for the home lab story and say so. Nothing executes, nothing is fetched and visitor input is inserted as text. Commands such as `nmap` and `ssh` explain why they are not run.
 
-Experience offers a timeline on desktop and native role disclosures on smaller screens. Choosing a desktop point opens its role below the timeline. Choosing it again, Close or Escape closes it. The first role is open initially. On phones, each role opens directly under its summary. Without JavaScript and in print, all roles remain available as ordinary disclosures.
+Experience is a path of points, one per role, with the date, organisation and title under each. Choosing a point opens that role in the panel below; choosing it again, Close or Escape closes it. The first role is open on load. On phones the path runs vertically and the detail panel opens next to the selected point. The path and points draw in as the section scrolls into view. Without JavaScript and in print the roles are ordinary disclosures and every one is readable.
 
 Research has its own page at `/research/`; the homepage keeps a short teaser. The explainer on that page places three invented evidence samples against the ASD Essentials. It is labelled as an illustration of the research question. It shows no results and nothing in it is the output of a model.
 

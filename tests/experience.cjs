@@ -55,7 +55,7 @@ async function expectState(page, selected, label, checkStatus = true) {
   assert.equal(await page.locator('[data-experience-empty]').isVisible(), selected === null, `${label}: empty prompt`);
   if (!checkStatus) return;
   const expected = selected
-    ? `${selected.title}, ${selected.label}. Details opened below.`
+    ? `${selected.title}, ${selected.label}. Details opened.`
     : 'Role details closed.';
   assert.equal((await page.locator('[data-experience-status]').textContent()).trim(), expected, `${label}: status line`);
 }
@@ -207,10 +207,9 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         assert.equal(await page.evaluate(() => document.documentElement.dataset.theme || 'light'), theme, `${label}: theme applied`);
         assert.ok(await noOverflow(page), `${label}: no horizontal page overflow on load`);
         for (const entry of entries) {
-          const control = width <= 900 ? page.locator(`#${entry.id} > summary`) : stop(page, entry);
-          const box = await control.boundingBox();
+          const box = await stop(page, entry).boundingBox();
           assert.ok(box.width >= 44 && box.height >= 44, `${label}: ${entry.id} is at least 44 by 44 (${Math.round(box.width)}x${Math.round(box.height)})`);
-          await control.click();
+          await stop(page, entry).click();
           assert.ok(await noOverflow(page), `${label}: no overflow with ${entry.id} open`);
         }
         const fits = await page.locator('.experience-stop-name').evaluateAll(items => items.every(item => {
@@ -223,32 +222,51 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
         }));
         assert.ok(fits, `${label}: role names fit`);
         const map = await page.locator('[data-experience-map]').evaluate(el => ({ over: el.scrollWidth > el.clientWidth + 1, overflowX: getComputedStyle(el).overflowX }));
-        assert.equal(await page.locator('[data-experience-path]').isVisible(), width > 900, `${label}: desktop path only`);
-        if (width > 900) assert.equal(map.over, false, `${label}: desktop path fits without scrolling`);
+        if (width > 760 && width <= 900) assert.ok(map.over && /auto|scroll/.test(map.overflowX), `${label}: path scrolls sideways`);
+        else assert.equal(map.over, false, `${label}: path fits without scrolling`);
+        assert.equal(await page.locator('.experience-swipe').isVisible(), width > 760 && width <= 900, `${label}: swipe hint`);
         assert.deepEqual(problems, [], `${label}: no console errors`);
         assert.deepEqual(await page.evaluate(() => window.__csp), [], `${label}: no Content-Security-Policy violations`);
         await context.close();
       }
     }
 
-    // 6. On phones, tap the role itself and retain it when switching layouts.
+    // 6. The chosen point is brought into view on narrow screens.
+    for (const width of [820]) {
+      const { context, page } = await open(browser, site, { width, touch: true });
+      const map = page.locator('[data-experience-map]');
+      await map.scrollIntoViewIfNeeded();
+      assert.equal(await map.evaluate(el => el.scrollLeft), 0, `${width}px: path starts at the left`);
+      const sixth = entries[5];
+      const inside = () => page.evaluate(id => {
+        const frame = document.querySelector('[data-experience-map]').getBoundingClientRect();
+        const box = document.querySelector(`[data-experience-target="${id}"]`).getBoundingClientRect();
+        return box.left >= frame.left - 1 && box.right <= frame.right + 1;
+      }, sixth.id);
+      // A script click does not scroll by itself, so any movement comes from the page.
+      await stop(page, sixth).evaluate(el => el.click());
+      await page.waitForFunction(id => {
+        const frame = document.querySelector('[data-experience-map]').getBoundingClientRect();
+        const box = document.querySelector(`[data-experience-target="${id}"]`).getBoundingClientRect();
+        return box.left >= frame.left - 1 && box.right <= frame.right + 1;
+      }, sixth.id, { timeout: 5000 });
+      assert.equal(await inside(), true, `${width}px: sixth point is inside the scroller`);
+      await expectState(page, sixth, `${width}px sixth point`);
+      assert.ok(await noOverflow(page), `${width}px: no page overflow after scrolling the path`);
+      await context.close();
+    }
+
+    // At phone widths, the same panel follows the selected stop and moves back on resize.
     {
       const { context, page } = await open(browser, site, { width: 390, touch: true });
-      const sixth = entries[5];
-      const role = page.locator(`#${sixth.id}`);
-      await role.locator('summary').tap();
-      assert.ok(await role.locator('.role-detail').isVisible(), 'tap opens the role in place');
-      assert.equal(await role.locator('.role-detail').innerText().then(text => text.includes(sixth.text)), true);
-      await role.locator('summary').focus();
+      for (const entry of [entries[1], entries[5]]) {
+        await stop(page, entry).tap();
+        await expectState(page, entry, 'phone role');
+        assert.ok(await stop(page, entry).evaluate(el => el.nextElementSibling.matches('.experience-layout')));
+      }
       await page.setViewportSize({ width: 1440, height: 900 });
-      await page.locator('[data-experience-path]').waitFor();
-      await expectState(page, sixth, 'resize to desktop', false);
-      assert.ok(await focused(page, sixth), 'focus follows the same role to the timeline');
-      await page.setViewportSize({ width: 390, height: 900 });
-      await page.locator('[data-experience-path]').waitFor({ state: 'hidden' });
-      assert.ok(await role.locator('.role-detail').isVisible(), 'the role stays open on return to mobile');
-      await role.locator('summary').tap();
-      assert.equal(await role.locator('.role-detail').isVisible(), false);
+      await page.waitForFunction(() => !document.querySelector('.experience-stops .experience-layout'));
+      await expectState(page, entries[5], 'resized role');
       await context.close();
     }
 
@@ -345,8 +363,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       for (const theme of ['light', 'dark']) {
         for (const choose of [0, 4]) {
           const { context, page } = await open(browser, site, { width: 390, colorScheme: theme, saved: theme, reducedMotion: 'reduce', bypassCSP: true });
-          const role = page.locator(`#${entries[choose].id}`);
-          if (!(await role.evaluate(el => el.open))) await role.locator('summary').click();
+          await stop(page, entries[choose]).click();
           await page.evaluate(axeSource);
           const result = await page.evaluate(() => axe.run(document.querySelector('#experience'), {
             runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
@@ -359,7 +376,7 @@ const noOverflow = page => page.evaluate(() => document.documentElement.scrollWi
       }
     }
 
-    console.log('PASS experience: path order and labels, first role open, switching, close and focus, keyboard, content, QUT link, mobile disclosures and responsive focus, touch targets, overflow, themes, reduced motion, no JavaScript, print, axe, hygiene');
+    console.log('PASS experience: path order and labels, first role open, switching, close and focus, keyboard, content, QUT link, narrow scrolling, touch targets, overflow, themes, reduced motion, no JavaScript, print, axe, hygiene');
   } finally {
     if (browser) await browser.close();
     site.stop();

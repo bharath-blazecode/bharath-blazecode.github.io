@@ -1,7 +1,39 @@
-// Homepage chess launcher and Experience path.
+// Homepage responder, chess launcher and Experience path.
 (() => {
   'use strict';
   const here = document.currentScript ? document.currentScript.src : location.href;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // Responder: one short loop per pose, then still. Other poses are fetched ahead so a change never flashes.
+  const responder = document.querySelector('[data-responder]');
+  function pose(name) {
+    if (!responder || reduced.matches) return;
+    responder.classList.remove('is-playing');
+    responder.dataset.pose = name;
+    void responder.getBoundingClientRect();
+    responder.classList.add('is-playing');
+  }
+  if (responder) {
+    const sprite = name => new URL(`../assets/incident-responder/${name}.png`, here).href;
+    responder.addEventListener('animationend', event => {
+      if (event.animationName === 'walk-in') { responder.classList.remove('is-walking'); pose('idle'); return; }
+      responder.classList.remove('is-playing');
+      responder.dataset.pose = 'idle';
+    });
+    // Walk in once the walking frames have arrived, so nothing flashes.
+    addEventListener('load', () => {
+      const walk = new Image();
+      walk.onload = () => responder.classList.add('is-here', 'is-walking');
+      walk.onerror = () => { responder.classList.add('is-here'); pose('idle'); };
+      walk.src = sprite('walk');
+      for (const name of ['point', 'scan']) new Image().src = sprite(name);
+    }, { once: true });
+    responder.addEventListener('pointerenter', () => { if (!responder.classList.contains('is-walking')) pose('point'); });
+    responder.addEventListener('click', () => { const opener = document.querySelector('[data-terminal-open]'); if (opener) opener.click(); });
+    const actions = document.querySelector('.hero-actions');
+    if (actions) actions.addEventListener('pointerenter', () => pose('point'));
+  }
+
   // Chess loads only when asked for.
   const chess = document.querySelector('[data-chess]');
   if (chess) {
@@ -40,7 +72,6 @@
   });
   if (experience && xpPath && xpStops && xpEmpty && xpHead && xpClose && xpStatus && roleInfo.length &&
       roleInfo.every(item => item.role.id && item.role.dataset.pathLabel && item.date && item.organisation && item.title)) {
-    const wide = matchMedia('(min-width: 901px)');
     let selected = null;
     let printing = false;
     const buttons = roleInfo.map(({ role, date, organisation, title }) => {
@@ -70,9 +101,19 @@
       xpStops.append(button);
       return button;
     });
+    const phone = matchMedia('(max-width: 760px)');
+    const layout = xpRoles.closest('.experience-layout');
+    const layoutAnchor = document.createComment('Experience detail panel');
+    layout.before(layoutAnchor);
+    function positionPanel() {
+      layoutAnchor.after(layout);
+      if (phone.matches && selected && !printing) buttons[roles.indexOf(selected)].after(layout);
+    }
+    phone.addEventListener('change', positionPanel);
     function selectRole(next, restoreFocus = false, announce = true) {
       const previous = selected;
       selected = next;
+      positionPanel();
       roles.forEach((role, index) => {
         const active = role === next;
         role.hidden = !active;
@@ -82,53 +123,29 @@
       xpHead.hidden = !next;
       xpRoles.hidden = !next;
       xpEmpty.hidden = Boolean(next);
-      if (announce) xpStatus.textContent = next ? `${next.querySelector('.role-title > span').textContent}, ${next.dataset.pathLabel}. Details opened below.` : 'Role details closed.';
+      if (announce) xpStatus.textContent = next ? `${next.querySelector('.role-title > span').textContent}, ${next.dataset.pathLabel}. Details opened.` : 'Role details closed.';
       if (restoreFocus && previous) buttons[roles.indexOf(previous)].focus();
     }
     buttons.forEach((button, index) => button.addEventListener('click', () => {
       const next = selected === roles[index] ? null : roles[index];
       selectRole(next);
+      // On phones the path scrolls sideways; keep the chosen point in view.
+      if (next && !phone.matches) button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
     }));
     xpClose.addEventListener('click', () => selectRole(null, true));
     experience.addEventListener('keydown', event => {
-      if (wide.matches && event.key === 'Escape' && selected) { event.preventDefault(); selectRole(null, true); }
+      if (event.key === 'Escape' && selected) { event.preventDefault(); selectRole(null, true); }
     });
     roles.forEach(role => {
-      role.querySelector('summary').addEventListener('click', event => { if (wide.matches) event.preventDefault(); });
-      role.addEventListener('toggle', () => { if (wide.matches && !printing && role === selected && !role.open) selectRole(null, role.contains(document.activeElement)); });
+      role.querySelector('summary').addEventListener('click', event => event.preventDefault());
+      role.addEventListener('toggle', () => { if (!printing && role === selected && !role.open) selectRole(null, role.contains(document.activeElement)); });
     });
-    let printOpen;
-    addEventListener('beforeprint', () => {
-      printing = true;
-      printOpen = roles.map(role => role.open);
-      roles.forEach(role => { role.open = true; });
-    });
-    addEventListener('afterprint', () => {
-      roles.forEach((role, index) => { role.open = printOpen[index]; });
-      printing = false;
-    });
-    function syncExperience() {
-      const focused = document.activeElement;
-      experience.classList.toggle('has-experience-path', wide.matches);
-      xpPath.hidden = !wide.matches;
-      if (wide.matches) {
-        const next = roles.find(role => role.contains(focused))
-          || roles.find(role => role.open)
-          || roles[0];
-        selectRole(next, false, false);
-        if (next.contains(focused) && focused.matches('summary')) buttons[roles.indexOf(next)].focus({ preventScroll: true });
-        return;
-      }
-      const active = roles.find(role => role.id === focused.dataset.experienceTarget) || selected;
-      xpHead.hidden = xpEmpty.hidden = true;
-      xpRoles.hidden = false;
-      roles.forEach(role => { role.hidden = false; });
-      if (active && (xpPath.contains(focused) || xpHead.contains(focused))) {
-        active.querySelector('summary').focus({ preventScroll: true });
-      }
-    }
-    wide.addEventListener('change', syncExperience);
-    syncExperience();
+    addEventListener('beforeprint', () => { printing = true; positionPanel(); roles.forEach(role => { role.open = true; }); });
+    addEventListener('afterprint', () => { printing = false; positionPanel(); roles.forEach(role => { role.open = role === selected; }); });
+    experience.classList.add('has-experience-path');
+    // The first role is open to begin with, so the panel is never empty on first view.
+    selectRole(roles[0], false, false);
+    xpPath.hidden = false;
   }
 
 })();

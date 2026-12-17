@@ -1,50 +1,39 @@
 <!--page
 title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
-css: base home
-scripts: site home
-preload: archivo-variable.woff2 source-serif-roman.woff2
+css: base home field-effects
+scripts: site home field-map
+preload: archivo-variable.woff2 source-serif-italic.woff2
 jsonld: person
 body: home
 -->
 <main id="main">
 
-<section class="hero" aria-labelledby="hero-title">
-  <div class="hero-grid shell">
+<section class="hero shell" aria-labelledby="hero-title">
+  <p class="label hero-eyebrow">Brisbane, Australia <span aria-hidden="true">/</span> Open to 2027 roles</p>
+  <h1 id="hero-title"><span class="hl">Security is in</span> <span class="hl">the <em class="details">details.<span class="stroke-wrap" aria-hidden="true"><svg class="stroke" viewBox="0 0 340 28" preserveAspectRatio="none" focusable="false"><path d="M8 17 C72 9 155 15 225 12 S300 12 332 9"/></svg></span></em></span></h1>
+  <div class="hero-grid">
     <div class="hero-intro">
-      <p class="hero-location">Brisbane, Australia</p>
-      <h1 id="hero-title">Identity security<br>&amp; IT automation</h1>
-      <p class="lede">I work on Microsoft 365 identity controls at ScienceGears and research how AI can assess cyber risk at QUT.</p>
-      <p class="hero-sub">I’m looking for 2027 internships and early-career roles.</p>
-      <div class="hero-actions">
-        <a class="button hero-work" href="#work">View projects</a>
-        <a class="button" href="resume/Barry_Sampath_Resume.pdf">Resume (PDF)</a>
-        <a class="textlink" href="mailto:barry.sampath@outlook.com">Email Barry</a>
-      </div>
+      <p class="lede">I work on <span class="mark">identity controls</span> and <span class="mark">IT automation</span>, and research whether AI can assess cyber risk.</p>
+      <p class="hero-sub">I’m Barry, a cybersecurity and AI student at QUT, looking for 2027 internships and early-career roles.</p>
       <a class="textlink hero-recognition" href="#deans-scholars">Selected for QUT’s 2027 Dean’s Scholars cohort</a>
+      <div class="hero-actions">
+        <a class="button" href="resume/Barry_Sampath_Resume.pdf"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg>Resume (PDF)</a>
+        <a class="textlink" href="mailto:barry.sampath@outlook.com">barry.sampath@outlook.com</a>
+      </div>
     </div>
-    <div class="hero-evidence">
-      <a href="work/homelab/">
-        <div class="hero-evidence-image">
-          <img src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 860px) 90vw, 45vw" alt="" width="1280" height="673" fetchpriority="high" decoding="async">
-        </div>
-        <div class="hero-evidence-caption">
-          <span><strong>ITDR Home Lab</strong><span>Wazuh monitoring dashboard</span></span>
-          <svg class="icon evidence-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg>
-        </div>
-      </a>
+    <div class="glance-wrap">
+      <span class="responder" data-responder data-pose="idle" aria-hidden="true"></span>
+      <dl class="glance" aria-label="At a glance">
+        <div><dt class="label">Areas</dt><dd>Blue team, SOC, identity and access, GRC, IT automation</dd></div>
+        <div><dt class="label">Now</dt><dd>Cybersecurity and IT Automation Analyst<small>ScienceGears, paid contract</small></dd></div>
+        <div><dt class="label">Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small></dd></div>
+        <div><dt class="label">Based in</dt><dd>Brisbane, Australia</dd></div>
+        <div><dt class="label">Work rights</dt><dd>Subject to student visa conditions</dd></div>
+      </dl>
     </div>
   </div>
 </section>
-
-<div class="shell">
-  <dl class="glance" aria-label="At a glance">
-    <div><dt>Now</dt><dd>Cybersecurity and IT Automation Analyst<small>ScienceGears, paid contract</small></dd></div>
-    <div><dt>Studying</dt><dd>Bachelor of IT, Cybersecurity and AI<small>QUT, expected December 2027</small></dd></div>
-    <div><dt>Areas</dt><dd>Blue team, SOC, identity and access, GRC, IT automation</dd></div>
-    <div><dt>Work rights</dt><dd>Subject to student visa conditions</dd></div>
-  </dl>
-</div>
 
 <div class="shell"><section class="proof" aria-label="Three things to check first">
   <a class="proof-item" href="#experience"><span class="label">Current role</span><strong>Identity and access in a live Microsoft 365 environment</strong><span class="proof-detail">Entra ID, MFA, Conditional Access and Python automation at ScienceGears.</span><span class="proof-go">Experience<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span></a>
@@ -59,82 +48,109 @@ body: home
       <p>I build projects to understand how systems behave. Each case study says what I did and what the team did.</p>
     </div>
 
-    <details class="project-jump">
-      <summary>Jump to a project</summary>
-      <nav aria-label="Jump to a project">
-        <a href="#project-homelab">ITDR Home Lab</a>
-        <a href="#project-kachka">Kachka</a>
-        <a href="#project-classquest">ClassQuest</a>
-        <a href="#project-luna">LUNA</a>
-        <a href="#project-speedq">SpeedQ</a>
-        <a href="#project-research">Research</a>
-      </nav>
-    </details>
-
-    <div class="project-gallery">
-      <article class="project-entry project-feature" data-object="homelab" id="project-homelab">
-        <div class="project-copy">
-          <p class="project-context">Personal security lab</p>
-          <h3><a class="project-link" href="work/homelab/">ITDR Home Lab</a></h3>
-          <p>I built a monitoring lab on one laptop and traced the storage, networking and indexing faults that kept Windows events from appearing in Wazuh.</p>
-          <p class="project-detail">Log collection is complete. Detection rules are future work.</p>
+    <section class="field-map reveal" aria-labelledby="field-map-title" data-field-map>
+      <div class="field-map-header">
+        <h3 id="field-map-title">Moonlit Field Map</h3>
+        <p id="field-map-help" data-map-help hidden><span class="map-help-touch">Tap the ground to walk. Tap a landmark to choose it.</span><span class="map-help-keyboard">Choose a landmark, or walk with the arrow keys and press Enter nearby.</span></p>
+      </div>
+      <div class="map-controls" data-map-controls hidden>
+        <div class="map-traveler-options" role="group" aria-label="Traveler">
+          <button class="tool" type="button" data-map-character="woman" aria-pressed="true">Woman</button>
+          <button class="tool" type="button" data-map-character="man" aria-pressed="false">Man</button>
         </div>
-        <img class="project-media" src="assets/projects/sysmon-install-480.webp" srcset="assets/projects/sysmon-install-480.webp 480w, assets/projects/sysmon-install-960.webp 960w" sizes="(max-width: 760px) 90vw, 52vw" alt="Sysmon installation output from the Windows test machine" width="1974" height="1010" loading="lazy" decoding="async">
-      </article>
+        <button class="tool map-motion-toggle" type="button" data-map-motion>Pause scenery</button>
+      </div>
+      <div class="map-terrain" data-map-terrain>
+        <div class="map-world" data-map-world>
+          <!-- @include field-effects -->
+          <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab-moonlit.webp" width="340" height="225" alt=""><span>ITDR Home Lab</span></a>
+          <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka-canonical-ibis.svg" width="120" height="130" alt=""><span>Kachka</span></a>
+          <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest-moonlit.webp" width="340" height="220" alt=""><span>ClassQuest</span></a>
+          <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna-moonlit.webp" width="340" height="327" alt=""><span>LUNA</span></a>
+          <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq-moonlit.webp" width="340" height="255" alt=""><span>SpeedQ</span></a>
+          <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research-moonlit.webp" width="340" height="275" alt=""><span>Research</span></a>
+          <span class="map-traveler" data-map-traveler aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="map-selection" data-map-selection hidden>
+        <p>Open <strong data-map-destination></strong>?</p>
+        <div class="map-selection-actions">
+          <button class="tool" type="button" data-map-stay>Stay here</button>
+          <a class="button marker" data-map-continue href="#work">Open project</a>
+        </div>
+      </div>
+    </section>
 
-      <article class="project-entry" data-object="kachka" id="project-kachka">
-        <div class="project-copy">
-          <p class="project-context">Tanda AI Hackathon</p>
-          <h3><a class="project-link" href="work/kachka/">Kachka: Wired or Wobbly?</a></h3>
+    <div class="folders">
+      <article class="folder reveal" data-object="homelab">
+        <div class="folder-sheets" aria-hidden="true">
+          <span class="sheet sheet-shot"><img src="assets/projects/wazuh-dashboard-480.webp" srcset="assets/projects/wazuh-dashboard-480.webp 480w, assets/projects/wazuh-dashboard-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1280" height="673" loading="lazy" decoding="async"></span>
+          <span class="sheet sheet-note"><span class="label">Lab note</span><em>First, get the signal through.</em><span class="label">Wazuh, Sysmon, VMware</span></span>
+        </div>
+        <div class="folder-front">
+          <span class="folder-tab label">Personal lab / paused</span>
+          <h3><a href="work/homelab/">ITDR Home Lab</a></h3>
+          <p>A security monitoring lab on one laptop. I got Windows events into Wazuh by working through storage, networking and indexing faults.</p>
+          <p class="folder-mine"><b>Status:</b> collection is complete. Detection rules are future work.</p>
+          <span class="folder-go">Inside the home lab<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+        </div>
+      </article>
+      <article class="folder reveal" data-object="kachka">
+        <div class="folder-sheets" aria-hidden="true">
+          <span class="sheet sheet-shot sheet-receipt"><img src="assets/projects/kachka-receipt-480.webp" alt="" width="480" height="1081" loading="lazy" decoding="async"></span>
+          <span class="sheet sheet-note"><span class="label">Test notes</span><em>Ten seconds of standing still.</em><span class="label">Sway and reaction time</span></span>
+        </div>
+        <div class="folder-front">
+          <span class="folder-tab label">Tanda AI Hackathon</span>
+          <h3><a href="work/kachka/">Kachka: Wired or Wobbly?</a></h3>
           <p>My team built a phone app that compares body sway and reaction time with your own baseline.</p>
-          <p class="project-detail">I built the optional camera pulse step and worked on the results with Miguel Pineda.</p>
-        </div>
-        <div class="project-media project-kachka">
-          <img class="project-mascot" src="assets/map/kachka-canonical-ibis.svg" alt="" width="120" height="130" loading="lazy" decoding="async">
-          <img class="project-receipt" src="assets/projects/kachka-receipt-480.webp" alt="Kachka results screen showing a comparison with a personal baseline" width="480" height="1081" loading="lazy" decoding="async">
+          <p class="folder-mine">I built the optional camera pulse step and worked on the results with Miguel Pineda.</p>
+          <span class="folder-go">Read the case study<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
         </div>
       </article>
-
-      <article class="project-entry" data-object="classquest" id="project-classquest">
-        <div class="project-copy">
-          <p class="project-context">Winter Hackathon People’s Choice Award</p>
-          <h3><a class="project-link" href="work/classquest/">ClassQuest</a></h3>
-          <p>A team of five turned lecture material into playable quests over a three-day hackathon.</p>
-          <p class="project-detail">I built the demo and frontend foundation, then improved uploads and cohort features. The case study links to ten pull requests.</p>
+      <article class="folder reveal" data-object="classquest">
+        <div class="folder-sheets" aria-hidden="true">
+          <span class="sheet sheet-shot"><img src="assets/projects/classquest-gameplay-480.webp" srcset="assets/projects/classquest-gameplay-480.webp 480w, assets/projects/classquest-gameplay-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1280" height="720" loading="lazy" decoding="async"></span>
+          <span class="sheet sheet-note"><span class="label">Team note</span><em>A little play. A lot to think about.</em><span class="label">Learning, collaboration</span></span>
         </div>
-        <img class="project-media" src="assets/projects/classquest-gameplay-480.webp" srcset="assets/projects/classquest-gameplay-480.webp 480w, assets/projects/classquest-gameplay-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="A playable ClassQuest level" width="1280" height="720" loading="lazy" decoding="async">
-      </article>
-
-      <article class="project-entry" data-object="luna" id="project-luna">
-        <div class="project-copy">
-          <p class="project-context">University project with Zhirui Lu</p>
-          <h3><a class="project-link" href="work/luna/">LUNA</a></h3>
-          <p>A Raspberry Pi robot with vision, voice and wireless control.</p>
-          <p class="project-detail">I built offline voice commands to start and stop the robot’s existing line-following routine.</p>
+        <div class="folder-front">
+          <span class="folder-tab label">Team of five / three-day hackathon</span>
+          <h3><a href="work/classquest/">ClassQuest</a></h3>
+          <p>Lecture material becomes playable quests. I built the demo and frontend foundation, then improved upload handling and cohort features.</p>
+          <p class="folder-mine"><b>My part:</b> shown in ten linked pull requests. The award belongs to the team.</p>
+          <span class="folder-go">See my contribution<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
         </div>
-        <img class="project-media project-robot" src="assets/projects/luna-robot-480.webp" srcset="assets/projects/luna-robot-480.webp 480w, assets/projects/luna-robot-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="Photograph of the LUNA robot" width="1600" height="1600" loading="lazy" decoding="async">
       </article>
-
-      <article class="project-entry" data-object="speedq" id="project-speedq">
-        <div class="project-copy">
-          <p class="project-context">Westpac competition, team of five</p>
-          <h3><a class="project-link" href="work/speedq/">SpeedQ</a></h3>
-          <p>A bank support queue ranked by harm and account evidence. Officers can see the reason behind each score.</p>
-          <p class="project-detail">I built the officer dashboard and Protocol Database. Amanraj built the ranking engine.</p>
+      <article class="folder reveal" data-object="luna">
+        <div class="folder-sheets" aria-hidden="true">
+          <span class="sheet sheet-shot"><img src="assets/projects/luna-robot-480.webp" srcset="assets/projects/luna-robot-480.webp 480w, assets/projects/luna-robot-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1600" height="1600" loading="lazy" decoding="async"></span>
+          <span class="sheet sheet-note"><span class="label">Bench note</span><em>Code meets the real world.</em><span class="label">Python, OpenCV, Raspberry Pi</span></span>
         </div>
-        <img class="project-media" src="assets/projects/speedq-dashboard-480.webp" srcset="assets/projects/speedq-dashboard-480.webp 480w, assets/projects/speedq-dashboard-960.webp 960w" sizes="(max-width: 760px) clamp(80px, 24vw, 144px), 44vw" alt="SpeedQ officer dashboard with a ranked support queue" width="1600" height="1000" loading="lazy" decoding="async">
+        <div class="folder-front">
+          <span class="folder-tab label">Shared project / with Zhirui Lu</span>
+          <h3><a href="work/luna/">LUNA</a></h3>
+          <p>A Raspberry Pi robot with vision, voice and wireless control, built as a shared university project.</p>
+          <p class="folder-mine"><b>My part:</b> offline voice commands that start and stop its existing line-following routine.</p>
+          <span class="folder-go">Meet LUNA<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
+        </div>
       </article>
-
-      <article class="project-entry project-research" data-object="research" id="project-research">
-        <div class="project-copy">
-          <p class="project-context">QUT research placement, in progress</p>
-          <h3><a class="project-link" href="research/">AI Cyber Risk Assessment</a></h3>
-          <p>Can large language models assess cyber risk from security evidence? I’m helping design and evaluate experiments against the ASD Essentials.</p>
+      <article class="folder reveal" data-object="speedq">
+        <div class="folder-sheets" aria-hidden="true">
+          <span class="sheet sheet-shot"><img src="assets/projects/speedq-dashboard-480.webp" srcset="assets/projects/speedq-dashboard-480.webp 480w, assets/projects/speedq-dashboard-960.webp 960w" sizes="(max-width: 900px) 60vw, 300px" alt="" width="1600" height="1000" loading="lazy" decoding="async"></span>
+          <span class="sheet sheet-note"><span class="label">Queue note</span><em>Who needs you next.</em><span class="label">Triage, officer decisions</span></span>
+        </div>
+        <div class="folder-front">
+          <span class="folder-tab label">Team of five / Westpac competition</span>
+          <h3><a href="work/speedq/">SpeedQ</a></h3>
+          <p>A bank support queue ranked by harm and account evidence, with the reason behind every point kept on screen.</p>
+          <p class="folder-mine"><b>My part:</b> the officer dashboard and the Protocol Database. The ranking engine is Amanraj&rsquo;s.</p>
+          <span class="folder-go">Inside the officer view<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m0 0-5-5m5 5-5 5"/></svg></span>
         </div>
       </article>
     </div>
 
     <div class="trace-strip reveal">
+      <span class="responder trace-responder" data-pose="scan" aria-hidden="true"></span>
       <div>
         <p class="label">From the home lab, illustrative events</p>
         <p class="trace-line">Word starts PowerShell on a lab machine. The sample logs are in the terminal.</p>
@@ -157,9 +173,10 @@ body: home
   <div class="shell">
     <div class="section-head reveal">
       <h2 id="experience-title">Experience</h2>
-      <p>Paid work, placements and community roles, with the most relevant work first.</p>
+      <p>Paid work, placements and community roles. Relevant roles come first, and dates may overlap. Choose a point to read about a role.</p>
     </div>
     <div class="experience-path" data-experience-path hidden>
+      <p class="label experience-swipe">Swipe along the path for more roles</p>
       <div class="experience-map" data-experience-map>
         <div class="experience-track">
           <span class="experience-wave-clip" aria-hidden="true"><svg class="experience-wave" viewBox="0 0 1400 100" preserveAspectRatio="none" focusable="false"><path d="M100 28 C200 28 200 68 300 68 C400 68 400 28 500 28 C600 28 600 68 700 68 C800 68 800 28 900 28 C1000 28 1000 68 1100 68 C1200 68 1200 28 1300 28"/></svg></span>
@@ -238,9 +255,15 @@ body: home
 <section class="section about" id="about" aria-labelledby="about-title">
   <div class="shell about-grid">
     <div class="about-bio reveal">
-      <h2 id="about-title">About</h2>
+      <h2 id="about-title">A bit about me</h2>
       <p>I grew up in the UAE and moved to Brisbane to study cybersecurity and AI at QUT.</p>
       <p>I’m interested in blue-team security and how organisations manage access. I learn by building projects and writing down what broke and how I fixed it.</p>
+      <div class="chess" data-chess>
+        <p class="label">Chess</p>
+        <p class="chess-intro">A short game against a small search engine. It runs in your browser.</p>
+        <button class="button" type="button" data-chess-start>Play a short game</button>
+        <div class="chess-game" data-chess-game hidden></div>
+      </div>
     </div>
     <div class="about-side">
       <div class="about-block reveal">
@@ -271,12 +294,7 @@ body: home
         </div>
       </details>
     </div>
-      <div class="chess" data-chess>
-        <p class="label">Chess</p>
-        <p class="chess-intro">A short game against a small search engine. It runs in your browser.</p>
-        <button class="button" type="button" data-chess-start>Play a short game</button>
-        <div class="chess-game" data-chess-game hidden></div>
-      </div>
+
   </div>
 </section>
 

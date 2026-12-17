@@ -47,6 +47,7 @@ async function scrollThrough(page) {
 }
 
 const running = page => page.evaluate(() => document.getAnimations().filter(a => a.playState === 'running').length);
+const transform = (page, selector) => page.locator(selector).evaluate(el => getComputedStyle(el).transform);
 const paper = page => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
 
 (async () => {
@@ -106,7 +107,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
     // 3. Navigation count and the mobile menu.
     {
       const { context, page } = await open(browser, site, { width: 390, touch: true });
-      assert.equal(await page.locator('.mast nav').count(), 2, 'exactly two header nav elements');
+      assert.equal(await page.locator('nav').count(), 2, 'exactly two nav elements');
       assert.equal(await page.locator('nav[aria-label="Main"]').count(), 1);
       assert.equal(await page.locator('details.menu nav[aria-label="Mobile"]').count(), 1);
       assert.ok(!(await page.locator('nav[aria-label="Main"]').isVisible()), 'main nav is hidden at 390');
@@ -121,12 +122,6 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       await menu.locator('nav a[href$="#about"]').click();
       assert.ok(!(await menu.evaluate(el => el.open)), 'choosing a link closes the menu');
       assert.ok((await page.evaluate(() => location.hash)) === '#about');
-      await page.getByText('Jump to a project', { exact: true }).tap();
-      const projectNav = page.getByRole('navigation', { name: 'Jump to a project' });
-      assert.equal(await projectNav.getByRole('link').count(), 6);
-      await projectNav.getByRole('link', { name: 'Kachka' }).tap();
-      assert.equal(new URL(page.url()).hash, '#project-kachka');
-      assert.ok(await page.locator('#project-kachka').isVisible());
       await context.close();
 
       const wide = await open(browser, site, { width: 901 });
@@ -141,19 +136,19 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
     // 4. Hero content within the first screen at 1440.
     {
       const { context, page } = await open(browser, site);
-      assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Identity security & IT automation');
+      assert.equal((await page.locator('h1').innerText()).replace(/\s+/g, ' '), 'Security is in the details.');
       assert.equal(await page.locator('h1').count(), 1, 'one h1');
       const targets = [
         page.locator('h1'), page.locator('.hero .lede'), page.locator('.hero .hero-sub'),
         page.locator('.hero a.button[href$=".pdf"]'), page.locator('.hero a[href^="mailto:"]'), page.locator('.glance')
       ];
-      for (const label of ['Areas', 'Now', 'Studying', 'Work rights']) targets.push(page.locator('.glance dt', { hasText: label }), page.locator('.glance > div', { hasText: label }));
+      for (const label of ['Areas', 'Now', 'Studying', 'Based in', 'Work rights']) targets.push(page.locator('.glance dt', { hasText: label }), page.locator('.glance > div', { hasText: label }));
       for (const target of targets) {
         assert.ok(await target.first().isVisible(), 'hero item is visible: ' + await target.first().evaluate(el => el.className || el.tagName));
         const box = await target.first().boundingBox();
         assert.ok(box.y + box.height <= 900, `hero item ends within 900px (${Math.round(box.y + box.height)})`);
       }
-      assert.equal(await page.locator('.glance dt').count(), 4, 'four at-a-glance entries');
+      assert.equal(await page.locator('.glance dt').count(), 5, 'five at-a-glance entries');
       assert.ok(await page.locator('[data-terminal-open]').isVisible(), 'terminal button is present');
       await page.getByRole('link', { name: 'Selected for QUT’s 2027 Dean’s Scholars cohort' }).focus();
       await page.keyboard.press('Enter');
@@ -174,16 +169,19 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
       assert.equal(await running(page), 0, 'no animation running after scrolling');
       const opacities = await page.$$eval('.reveal', items => items.map(item => getComputedStyle(item).opacity));
       assert.ok(opacities.length > 5 && opacities.every(value => value === '1'), 'every .reveal has opacity 1');
-      const evidence = page.getByRole('link', { name: 'ITDR Home Lab Wazuh monitoring dashboard' });
-      assert.equal(await evidence.getAttribute('href'), 'work/homelab/');
-      assert.equal(await evidence.locator('.evidence-arrow').evaluate(el => getComputedStyle(el).transform), 'none');
+      const stroke = await page.locator('.stroke-wrap').boundingBox();
+      const h1 = await page.locator('.details').boundingBox();
+      assert.ok(stroke.width > 50 && stroke.x >= h1.x - h1.width * 0.05 && stroke.x + stroke.width <= h1.x + h1.width * 1.05, 'marker stroke sits fully under "details."');
+      assert.equal(await page.locator('.stroke').evaluate(el => getComputedStyle(el).transform), 'none', 'marker stroke is not shifted');
+      assert.equal(await page.locator('.stroke-wrap').evaluate(el => getComputedStyle(el).transform), 'none');
       await context.close();
     }
 
-    // 6. Motion allowed: reveals and keyboard navigation.
+    // 6. Motion allowed: reveals, folders, keyboard.
     {
       const { context, page } = await open(browser, site);
       await page.waitForTimeout(1400);
+      assert.match(await page.locator('.stroke-wrap').evaluate(el => getComputedStyle(el).transform), /^(none|matrix\(1, 0, 0, 1, 0, 0\))$/, 'marker sweep has finished');
       const count = await page.locator('.reveal').count();
       for (let i = 0; i < count; i++) {
         const item = page.locator('.reveal').nth(i);
@@ -192,21 +190,40 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
           .catch(() => assert.fail(`.reveal #${i} did not reach opacity 1 when scrolled to`));
       }
 
-      const projects = page.locator('.project-gallery .project-entry');
-      assert.deepEqual(await projects.evaluateAll(items => items.map(item => item.dataset.object)), ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']);
-      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']) {
-        const href = key === 'research' ? 'research/' : `work/${key}/`;
-        const project = page.locator(`.project-entry[data-object="${key}"]`);
-        const link = project.locator('.project-link');
-        assert.equal(await link.getAttribute('href'), href);
+      const folders = page.locator('.folder');
+      assert.deepEqual(await folders.evaluateAll(items => items.map(item => item.dataset.object)), ['homelab', 'kachka', 'classquest', 'luna', 'speedq']);
+      for (const folder of await folders.all()) {
+        const key = await folder.getAttribute('data-object');
+        const sheet = `.folder[data-object="${key}"] .sheet-shot`;
+        await page.mouse.move(2, 2);
+        await folder.scrollIntoViewIfNeeded();
+        await page.waitForTimeout(700);
+        const rest = await transform(page, sheet);
+        await folder.locator('.folder-front').hover();
+        await page.waitForFunction(([s, from]) => getComputedStyle(document.querySelector(s)).transform !== from, [sheet, rest], { timeout: 3000 })
+          .catch(() => assert.fail(`${key}: sheet did not move on hover`));
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(700);
+        assert.equal(await transform(page, sheet), rest, `${key}: sheet returns after hover`);
+      }
+
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
+        const href = `work/${key}/`;
+        const link = `.folder[data-object="${key}"] h3 a`;
+        assert.equal(await page.locator(link).getAttribute('href'), href);
+        const sheet = `.folder[data-object="${key}"] .sheet-shot`;
         await page.evaluate(() => { window.scrollTo(0, 0); document.activeElement.blur(); });
+        await page.mouse.move(2, 2);
+        await page.waitForTimeout(700);
+        const rest = await transform(page, sheet);
         let reached = false;
         for (let i = 0; i < 80 && !reached; i++) {
           await page.keyboard.press('Tab');
-          reached = await link.evaluate(el => el === document.activeElement);
+          reached = await page.locator(link).evaluate(el => el === document.activeElement);
         }
         assert.ok(reached, `${key}: link reachable with Tab`);
-        assert.equal(await project.evaluate(el => el.getAnimations({ subtree: true }).length), 0, `${key}: project stays still on focus`);
+        await page.waitForFunction(([s, from]) => getComputedStyle(document.querySelector(s)).transform !== from, [sheet, rest], { timeout: 3000 })
+          .catch(() => assert.fail(`${key}: sheet did not move on keyboard focus`));
         await Promise.all([page.waitForURL(url => url.pathname.endsWith('/' + href)), page.keyboard.press('Enter')]);
         await page.goBack({ waitUntil: 'load' });
       }
@@ -226,11 +243,12 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         await page.waitForTimeout(40);
         assert.equal(await item.evaluate(el => getComputedStyle(el).opacity), '1', `.reveal #${i} is visible without JavaScript`);
       }
-      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq', 'research']) {
-        const link = page.locator(`.project-entry[data-object="${key}"] .project-link`);
+      for (const key of ['homelab', 'kachka', 'classquest', 'luna', 'speedq']) {
+        const link = page.locator(`.folder[data-object="${key}"] h3 a`);
         assert.ok(await link.isVisible(), `${key} link visible`);
-        assert.equal(await link.getAttribute('href'), key === 'research' ? 'research/' : `work/${key}/`);
+        assert.equal(await link.getAttribute('href'), `work/${key}/`);
       }
+      assert.equal(await page.locator('[data-landmark]').count(), 6, 'all map links are available without JavaScript');
       assert.equal(await page.locator('[data-experience-path]').isVisible(), false, 'experience path stays hidden');
       assert.equal(await page.locator('#experience.has-experience-path').count(), 0, 'no path class without JavaScript');
       const roleOpen = await page.locator('[data-experience-roles] > details.role').evaluateAll(items => items.map(item => item.open));
@@ -305,11 +323,10 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
 
       const printed = await open(browser, site);
       await printed.page.emulateMedia({ media: 'print' });
-      const hidden = await printed.page.$$eval('main details:not(.project-jump)', items => items.flatMap(item => [...item.children].filter(child => child.tagName !== 'SUMMARY')
+      const hidden = await printed.page.$$eval('main details', items => items.flatMap(item => [...item.children].filter(child => child.tagName !== 'SUMMARY')
         .filter(child => { const box = child.getBoundingClientRect(); return getComputedStyle(child).display === 'none' || box.height === 0; })
         .map(child => item.id || item.className)));
-      assert.deepEqual(hidden, [], 'print shows every role and background disclosure');
-      assert.equal(await printed.page.locator('.project-jump').isVisible(), false, 'print omits the on-screen project index');
+      assert.deepEqual(hidden, [], 'print shows the content of every details');
       await printed.context.close();
     }
 
@@ -322,6 +339,9 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
         const style = getComputedStyle(el);
         if (!box.width || !box.height || style.visibility === 'hidden' || el.closest('[hidden]') || el.classList.contains('skip')) return false;
         if (el.tagName === 'A' && el.closest('p, dd')) return false;
+        // Folder links stretch over the whole card; check the card centre really hits the link.
+        const card = el.closest('.folder');
+        if (card && el.matches('h3 a')) { card.scrollIntoView({ block: 'center' }); const c = card.getBoundingClientRect(); if (document.elementFromPoint(c.x + c.width / 2, c.y + c.height / 2) === el) return false; }
         return box.width < 44 || box.height < 44;
       }).map(el => `${el.tagName.toLowerCase()}.${el.className} "${el.textContent.trim().slice(0, 30)}" ${Math.round(el.getBoundingClientRect().width)}x${Math.round(el.getBoundingClientRect().height)}`));
       assert.deepEqual(small, [], 'every control is at least 44 by 44');
