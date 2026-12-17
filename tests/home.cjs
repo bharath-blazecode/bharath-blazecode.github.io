@@ -107,7 +107,7 @@ const paper = page => page.evaluate(() => getComputedStyle(document.documentElem
     // 3. Navigation count and the mobile menu.
     {
       const { context, page } = await open(browser, site, { width: 390, touch: true });
-      assert.equal(await page.locator('nav').count(), 2, 'exactly two nav elements');
+      assert.equal(await page.locator('.mast nav').count(), 2, 'exactly two header nav elements');
       assert.equal(await page.locator('nav[aria-label="Main"]').count(), 1);
       assert.equal(await page.locator('details.menu nav[aria-label="Mobile"]').count(), 1);
       assert.ok(!(await page.locator('nav[aria-label="Main"]').isVisible()), 'main nav is hidden at 390');

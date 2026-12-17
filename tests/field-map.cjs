@@ -2,201 +2,146 @@ const assert = require('node:assert/strict');
 const { chromium } = require('playwright');
 const { startSite } = require('./helpers/site.cjs');
 
-const destinations = [
-  ['ITDR Home Lab', '/work/homelab/'], ['Kachka', '/work/kachka/'], ['ClassQuest', '/work/classquest/'],
-  ['LUNA', '/work/luna/'], ['SpeedQ', '/work/speedq/'], ['Research', '/research/']
+const projects = [
+  ['ITDR Home Lab', '/work/homelab/'], ['Kachka', '/work/kachka/'],
+  ['ClassQuest', '/work/classquest/'], ['LUNA', '/work/luna/'],
+  ['SpeedQ', '/work/speedq/'], ['Research', '/research/']
 ];
 
-function walkingFrames(page) {
-  return page.evaluate(() => new Promise(resolve => {
-    const traveler = document.querySelector('[data-map-traveler]');
-    const frames = new Set();
-    const deadline = performance.now() + 1800;
-    function sample(now) {
-      const frame = Number(traveler.style.getPropertyValue('--walk-frame'));
-      if (traveler.classList.contains('is-walking') && frame >= 1 && frame <= 4) frames.add(frame);
-      if (frames.size >= 2 || now >= deadline) resolve([...frames]);
-      else requestAnimationFrame(sample);
-    }
-    requestAnimationFrame(sample);
-  }));
+const pixels = canvas => canvas.evaluate(el => el.toDataURL());
+const different = (page, image) => page.waitForFunction(previous =>
+  document.querySelector('[data-map-terrain]').toDataURL() !== previous, image);
+
+async function start(page, url) {
+  await page.goto(url + '/#work');
+  await page.locator('[data-map-terrain]').waitFor();
+  await page.evaluate(async () => {
+    // Let the local textures finish and give the scene a frame to paint them.
+    const files = ['signal-district.webp', 'signal-landmarks.png', 'signal-travelers.png'];
+    await Promise.all(files.map(async file => {
+      const img = new Image();
+      img.src = 'assets/map/' + file;
+      await img.decode();
+    }));
+    await new Promise(resolve => requestAnimationFrame(resolve));
+  });
 }
 
 (async () => {
   const site = await startSite(48803);
-  let browser;
+  const browser = await chromium.launch();
   try {
-    browser = await chromium.launch();
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-    await desktop.goto(site.url);
-    const map = desktop.locator('[data-field-map]');
-    const terrain = desktop.locator('[data-map-terrain]');
-    const world = desktop.locator('[data-map-world]');
-    const selection = desktop.locator('[data-map-selection]');
-    const traveler = desktop.locator('[data-map-traveler]');
-    const travelerControls = desktop.getByRole('group', { name: 'Traveler' });
-    const originalTraveler = await map.getAttribute('data-traveler');
-    const nextTraveler = originalTraveler === 'woman' ? 'man' : 'woman';
-    const travelerButton = id => travelerControls.getByRole('button', { name: id === 'woman' ? 'Woman' : 'Man', exact: true });
-    assert.ok(['woman', 'man'].includes(originalTraveler));
-    assert.equal(await travelerButton(originalTraveler).getAttribute('aria-pressed'), 'true');
-    await travelerButton(nextTraveler).click();
-    assert.equal(await map.getAttribute('data-traveler'), nextTraveler);
-    assert.equal(await travelerButton(nextTraveler).getAttribute('aria-pressed'), 'true');
-    assert.equal(await travelerButton(originalTraveler).getAttribute('aria-pressed'), 'false');
-    assert.equal(await selection.isVisible(), false);
+    await start(desktop, site.url);
+    const canvas = desktop.locator('[data-map-terrain]');
+    await canvas.scrollIntoViewIfNeeded();
+    await different(desktop, await pixels(canvas));
+    await desktop.getByRole('button', { name: 'Pause scenery' }).click();
+    await desktop.waitForTimeout(100);
+    const paused = await pixels(canvas);
+    await desktop.waitForTimeout(180);
+    assert.equal(await pixels(canvas), paused, 'ambient art can be paused');
+
+    const man = desktop.getByRole('button', { name: 'Man', exact: true });
+    await man.click();
+    assert.equal(await man.getAttribute('aria-pressed'), 'true');
+    await different(desktop, paused);
     await desktop.reload();
-    assert.equal(await map.getAttribute('data-traveler'), nextTraveler, 'traveler choice survives a reload');
-    assert.equal(await travelerButton(nextTraveler).getAttribute('aria-pressed'), 'true');
+    assert.equal(await man.getAttribute('aria-pressed'), 'true', 'traveler selection persists');
 
-    await terrain.scrollIntoViewIfNeeded();
-    const waitForRipple = () => desktop.waitForFunction(() =>
-      getComputedStyle(document.querySelector('.map-effects .map-ripple')).animationName === 'lake-ripple');
-    const ripple = map.locator('.map-effects .map-ripple').first();
-    await waitForRipple();
-    await map.getByRole('button', { name: 'Pause scenery' }).click();
-    assert.ok(await map.evaluate(el => el.classList.contains('is-motion-paused')));
-    assert.equal(await ripple.evaluate(el => getComputedStyle(el).animationName), 'none');
-    await map.getByRole('button', { name: 'Resume scenery' }).click();
-    assert.equal(await map.evaluate(el => el.classList.contains('is-motion-paused')), false);
-    await waitForRipple();
-
-    const first = await desktop.locator('.map-luna img').evaluate(el => getComputedStyle(el).transform);
-    await desktop.waitForFunction(initial => getComputedStyle(document.querySelector('.map-luna img')).transform !== initial, first);
-    await terrain.focus();
-    const startX = await traveler.evaluate(el => el.offsetLeft);
-    const cameraBeforeWalk = await world.evaluate(el => getComputedStyle(el).transform);
-    const [keyFrames] = await Promise.all([
-      walkingFrames(desktop),
-      (async () => {
-        for (let step = 0; step < 8; step++) await desktop.keyboard.press('ArrowRight', { delay: 60 });
-      })()
-    ]);
-    assert.ok(keyFrames.length >= 2, `keyboard walking shows distinct gait frames (saw ${keyFrames.join(', ')})`);
-    await desktop.waitForFunction(() => !document.querySelector('[data-map-traveler]').classList.contains('is-walking'));
-    assert.ok(await traveler.evaluate(el => el.offsetLeft) > startX, 'keyboard walking moves the traveler');
-    await desktop.waitForFunction(initial => getComputedStyle(document.querySelector('[data-map-world]')).transform !== initial, cameraBeforeWalk);
-    assert.equal(await selection.isVisible(), false);
-    await travelerButton(originalTraveler).click();
-    assert.equal(await map.getAttribute('data-traveler'), originalTraveler);
-
-    // Send a physical click to a clear patch of terrain, far enough away to see the gait.
-    const walkPoint = await terrain.evaluate(el => {
-      const bounds = el.getBoundingClientRect();
-      const avatar = el.querySelector('[data-map-traveler]').getBoundingClientRect();
-      let best = null;
-      for (const xFraction of [.15, .3, .5, .7, .85]) {
-        for (const yFraction of [.25, .4, .55, .7, .8]) {
-          const x = bounds.left + bounds.width * xFraction;
-          const y = bounds.top + bounds.height * yFraction;
-          const hit = document.elementFromPoint(x, y);
-          if (hit !== el && !hit?.matches('[data-map-world]')) continue;
-          const distance = Math.hypot(x - avatar.x - avatar.width / 2, y - avatar.y - avatar.height / 2);
-          if (!best || distance > best.distance) best = { x, y, distance };
-        }
-      }
-      return best;
-    });
-    assert.ok(walkPoint?.distance > 100, 'the camera leaves a clear click-to-walk target');
-    const [pointerFrames] = await Promise.all([
-      walkingFrames(desktop),
-      desktop.mouse.click(walkPoint.x, walkPoint.y)
-    ]);
-    assert.ok(pointerFrames.length >= 2, `pointer walking shows distinct gait frames (saw ${pointerFrames.join(', ')})`);
-    await desktop.waitForFunction(() => !document.querySelector('[data-map-traveler]').classList.contains('is-walking'));
-    assert.equal(await selection.isVisible(), false, 'clicking terrain does not open a project');
-
-    for (const [name, route] of destinations) {
-      const landmark = desktop.locator('[data-landmark]').getByText(name, { exact: true });
-      await landmark.hover();
-      assert.equal(await selection.isVisible(), false);
-      await landmark.click();
-      await selection.waitFor();
-      assert.match(await selection.innerText(), new RegExp(name));
-      assert.equal(new URL(desktop.url()).pathname, '/');
-      assert.equal(new URL(await selection.getByRole('link', { name: 'Open project' }).getAttribute('href')).pathname, route);
-      await desktop.keyboard.press('Escape');
-      await selection.waitFor({ state: 'hidden' });
-      assert.equal(await desktop.evaluate(() => document.activeElement.dataset.name), name);
-    }
-    await desktop.reload();
-    await terrain.focus();
-    const { horizontal, vertical } = await world.evaluate(el => {
-      const bounds = el.getBoundingClientRect();
-      const traveler = getComputedStyle(el.querySelector('[data-map-traveler]'));
-      const kachka = el.querySelector('.map-kachka img').getBoundingClientRect();
-      return {
-        horizontal: ((kachka.left + kachka.width / 2 - bounds.left) / bounds.width - parseFloat(traveler.left) / el.clientWidth) * 100,
-        vertical: ((kachka.top + kachka.height / 2 - bounds.top) / bounds.height - parseFloat(traveler.top) / el.clientHeight) * 100
-      };
-    });
-    // Each arrow advances two horizontal or three vertical map percentage points.
-    const approach = [
-      [horizontal < 0 ? 'ArrowLeft' : 'ArrowRight', Math.round(Math.abs(horizontal) / 2)],
-      [vertical < 0 ? 'ArrowUp' : 'ArrowDown', Math.round(Math.abs(vertical) / 3)]
-    ];
-    for (const [key, count] of approach) {
-      for (let step = 0; step < count; step++) {
-        await desktop.keyboard.press(key);
-        await desktop.waitForFunction(() => !document.querySelector('[data-map-traveler]').classList.contains('is-walking'));
-        assert.equal(await selection.isVisible(), false, 'walking never opens a selection');
-      }
-    }
+    await canvas.focus();
+    await desktop.keyboard.down('ArrowRight');
+    await desktop.getByRole('status').filter({ hasText: 'Signal station' }).waitFor();
+    await desktop.keyboard.up('ArrowRight');
+    assert.equal(await desktop.locator('[data-map-selection]').isVisible(), false, 'passing a landmark leaves the visitor in the game');
     await desktop.keyboard.press('Enter');
-    await selection.waitFor();
-    assert.match(await selection.innerText(), /Kachka/);
-    await desktop.getByRole('button', { name: 'Stay here' }).click();
-    await desktop.waitForFunction(() => document.activeElement.matches('[data-map-terrain]'));
+    const panel = desktop.getByRole('region', { name: 'Project discovered' });
+    await panel.waitFor();
+    assert.equal(await panel.locator('[data-map-destination]').textContent(), 'ITDR Home Lab');
+    assert.equal(new URL(await panel.getByRole('link', { name: 'Open project' }).getAttribute('href')).pathname, '/work/homelab/');
+    assert.equal(new URL(desktop.url()).pathname, '/');
+    assert.equal(await desktop.locator('[data-map-discovered]').textContent(), '1 of 6 found');
+    await desktop.keyboard.press('Escape');
+    await panel.waitFor({ state: 'hidden' });
+    assert.ok(await canvas.evaluate(el => el === document.activeElement));
+
+    // The balance sensor is high above the river. Traverse the brick staircase to reach it.
+    const bounds = await canvas.boundingBox();
+    const logicalSize = Number(await canvas.getAttribute('width'));
+    await desktop.mouse.click(bounds.x + 225 * bounds.width / logicalSize, bounds.y + 151 * bounds.height / 202);
+    await desktop.waitForTimeout(1150);
+    await desktop.keyboard.press('ArrowUp');
+    await desktop.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+    await desktop.waitForTimeout(850);
+    for (let step = 0; step < 3; step++) {
+      await desktop.keyboard.press('ArrowUp');
+      await desktop.keyboard.down('ArrowRight');
+      await desktop.waitForTimeout(350);
+      await desktop.keyboard.up('ArrowRight');
+      await desktop.waitForTimeout(650);
+    }
+    await desktop.getByRole('status').filter({ hasText: 'Balance sensor' }).waitFor({ timeout: 2500 });
+    assert.equal(await desktop.locator('[data-map-selection]').isVisible(), false);
+    await desktop.keyboard.press('Enter');
+    assert.equal(await panel.locator('[data-map-destination]').textContent(), 'Kachka');
+    assert.equal(await desktop.locator('[data-map-discovered]').textContent(), '2 of 6 found');
     await desktop.close();
 
-    const mobile = await browser.newPage({ viewport: { width: 320, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
-    await mobile.goto(site.url + '/#work');
-    assert.equal(await mobile.locator('.map-luna img').evaluate(el => getComputedStyle(el).animationName), 'none');
-    assert.equal(await mobile.locator('.map-effects .map-ripple').first().evaluate(el => getComputedStyle(el).animationName), 'none');
-    const mobileWorld = mobile.locator('[data-map-world]');
-    const mobileCamera = await mobileWorld.evaluate(el => getComputedStyle(el).transform);
-    const mapBounds = await mobile.locator('[data-map-terrain]').boundingBox();
-    const boxes = await mobile.locator('[data-landmark]').evaluateAll(links => links.map(link => ({
-      name: link.dataset.name,
-      ...link.getBoundingClientRect().toJSON()
-    })));
-    assert.equal(boxes.length, destinations.length);
-    for (const [index, box] of boxes.entries()) {
-      assert.ok(box.width >= 44 && box.height >= 44, `${box.name} has a 44px touch target`);
-      assert.ok(box.left >= mapBounds.x && box.right <= mapBounds.x + mapBounds.width + 0.5 &&
-        box.top >= mapBounds.y && box.bottom <= mapBounds.y + mapBounds.height + 0.5, `${box.name} fits in the map`);
-      for (const other of boxes.slice(index + 1)) {
-        assert.ok(box.right <= other.left || other.right <= box.left || box.bottom <= other.top || other.bottom <= box.top,
-          `${box.name} and ${other.name} have distinct touch targets`);
-      }
+    const mobile = await browser.newPage({
+      viewport: { width: 320, height: 760 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce'
+    });
+    await start(mobile, site.url);
+    const scene = mobile.locator('[data-map-terrain]');
+    await scene.scrollIntoViewIfNeeded();
+    const still = await pixels(scene);
+    await mobile.waitForTimeout(200);
+    assert.equal(await pixels(scene), still, 'reduced motion freezes ambient art');
+    const right = mobile.getByRole('button', { name: 'Right', exact: true });
+    for (let i = 0; i < 5; i++) await right.tap();
+    await mobile.getByRole('status').filter({ hasText: 'Signal station' }).waitFor();
+    await mobile.getByRole('button', { name: 'Inspect' }).tap();
+    const mobilePanel = mobile.getByRole('region', { name: 'Project discovered' });
+    await mobilePanel.waitFor();
+    assert.equal(await mobilePanel.locator('[data-map-destination]').textContent(), 'ITDR Home Lab');
+    await mobilePanel.getByRole('button', { name: 'Keep exploring' }).tap();
+    const jump = mobile.getByRole('button', { name: 'Jump' });
+    for (const control of [right, jump]) {
+      const box = await control.boundingBox();
+      assert.ok(box.width >= 44 && box.height >= 44, 'phone controls have full touch targets');
     }
-    const mobileSelection = mobile.locator('[data-map-selection]');
-    for (const [name, route] of destinations) {
-      const sprite = mobile.locator('[data-landmark]').filter({
-        has: mobile.getByText(name, { exact: true })
-      }).locator('img');
-      await sprite.scrollIntoViewIfNeeded();
-      const { x, y, width, height } = await sprite.boundingBox();
-      await mobile.touchscreen.tap(x + width / 2, y + height / 2);
-      await mobileSelection.waitFor();
-      assert.match(await mobileSelection.innerText(), new RegExp(name));
-      assert.equal(await mobileWorld.evaluate(el => getComputedStyle(el).transform), mobileCamera, 'reduced motion keeps the camera still');
-      assert.equal(new URL(mobile.url()).pathname, '/');
-      assert.equal(new URL(await mobileSelection.getByRole('link', { name: 'Open project' }).getAttribute('href')).pathname, route);
-      await mobileSelection.getByRole('button', { name: 'Stay here' }).tap();
-      await mobileSelection.waitFor({ state: 'hidden' });
+    await scene.scrollIntoViewIfNeeded();
+    const ground = await scene.boundingBox();
+    const logicalWidth = await scene.getAttribute('width');
+    await mobile.touchscreen.tap(ground.x + 161 * ground.width / Number(logicalWidth), ground.y + 125 * ground.height / 202);
+    await mobilePanel.waitFor();
+    assert.equal(await mobilePanel.locator('[data-map-destination]').textContent(), 'ITDR Home Lab', 'actual landmark art responds to touch');
+
+    await mobilePanel.getByRole('button', { name: 'Keep exploring' }).tap();
+    await scene.scrollIntoViewIfNeeded();
+    const walk = await scene.boundingBox();
+    await mobile.touchscreen.tap(walk.x + 143 * walk.width / Number(logicalWidth), walk.y + 172 * walk.height / 202);
+    await mobile.waitForTimeout(500);
+    await jump.tap();
+    await mobile.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+
+    for (const [name, route] of projects) {
+      const link = mobile.getByRole('navigation', { name: 'Signal Trail project links' }).getByRole('link', { name, exact: true });
+      const href = await link.getAttribute('href');
+      assert.equal(new URL(href, site.url).pathname, route);
+      const box = await link.boundingBox();
+      assert.ok(box.width >= 44 && box.height >= 44);
     }
-    await mobile.locator('.map-luna').tap();
-    await mobile.locator('[data-map-selection]').waitFor();
-    await Promise.all([mobile.waitForURL('**/work/luna/'), mobile.getByRole('link', { name: 'Open project' }).tap()]);
+    assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await mobile.close();
 
     const fallback = await browser.newPage({ javaScriptEnabled: false });
     await fallback.goto(site.url);
-    await Promise.all([fallback.waitForURL('**/work/kachka/'), fallback.locator('.map-kachka').click()]);
-    console.log('PASS field map: six destinations, traveler switching, keyboard and pointer gait, camera, scenery controls, robot patrol, cancellation, focus, mobile touch, reduced motion and direct links without JavaScript');
+    assert.equal(await fallback.locator('[data-map-terrain]').isVisible(), false);
+    const direct = fallback.getByRole('navigation', { name: 'Signal Trail project links' }).getByRole('link', { name: 'Kachka' });
+    await Promise.all([fallback.waitForURL('**/work/kachka/'), direct.click()]);
+    console.log('PASS Signal Trail: animation, pause, reduced motion, character switching, movement, climbing, coins, discovery, touch controls, six project routes and no-JavaScript links');
   } finally {
-    if (browser) await browser.close();
+    await browser.close();
     site.stop();
   }
 })().catch(error => { console.error(error); process.exitCode = 1; });

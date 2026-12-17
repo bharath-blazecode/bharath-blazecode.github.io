@@ -1,7 +1,7 @@
 <!--page
 title: Barry Sampath | Cybersecurity and IT automation
 description: Barry Sampath works on identity controls and IT automation in Brisbane and is open to 2027 internships and early-career roles. Projects, case studies and evidence.
-css: base home field-effects
+css: base home signal-trail
 scripts: site home field-map
 preload: archivo-variable.woff2 source-serif-italic.woff2
 jsonld: person
@@ -49,36 +49,54 @@ body: home
     </div>
 
     <section class="field-map reveal" aria-labelledby="field-map-title" data-field-map>
-      <div class="field-map-header">
-        <h3 id="field-map-title">Moonlit Field Map</h3>
-        <p id="field-map-help" data-map-help hidden><span class="map-help-touch">Tap the ground to walk. Tap a landmark to choose it.</span><span class="map-help-keyboard">Choose a landmark, or walk with the arrow keys and press Enter nearby.</span></p>
+      <div class="map-header">
+        <div>
+          <h3 id="field-map-title">Signal Trail</h3>
+          <p id="field-map-help" data-map-controls hidden>Jump across gaps and climb brick platforms to collect coins. Tap a nearby landmark or press Enter to inspect it.</p>
+        </div>
+        <span class="map-progress" data-map-progress hidden><span data-map-discovered>0 of 6 found</span><span data-map-coins>0 coins</span></span>
       </div>
-      <div class="map-controls" data-map-controls hidden>
+      <div class="map-options" data-map-controls hidden>
         <div class="map-traveler-options" role="group" aria-label="Traveler">
           <button class="tool" type="button" data-map-character="woman" aria-pressed="true">Woman</button>
           <button class="tool" type="button" data-map-character="man" aria-pressed="false">Man</button>
         </div>
-        <button class="tool map-motion-toggle" type="button" data-map-motion>Pause scenery</button>
+        <button class="tool" type="button" data-map-motion>Pause scenery</button>
       </div>
-      <div class="map-terrain" data-map-terrain>
-        <div class="map-world" data-map-world>
-          <!-- @include field-effects -->
-          <a class="map-landmark map-homelab" href="work/homelab/" data-landmark data-name="ITDR Home Lab"><img src="assets/map/homelab-moonlit.webp" width="340" height="225" alt=""><span>ITDR Home Lab</span></a>
-          <a class="map-landmark map-kachka" href="work/kachka/" data-landmark data-name="Kachka"><img src="assets/map/kachka-canonical-ibis.svg" width="120" height="130" alt=""><span>Kachka</span></a>
-          <a class="map-landmark map-classquest" href="work/classquest/" data-landmark data-name="ClassQuest"><img src="assets/map/classquest-moonlit.webp" width="340" height="220" alt=""><span>ClassQuest</span></a>
-          <a class="map-landmark map-luna" href="work/luna/" data-landmark data-name="LUNA"><img src="assets/map/luna-moonlit.webp" width="340" height="327" alt=""><span>LUNA</span></a>
-          <a class="map-landmark map-speedq" href="work/speedq/" data-landmark data-name="SpeedQ"><img src="assets/map/speedq-moonlit.webp" width="340" height="255" alt=""><span>SpeedQ</span></a>
-          <a class="map-landmark map-research" href="research/" data-landmark data-name="Research"><img src="assets/map/research-moonlit.webp" width="340" height="275" alt=""><span>Research</span></a>
-          <span class="map-traveler" data-map-traveler aria-hidden="true"></span>
+      <div class="map-stage" data-map-controls hidden>
+        <canvas class="map-canvas" data-map-terrain tabindex="0" aria-label="Signal Trail game" aria-describedby="field-map-help">The project links below open each case study.</canvas>
+      </div>
+      <div class="map-input" data-map-controls hidden>
+        <div class="map-direction" role="group" aria-label="Move">
+          <button class="tool" type="button" data-map-move="-1">Left</button>
+          <button class="tool" type="button" data-map-move="1">Right</button>
+        </div>
+        <div class="map-direction" role="group" aria-label="Actions">
+          <button class="tool" type="button" data-map-jump>Jump</button>
+          <button class="tool map-accent" type="button" data-map-inspect aria-disabled="true">Inspect</button>
         </div>
       </div>
-      <div class="map-selection" data-map-selection hidden>
-        <p>Open <strong data-map-destination></strong>?</p>
+      <div class="map-prompt" data-map-controls hidden>
+        <span data-map-nearby role="status">Find a landmark to inspect.</span>
+      </div>
+      <div class="map-selection" role="region" aria-label="Project discovered" data-map-selection hidden>
+        <div>
+          <strong data-map-destination></strong>
+          <p data-map-description></p>
+        </div>
         <div class="map-selection-actions">
-          <button class="tool" type="button" data-map-stay>Stay here</button>
-          <a class="button marker" data-map-continue href="#work">Open project</a>
+          <button class="tool" type="button" data-map-stay>Keep exploring</button>
+          <a class="button map-accent" data-map-continue href="#work">Open project</a>
         </div>
       </div>
+      <nav class="map-projects" aria-label="Signal Trail project links">
+        <a class="map-landmark" href="work/homelab/" data-landmark data-name="ITDR Home Lab">ITDR Home Lab</a>
+        <a class="map-landmark" href="work/kachka/" data-landmark data-name="Kachka">Kachka</a>
+        <a class="map-landmark" href="work/classquest/" data-landmark data-name="ClassQuest">ClassQuest</a>
+        <a class="map-landmark" href="work/luna/" data-landmark data-name="LUNA">LUNA</a>
+        <a class="map-landmark" href="work/speedq/" data-landmark data-name="SpeedQ">SpeedQ</a>
+        <a class="map-landmark" href="research/" data-landmark data-name="Research">Research</a>
+      </nav>
     </section>
 
     <div class="folders">
