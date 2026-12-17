@@ -1,7 +1,7 @@
 /* Research page: the question band on highlighter yellow, the explainer on a panel. Tokens come from base.css. */
 .rs-head .crumb a { min-width: 44px; }
 .rs-head h1 { font-size: clamp(2.2rem, 8.4vw, 7rem); line-height: .94; }
-.rs-status { max-width: 30em; margin-top: 22px; font-weight: 650; font-size: 1.1rem; line-height: 1.7; }
+.rs-status { max-width: 30em; margin-top: 22px; font-weight: 600; font-size: 1.1rem; line-height: 1.7; }
 
 /* The band keeps the light tokens in both themes, as the yellow does. */
 .rs-band { color-scheme: light; --paper: #f3f4ef; --panel: #e7eae0; --ink: #1d231c; --muted: #3f4a3b; --line: rgba(29, 35, 28, .28); --link: #1d231c; background: var(--marker); color: var(--ink); padding-block: clamp(48px, 7vw, 100px); }

@@ -101,9 +101,19 @@
       xpStops.append(button);
       return button;
     });
+    const phone = matchMedia('(max-width: 760px)');
+    const layout = xpRoles.closest('.experience-layout');
+    const layoutAnchor = document.createComment('Experience detail panel');
+    layout.before(layoutAnchor);
+    function positionPanel() {
+      layoutAnchor.after(layout);
+      if (phone.matches && selected && !printing) buttons[roles.indexOf(selected)].after(layout);
+    }
+    phone.addEventListener('change', positionPanel);
     function selectRole(next, restoreFocus = false, announce = true) {
       const previous = selected;
       selected = next;
+      positionPanel();
       roles.forEach((role, index) => {
         const active = role === next;
         role.hidden = !active;
@@ -113,14 +123,14 @@
       xpHead.hidden = !next;
       xpRoles.hidden = !next;
       xpEmpty.hidden = Boolean(next);
-      if (announce) xpStatus.textContent = next ? `${next.querySelector('.role-title > span').textContent}, ${next.dataset.pathLabel}. Details opened below.` : 'Role details closed.';
+      if (announce) xpStatus.textContent = next ? `${next.querySelector('.role-title > span').textContent}, ${next.dataset.pathLabel}. Details opened.` : 'Role details closed.';
       if (restoreFocus && previous) buttons[roles.indexOf(previous)].focus();
     }
     buttons.forEach((button, index) => button.addEventListener('click', () => {
       const next = selected === roles[index] ? null : roles[index];
       selectRole(next);
       // On phones the path scrolls sideways; keep the chosen point in view.
-      if (next) button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
+      if (next && !phone.matches) button.scrollIntoView({ inline: 'center', block: 'nearest', behavior: reduced.matches ? 'auto' : 'smooth' });
     }));
     xpClose.addEventListener('click', () => selectRole(null, true));
     experience.addEventListener('keydown', event => {
@@ -130,8 +140,8 @@
       role.querySelector('summary').addEventListener('click', event => event.preventDefault());
       role.addEventListener('toggle', () => { if (!printing && role === selected && !role.open) selectRole(null, role.contains(document.activeElement)); });
     });
-    addEventListener('beforeprint', () => { printing = true; roles.forEach(role => { role.open = true; }); });
-    addEventListener('afterprint', () => { printing = false; roles.forEach(role => { role.open = role === selected; }); });
+    addEventListener('beforeprint', () => { printing = true; positionPanel(); roles.forEach(role => { role.open = true; }); });
+    addEventListener('afterprint', () => { printing = false; positionPanel(); roles.forEach(role => { role.open = role === selected; }); });
     experience.classList.add('has-experience-path');
     // The first role is open to begin with, so the panel is never empty on first view.
     selectRole(roles[0], false, false);
