@@ -82,9 +82,9 @@ The primary content and navigation are ordinary HTML. There is one header naviga
 
 Sections fade up with CSS scroll-driven animation where the browser supports it and a one-off class otherwise. The marker stroke under the headline sweeps in once. Project folders fan their two sheets out on hover and keyboard focus. With `prefers-reduced-motion` the page shows its final state and nothing animates.
 
-The Moonlit Field Map in Selected work uses painted scenery and transparent landmark sprites. Dr. Bin Chicken is the original Kachka mascot by Las Nubes, extracted from the canonical steady pose. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
+Signal Trail in Selected work is a side-scrolling pixel game with six project landmarks. Use the arrow keys or on-screen controls to walk and jump. Tap a landmark or press Enter nearby to inspect it. The case study opens when you choose Open project. The links under the game provide direct access, including without JavaScript.
 
-Tap a landmark or walk the traveler with the arrow keys and press Enter nearby. Both travelers use a five-frame sprite strip with an idle pose and four stride poses. Visitors can switch travelers and pause the scenery. The camera follows movement along the clearing, and reduced-motion preferences hold the camera and scenery still. The map shows confirmation below the artwork before opening a project page. The landmark links work without JavaScript. To add a landmark, add its project link and sprite in the homepage map, then position it in the homepage stylesheet for each composition.
+The camera follows the traveler across the signal district. The landmarks move independently, and jumps can collect optional packets above the platforms. Pause scenery stops ambient effects, and reduced-motion preferences also remove camera easing. The pixel ibis is based on Las Nubes’ Dr. Bin Chicken mascot. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
 
 The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 

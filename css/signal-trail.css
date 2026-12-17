@@ -1,0 +1,69 @@
+.field-map {
+  --map-panel: #142522;
+  --map-ink: #eef4df;
+  --map-muted: #b6cbb9;
+  --map-line: #3f5e51;
+  --map-accent: #dfed86;
+  --map-accent-ink: #18271e;
+  border: 1px solid var(--map-line);
+  border-radius: 10px;
+  background: var(--map-panel);
+  color: var(--map-ink);
+  overflow: hidden;
+}
+.map-header, .map-options, .map-input, .map-selection {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px clamp(10px, 2.5vw, 26px);
+}
+.map-header h3 { font: 600 clamp(1.45rem, 2.6vw, 2.15rem)/1.05 var(--serif); }
+.map-header p { margin-top: 5px; max-width: 57ch; color: var(--map-muted); font-size: .96rem; }
+.map-progress, .map-prompt { color: var(--map-muted); font-size: .95rem; }
+.map-progress { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+.map-options { padding-block: 0 10px; }
+.map-traveler-options, .map-direction, .map-selection-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.field-map .tool { border-color: var(--map-line); }
+.field-map :focus-visible { outline-color: var(--map-accent); }
+.field-map .tool[aria-pressed=true], .field-map .map-accent {
+  border-color: var(--map-accent);
+  background: var(--map-accent);
+  color: var(--map-accent-ink);
+}
+.field-map .tool[aria-disabled=true] {
+  border-color: var(--map-line);
+  background: none;
+  color: var(--map-muted);
+  cursor: default;
+}
+.map-stage { background: var(--map-panel); }
+.map-canvas {
+  width: 100%;
+  height: clamp(225px, 41vw, 456px);
+  outline-offset: -4px;
+  image-rendering: pixelated;
+  cursor: pointer;
+}
+.map-input { border-top: 1px solid var(--map-line); padding-block: 8px; gap: 6px; }
+.map-input .tool { padding-inline: clamp(8px, 2vw, 15px); }
+.map-direction [data-map-move] { touch-action: none; user-select: none; }
+.map-direction button:active { background: var(--map-line); }
+.map-prompt { padding: 0 clamp(10px, 2.5vw, 26px) 9px; }
+.map-selection { border-top: 1px solid var(--map-line); }
+.map-selection strong { font-size: 1.08rem; }
+.map-selection p { color: var(--map-muted); font-size: 1rem; }
+.map-projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 0 15px;
+  border-top: 1px solid var(--map-line);
+  padding: 0 clamp(10px, 2.5vw, 26px);
+}
+.map-landmark { display: inline-flex; align-items: center; min-height: 44px; font-size: .92rem; }
+.map-landmark:hover { color: var(--map-accent); }
+
+@media (max-width: 420px) {
+  .map-projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

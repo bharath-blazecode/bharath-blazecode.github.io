@@ -1,272 +1,294 @@
-// Project links remain usable without JavaScript.
 (() => {
   'use strict';
-  const map = document.querySelector('[data-field-map]');
-  if (!map) return;
 
-  const terrain = map.querySelector('[data-map-terrain]');
-  const world = map.querySelector('[data-map-world]');
-  const traveler = map.querySelector('[data-map-traveler]');
-  const selection = map.querySelector('[data-map-selection]');
-  const stay = selection.querySelector('[data-map-stay]');
-  const destination = selection.querySelector('[data-map-destination]');
-  const continueLink = selection.querySelector('[data-map-continue]');
-  const landmarks = [...map.querySelectorAll('[data-landmark]')];
-  const characters = [...map.querySelectorAll('[data-map-character]')];
-  const motion = map.querySelector('[data-map-motion]');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const narrow = matchMedia('(max-width: 600px)');
+  const root = document.querySelector('[data-field-map]');
+  const canvas = root?.querySelector('[data-map-terrain]');
+  const context = canvas?.getContext('2d');
+  if (!root || !context) return;
 
-  const start = [37, 53];
-  const steps = { ArrowUp: [0, -3], ArrowDown: [0, 3], ArrowLeft: [-2, 0], ArrowRight: [2, 0] };
-  // Walkable clearings follow the shoreline in the two artwork crops.
-  const desktopLand = [[15, 47], [24, 32], [49, 20], [65, 21], [81, 30], [88, 47], [85, 67], [68, 79], [53, 78], [33, 72], [20, 66]];
-  const phoneLand = [[9, 44], [18, 28], [43, 19], [65, 20], [85, 31], [92, 47], [88, 67], [69, 79], [56, 80], [36, 74], [18, 66], [10, 56]];
-
-  let [x, y] = start;
-  let view = null;
-  let target = null;
-  let returnFocus = null;
-  let frame = 0;
-  let lastTime = 0;
-  let stride = 0;
-  const held = new Set();
-
-  function setting(key, value) {
-    try {
-      if (value !== undefined) localStorage.setItem(key, value);
-      return localStorage.getItem(key);
-    } catch (_) {
-      return null;
-    }
-  }
-  function setCharacter(character) {
-    map.dataset.traveler = character;
-    for (const control of characters) control.setAttribute('aria-pressed', String(control.dataset.mapCharacter === character));
-  }
-  function pauseScenery(paused) {
-    map.classList.toggle('is-motion-paused', paused);
-    motion.textContent = paused ? 'Resume scenery' : 'Pause scenery';
-  }
-
-  setCharacter(setting('bs-map-traveler') === 'man' ? 'man' : 'woman');
-  pauseScenery(setting('bs-map-scenery') === 'paused');
-  for (const control of characters) {
-    control.addEventListener('click', () => {
-      const character = control.dataset.mapCharacter;
-      setCharacter(character);
-      setting('bs-map-traveler', character);
-    });
-  }
-  motion.addEventListener('click', () => {
-    const paused = !map.classList.contains('is-motion-paused');
-    pauseScenery(paused);
-    setting('bs-map-scenery', paused ? 'paused' : 'playing');
+  const source = document.currentScript.src;
+  import(new URL('signal-scene.js', source)).then(start).catch(() => {
+    // The project links remain available if the game cannot start.
   });
 
-  terrain.tabIndex = 0;
-  terrain.setAttribute('aria-label', 'Walk the traveler around the project map');
-  terrain.setAttribute('aria-describedby', 'field-map-help');
-  map.querySelector('[data-map-help]').hidden = false;
-  map.querySelector('[data-map-controls]').hidden = false;
-  map.classList.add('is-playable');
+  function start({ createScene, floor, height, worldWidth, platforms, packetLocations, stations }) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const links = [...root.querySelectorAll('[data-landmark]')];
+    const choice = root.querySelector('[data-map-selection]');
+    const motion = root.querySelector('[data-map-motion]');
+    const inspect = root.querySelector('[data-map-inspect]');
+    const status = root.querySelector('[data-map-nearby]');
+    const progress = root.querySelector('[data-map-progress]');
+    const discovered = root.querySelector('[data-map-discovered]');
+    const packetCount = root.querySelector('[data-map-packets]');
+    const stay = root.querySelector('[data-map-stay]');
+    const open = root.querySelector('[data-map-continue]');
+    const characters = [...root.querySelectorAll('[data-map-character]')];
 
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([entry]) => map.classList.toggle('is-in-view', entry.isIntersecting)).observe(terrain);
-  } else {
-    map.classList.add('is-in-view');
-  }
+    const draw = createScene(context);
+    const held = new Map();
+    const found = new Set();
+    const actions = { ArrowLeft: -1, ArrowRight: 1 };
+    const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+    const state = { x: 81, y: floor, camera: 0, facing: 1, pose: 0, clock: 0, nearby: -1, found, packets: new Set() };
+    let velocity = 0;
+    let stepDistance = 0;
+    let grounded = true;
+    let target = null;
+    let returnFocus = null;
+    let frame = 0;
+    let previousTime = 0;
+    let visible = true;
+    let paused = setting('bs-map-scenery') === 'paused';
 
-  function clamp(value, min, max) {
-    return Math.min(max, Math.max(min, value));
-  }
-  function limitToLand(nextX, nextY) {
-    const land = narrow.matches ? phoneLand : desktopLand;
-    let inside = true;
-    let closest = start;
-    let best = Infinity;
-    for (const [index, [ax, ay]] of land.entries()) {
-      const [bx, by] = land[(index + 1) % land.length];
-      const dx = bx - ax, dy = by - ay;
-      if (dx * (nextY - ay) - dy * (nextX - ax) < 0) inside = false;
-      const t = clamp(((nextX - ax) * dx + (nextY - ay) * dy) / (dx * dx + dy * dy), 0, 1);
-      const px = ax + t * dx, py = ay + t * dy;
-      const distance = Math.hypot(nextX - px, nextY - py);
-      if (distance < best) {
-        best = distance;
-        closest = [px, py];
+    stations.forEach((station, index) => { station.name = links[index].dataset.name; });
+    for (const control of root.querySelectorAll('[data-map-controls]')) control.hidden = false;
+    progress.hidden = false;
+
+    function setting(key, value) {
+      try {
+        if (value !== undefined) localStorage.setItem(key, value);
+        return localStorage.getItem(key);
+      } catch {
+        return null;
       }
     }
-    return inside ? [nextX, nextY] : closest;
-  }
-  function camera() {
-    if (!view) return;
-    const [width, height, left, top, right, bottom] = view;
-    const moveX = (start[0] - x) * width * .0016;
-    const moveY = (start[1] - y) * height * .0014;
-    world.style.setProperty('--camera-x', (reduced.matches ? 0 : clamp(moveX, -left, right)) + 'px');
-    world.style.setProperty('--camera-y', (reduced.matches ? 0 : clamp(moveY, -top, bottom)) + 'px');
-  }
-  function measure() {
-    const bounds = world.getBoundingClientRect();
-    if (!bounds.width || !bounds.height) return;
-    const boxes = landmarks.map(landmark => landmark.getBoundingClientRect());
-    // Camera pans with the traveler while keeping every project link in the frame.
-    view = [
-      bounds.width, bounds.height,
-      Math.max(0, Math.min(bounds.width * .037, ...boxes.map(box => box.left - bounds.left - 3))),
-      Math.max(0, Math.min(bounds.height * .037, ...boxes.map(box => box.top - bounds.top - 3))),
-      Math.max(0, Math.min(bounds.width * .037, ...boxes.map(box => bounds.right - box.right - 3))),
-      Math.max(0, Math.min(bounds.height * .037, ...boxes.map(box => bounds.bottom - box.bottom - 3)))
-    ];
-    camera();
-  }
-  if ('ResizeObserver' in window) {
-    new ResizeObserver(measure).observe(terrain);
-  } else {
-    addEventListener('resize', measure);
-  }
-  document.fonts?.ready.then(measure);
-  reduced.addEventListener('change', () => {
-    camera();
-    if (reduced.matches && target) {
-      place(...target);
-      stop();
-    }
-  });
-  measure();
 
-  function position(clientX, clientY) {
-    const bounds = world.getBoundingClientRect();
-    return [(clientX - bounds.left) / bounds.width * 100, (clientY - bounds.top) / bounds.height * 100];
-  }
-  function locationOf(landmark) {
-    const icon = landmark.querySelector('img').getBoundingClientRect();
-    return position(icon.left + icon.width / 2, icon.top + icon.height / 2);
-  }
-  function place(nextX, nextY) {
-    if (Math.abs(nextX - x) > .001) traveler.style.setProperty('--facing', Math.sign(nextX - x));
-    x = nextX;
-    y = nextY;
-    traveler.style.left = x + '%';
-    traveler.style.top = y + '%';
-    camera();
-  }
-  function nearbyLandmark() {
-    return landmarks.find(landmark => {
-      const [landmarkX, landmarkY] = locationOf(landmark);
-      return Math.hypot((landmarkX - x) / 1.5, landmarkY - y) < 9;
-    });
-  }
-  function markNearby(nearby) {
-    for (const landmark of landmarks) landmark.classList.toggle('is-near', landmark === nearby);
-  }
-  function choose(landmark, source, keyboard) {
-    returnFocus = source;
-    destination.textContent = landmark.dataset.name;
-    continueLink.href = landmark.href;
-    markNearby(landmark);
-    selection.hidden = false;
-    if (keyboard) stay.focus();
-    else selection.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-  }
-  function clearSelection(restoreFocus = false) {
-    selection.hidden = true;
-    markNearby(null);
-    if (restoreFocus) returnFocus?.focus({ preventScroll: true });
-  }
-  function stop() {
-    cancelAnimationFrame(frame);
-    frame = 0;
-    lastTime = 0;
-    target = null;
-    traveler.classList.remove('is-walking');
-    traveler.style.setProperty('--walk-frame', 0);
-    if (selection.hidden && terrain === document.activeElement) markNearby(nearbyLandmark());
-  }
-  function tick(now) {
-    const [width, height] = view;
-    const elapsed = lastTime ? Math.min(40, now - lastTime) : 16;
-    lastTime = now;
-    const speed = clamp(width * .13, 70, 170);
-    if (!target && held.size) {
-      let dx = 0, dy = 0;
-      for (const key of held) {
-        dx += steps[key][0];
-        dy += steps[key][1];
+    function setTraveler(character) {
+      state.character = character;
+      for (const control of characters) control.setAttribute('aria-pressed', String(control.dataset.mapCharacter === character));
+      render();
+    }
+
+    function render() {
+      draw(state, render);
+    }
+
+    function resize() {
+      const { width, height: displayHeight } = canvas.getBoundingClientRect();
+      if (!width || !displayHeight) return;
+      state.width = Math.min(1024, Math.round(width * height / displayHeight));
+      canvas.width = state.width;
+      canvas.height = height;
+      centerCamera(1);
+      render();
+    }
+
+    function centerCamera(easing) {
+      const end = clamp(state.x - state.width * .42, 0, worldWidth - state.width);
+      state.camera += (end - state.camera) * (reduced.matches ? 1 : easing);
+      if (Math.abs(end - state.camera) < .3) state.camera = end;
+    }
+
+    function nearest(x, radius) {
+      let result = -1;
+      for (const [index, station] of stations.entries()) {
+        const distance = Math.abs(x - station.x);
+        if (distance <= radius) {
+          result = index;
+          radius = distance;
+        }
       }
-      const distance = Math.hypot(dx * width, dy * height);
-      const step = speed * elapsed / 10;
-      if (distance) target = limitToLand(x + dx * step / distance, y + dy * step / distance);
+      return result;
     }
-    if (!target) { stop(); return; }
-    const [targetX, targetY] = target;
-    const distance = Math.hypot((targetX - x) * width, (targetY - y) * height) / 100;
-    if (distance < .04) { stop(); return; }
 
-    const advance = Math.min(distance, speed * elapsed / 1000);
-    const fraction = advance / distance;
-    place(x + (targetX - x) * fraction, y + (targetY - y) * fraction);
-    stride += advance;
-    traveler.style.setProperty('--walk-frame', 1 + Math.floor(stride / Math.max(10, traveler.offsetHeight * .21)) % 4);
-    if (fraction === 1) target = null;
-    if (target || held.size) frame = requestAnimationFrame(tick);
-    else stop();
-  }
-  function walk(nextX, nextY) {
-    target = limitToLand(nextX, nextY);
-    if (reduced.matches || !view) {
-      place(...target);
-      stop();
-    } else if (!frame) {
-      traveler.classList.add('is-walking');
-      frame = requestAnimationFrame(tick);
+    function updateProximity() {
+      const next = nearest(state.x, 48);
+      if (next === state.nearby) return;
+      state.nearby = next;
+      inspect.setAttribute('aria-disabled', String(next < 0));
+      status.textContent = next < 0 ? 'Find a landmark to inspect.' : `Nearby: ${stations[next].label}.`;
     }
-  }
 
-  for (const landmark of landmarks) {
-    landmark.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
+    function closeChoice(restoreFocus) {
+      if (choice.hidden) return;
+      choice.hidden = true;
+      if (restoreFocus) returnFocus?.focus({ preventScroll: true });
+    }
+
+    function discover(index, opener) {
+      if (index < 0) return;
+      const station = stations[index];
+      found.add(index);
+      discovered.textContent = `${found.size} of ${stations.length} found`;
+      choice.querySelector('[data-map-destination]').textContent = station.name;
+      choice.querySelector('[data-map-description]').textContent = station.description;
+      open.href = links[index].href;
+      choice.hidden = false;
+      returnFocus = opener;
+      // Keyboard users go directly to the newly available actions.
+      if (opener.matches(':focus-visible')) stay.focus({ preventScroll: true });
+      render();
+    }
+
+    function update(dt) {
+      const direction = [...held.values()].reduce((sum, value) => sum + value, 0);
+      const begin = state.x;
+      if (direction) {
+        state.x = clamp(begin + Math.sign(direction) * 137 * dt, 14, worldWidth - 14);
+      } else if (target) {
+        const distance = target.x - begin;
+        const forward = Math.sign(distance);
+        const step = Math.min(Math.abs(distance), 154 * dt);
+        state.x = begin + forward * step;
+        if (step >= Math.abs(distance)) {
+          const { station } = target;
+          target = null;
+          if (station >= 0) discover(station, canvas);
+        }
+      }
+
+      const before = state.y;
+      velocity += 452 * dt;
+      state.y += velocity * dt;
+      const landing = platforms.find(platform => state.x >= platform.x && state.x <= platform.x + platform.width &&
+        before <= platform.y && state.y >= platform.y && velocity >= 0);
+      grounded = Boolean(landing) || state.y >= floor;
+      if (grounded) {
+        state.y = landing ? landing.y : floor;
+        velocity = 0;
+      }
+      for (const [index, packet] of packetLocations.entries()) {
+        if (state.packets.has(index) || Math.abs(state.x - packet.x) >= 10 ||
+            Math.abs(state.y - 18 - packet.y) >= 11) continue;
+        state.packets.add(index);
+        packetCount.textContent = `${state.packets.size} of ${packetLocations.length} packets`;
+      }
+      const distance = state.x - begin;
+      if (distance) state.facing = Math.sign(distance);
+      stepDistance += Math.abs(distance);
+      state.pose = grounded ? (distance ? 1 + Math.floor(stepDistance / 7) % 4 : 0) : 2;
+      updateProximity();
+      centerCamera(Math.min(1, dt * 8));
+    }
+
+    function tick(now) {
+      frame = 0;
+      const dt = previousTime ? Math.min(.04, (now - previousTime) / 1000) : .016;
+      previousTime = now;
+      if (!paused && !reduced.matches) state.clock += dt;
+      update(dt);
+      render();
+      animate();
+    }
+
+    function animate() {
+      if (frame || !visible || document.hidden) return;
+      const cameraEnd = clamp(state.x - state.width * .42, 0, worldWidth - state.width);
+      if ((!paused && !reduced.matches) || held.size || target || !grounded || state.pose ||
+          Math.abs(state.camera - cameraEnd) > .3) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        previousTime = 0;
+      }
+    }
+
+    function stopInputs() {
       held.clear();
-      const [landmarkX, landmarkY] = locationOf(landmark);
-      walk(landmarkX + (landmarkX < 50 ? 11 : -11), landmarkY + (landmarkY < 50 ? 6 : -6));
-      choose(landmark, landmark, event.detail === 0);
-    });
-  }
-  terrain.addEventListener('click', event => {
-    if (event.target !== terrain && event.target !== world) return;
-    terrain.focus({ preventScroll: true });
-    held.clear();
-    clearSelection();
-    walk(...position(event.clientX, event.clientY));
-  });
-  terrain.addEventListener('keydown', event => {
-    if (event.target !== terrain) return;
-    if (Object.hasOwn(steps, event.key)) {
-      event.preventDefault();
-      if (!reduced.matches && held.has(event.key)) return;
-      if (!reduced.matches) held.add(event.key);
-      clearSelection();
-      const [dx, dy] = steps[event.key];
-      const [baseX, baseY] = target || [x, y];
-      walk(baseX + dx, baseY + dy);
-    } else if (event.key === 'Enter' && !event.repeat) {
-      event.preventDefault();
-      const nearby = nearbyLandmark();
-      if (nearby) {
-        held.clear();
-        stop();
-        choose(nearby, terrain, true);
-      }
+      previousTime = 0;
     }
-  });
-  terrain.addEventListener('keyup', event => held.delete(event.key));
-  terrain.addEventListener('blur', () => held.clear());
-  addEventListener('blur', () => held.clear());
-  map.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !selection.hidden) clearSelection(true);
-  });
-  stay.addEventListener('click', () => clearSelection(true));
-  continueLink.addEventListener('click', () => clearSelection(true));
+
+    function beginMove(input, direction) {
+      if (held.has(input)) return;
+      closeChoice(false);
+      target = null;
+      held.set(input, direction);
+      // A quick tap or key press should still advance at least one step.
+      state.x = clamp(state.x + direction * 9, 14, worldWidth - 14);
+      state.facing = direction;
+      updateProximity();
+      animate();
+    }
+
+    function jump() {
+      if (!grounded) return;
+      closeChoice(false);
+      grounded = false;
+      velocity = -210;
+      animate();
+    }
+
+    for (const control of characters) {
+      control.addEventListener('click', () => {
+        setTraveler(control.dataset.mapCharacter);
+        setting('bs-map-traveler', state.character);
+      });
+    }
+    motion.hidden = reduced.matches;
+    motion.textContent = paused ? 'Resume scenery' : 'Pause scenery';
+    motion.addEventListener('click', () => {
+      paused = !paused;
+      motion.textContent = paused ? 'Resume scenery' : 'Pause scenery';
+      setting('bs-map-scenery', paused ? 'paused' : 'playing');
+      animate();
+    });
+    reduced.addEventListener('change', () => {
+      motion.hidden = reduced.matches;
+      centerCamera(1);
+      render();
+      animate();
+    });
+    inspect.addEventListener('click', () => discover(state.nearby, inspect));
+    root.querySelector('[data-map-jump]').addEventListener('click', jump);
+    stay.addEventListener('click', () => closeChoice(true));
+
+    for (const button of root.querySelectorAll('[data-map-move]')) {
+      const direction = Number(button.dataset.mapMove);
+      button.addEventListener('pointerdown', event => {
+        if (event.button !== 0) return;
+        button.setPointerCapture(event.pointerId);
+        beginMove(event.pointerId, direction);
+      });
+      button.addEventListener('lostpointercapture', event => held.delete(event.pointerId));
+      button.addEventListener('click', event => {
+        if (event.detail !== 0) return;
+        beginMove(button, direction);
+        held.delete(button);
+      });
+    }
+
+    canvas.addEventListener('pointerup', event => {
+      if (event.button !== 0) return;
+      canvas.focus({ preventScroll: true });
+      const rect = canvas.getBoundingClientRect();
+      const x = (event.clientX - rect.left) * state.width / rect.width + state.camera;
+      const y = (event.clientY - rect.top) * height / rect.height;
+      const station = y >= floor - 75 && y <= floor + 9 ? nearest(x, 37) : -1;
+      closeChoice(false);
+      stopInputs();
+      target = { x: station < 0 ? clamp(x, 14, worldWidth - 14) : stations[station].x - 26, station };
+      animate();
+    });
+
+    canvas.addEventListener('keydown', event => {
+      if (!(Object.hasOwn(actions, event.key) || ['ArrowUp', ' ', 'Enter'].includes(event.key))) return;
+      event.preventDefault();
+      if (Object.hasOwn(actions, event.key)) beginMove(event.key, actions[event.key]);
+      else if (!event.repeat && event.key === 'Enter') discover(state.nearby, canvas);
+      else if (!event.repeat) jump();
+    });
+    addEventListener('keyup', event => held.delete(event.key));
+    addEventListener('blur', stopInputs);
+    canvas.addEventListener('blur', stopInputs);
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeChoice(true);
+    });
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopInputs();
+      else animate();
+    });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        if (!visible) stopInputs();
+        else animate();
+      }).observe(canvas);
+    }
+
+    resize();
+    setTraveler(setting('bs-map-traveler') === 'man' ? 'man' : 'woman');
+    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+    else addEventListener('resize', resize);
+    animate();
+  }
 })();
