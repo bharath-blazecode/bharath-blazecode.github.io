@@ -65,30 +65,26 @@ async function start(page, url) {
     await panel.waitFor({ state: 'hidden' });
     assert.ok(await canvas.evaluate(el => el === document.activeElement));
 
-    const firstStation = await pixels(canvas);
-    await desktop.keyboard.down('ArrowRight');
-    await desktop.getByRole('status').filter({ hasText: 'Balance sensor' }).waitFor();
-    await desktop.keyboard.up('ArrowRight');
-    await different(desktop, firstStation);
-    await desktop.keyboard.press('Enter');
-    assert.equal(await panel.locator('[data-map-destination]').textContent(), 'Kachka');
-    await desktop.getByRole('button', { name: 'Keep exploring' }).click();
-    assert.equal(await desktop.locator('[data-map-discovered]').textContent(), '2 of 6 found');
-    await desktop.waitForTimeout(800);
-    const beforeJump = await pixels(canvas);
-    await desktop.keyboard.press('ArrowUp');
-    await different(desktop, beforeJump);
-    await desktop.waitForFunction(image =>
-      document.querySelector('[data-map-terrain]').toDataURL() === image, beforeJump, { timeout: 3000 });
-    await desktop.reload();
-    await canvas.scrollIntoViewIfNeeded();
+    // The balance sensor is high above the river. Traverse the brick staircase to reach it.
     const bounds = await canvas.boundingBox();
     const logicalSize = Number(await canvas.getAttribute('width'));
-    // Walk under the first raised platform and jump up through its packet.
-    await desktop.mouse.click(bounds.x + 292 * bounds.width / logicalSize, bounds.y + 149 * bounds.height / 202);
-    await desktop.waitForTimeout(1700);
+    await desktop.mouse.click(bounds.x + 225 * bounds.width / logicalSize, bounds.y + 151 * bounds.height / 202);
+    await desktop.waitForTimeout(1150);
     await desktop.keyboard.press('ArrowUp');
-    await desktop.getByText('1 of 6 packets', { exact: true }).waitFor({ timeout: 2500 });
+    await desktop.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+    await desktop.waitForTimeout(850);
+    for (let step = 0; step < 3; step++) {
+      await desktop.keyboard.press('ArrowUp');
+      await desktop.keyboard.down('ArrowRight');
+      await desktop.waitForTimeout(350);
+      await desktop.keyboard.up('ArrowRight');
+      await desktop.waitForTimeout(650);
+    }
+    await desktop.getByRole('status').filter({ hasText: 'Balance sensor' }).waitFor({ timeout: 2500 });
+    assert.equal(await desktop.locator('[data-map-selection]').isVisible(), false);
+    await desktop.keyboard.press('Enter');
+    assert.equal(await panel.locator('[data-map-destination]').textContent(), 'Kachka');
+    assert.equal(await desktop.locator('[data-map-discovered]').textContent(), '2 of 6 found');
     await desktop.close();
 
     const mobile = await browser.newPage({
@@ -120,6 +116,14 @@ async function start(page, url) {
     await mobilePanel.waitFor();
     assert.equal(await mobilePanel.locator('[data-map-destination]').textContent(), 'ITDR Home Lab', 'actual landmark art responds to touch');
 
+    await mobilePanel.getByRole('button', { name: 'Keep exploring' }).tap();
+    await scene.scrollIntoViewIfNeeded();
+    const walk = await scene.boundingBox();
+    await mobile.touchscreen.tap(walk.x + 143 * walk.width / Number(logicalWidth), walk.y + 172 * walk.height / 202);
+    await mobile.waitForTimeout(500);
+    await jump.tap();
+    await mobile.waitForFunction(() => Number(document.querySelector('[data-map-coins]').textContent.split(' ')[0]) > 0);
+
     for (const [name, route] of projects) {
       const link = mobile.getByRole('navigation', { name: 'Signal Trail project links' }).getByRole('link', { name, exact: true });
       const href = await link.getAttribute('href');
@@ -135,7 +139,7 @@ async function start(page, url) {
     assert.equal(await fallback.locator('[data-map-terrain]').isVisible(), false);
     const direct = fallback.getByRole('navigation', { name: 'Signal Trail project links' }).getByRole('link', { name: 'Kachka' });
     await Promise.all([fallback.waitForURL('**/work/kachka/'), direct.click()]);
-    console.log('PASS Signal Trail: animation, pause, reduced motion, character switching, movement, jump, discovery, touch controls, six project routes and no-JavaScript links');
+    console.log('PASS Signal Trail: animation, pause, reduced motion, character switching, movement, climbing, coins, discovery, touch controls, six project routes and no-JavaScript links');
   } finally {
     await browser.close();
     site.stop();

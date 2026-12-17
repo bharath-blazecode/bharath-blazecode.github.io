@@ -84,7 +84,7 @@ Sections fade up with CSS scroll-driven animation where the browser supports it 
 
 Signal Trail in Selected work is a side-scrolling pixel game with six project landmarks. Use the arrow keys or on-screen controls to walk and jump. Tap a landmark or press Enter nearby to inspect it. The case study opens when you choose Open project. The links under the game provide direct access, including without JavaScript.
 
-The camera follows the traveler across the signal district. The landmarks move independently, and jumps can collect optional packets above the platforms. Pause scenery stops ambient effects, and reduced-motion preferences also remove camera easing. The pixel ibis is based on Las Nubes’ Dr. Bin Chicken mascot. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
+The camera follows the traveler across the signal district. The landmarks move independently, and jumps carry you over river gaps and up the brick platforms to coins and elevated landmarks. A missed jump returns you to the last bank while keeping your collection. Pause scenery stops ambient effects, and reduced-motion preferences also remove camera easing. The pixel ibis is based on Las Nubes’ Dr. Bin Chicken mascot. [Kachka mascot source](https://github.com/bharath-blazecode/kachka/blob/21474368e99d9d604898c61a705e9944668fe87f/src/ui/Ibis.tsx#L41)
 
 The responder is a small pixel sprite that stands on the at-a-glance list. It plays a short loop and then stays still.
 

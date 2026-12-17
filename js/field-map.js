@@ -11,7 +11,7 @@
     // The project links remain available if the game cannot start.
   });
 
-  function start({ createScene, floor, height, worldWidth, platforms, packetLocations, stations }) {
+  function start({ createScene, floor, height, worldWidth, groundSections, platforms, coinLocations, stations }) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const links = [...root.querySelectorAll('[data-landmark]')];
     const choice = root.querySelector('[data-map-selection]');
@@ -20,7 +20,8 @@
     const status = root.querySelector('[data-map-nearby]');
     const progress = root.querySelector('[data-map-progress]');
     const discovered = root.querySelector('[data-map-discovered]');
-    const packetCount = root.querySelector('[data-map-packets]');
+    const coinCount = root.querySelector('[data-map-coins]');
+    const surfaces = [...platforms, ...groundSections];
     const stay = root.querySelector('[data-map-stay]');
     const open = root.querySelector('[data-map-continue]');
     const characters = [...root.querySelectorAll('[data-map-character]')];
@@ -30,8 +31,11 @@
     const found = new Set();
     const actions = { ArrowLeft: -1, ArrowRight: 1 };
     const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
-    const state = { x: 81, y: floor, camera: 0, facing: 1, pose: 0, clock: 0, nearby: -1, found, packets: new Set() };
+    const state = { x: 81, y: floor, camera: 0, facing: 1, pose: 0, clock: 0, nearby: -1, found, coins: new Set(), shadow: floor };
     let velocity = 0;
+    let airDirection = 0;
+    let airTravel = 0;
+    let checkpoint = groundSections[0];
     let stepDistance = 0;
     let grounded = true;
     let target = null;
@@ -44,6 +48,7 @@
     stations.forEach((station, index) => { station.name = links[index].dataset.name; });
     for (const control of root.querySelectorAll('[data-map-controls]')) control.hidden = false;
     progress.hidden = false;
+    coinCount.textContent = `0 of ${coinLocations.length} coins`;
 
     function setting(key, value) {
       try {
@@ -80,11 +85,11 @@
       if (Math.abs(end - state.camera) < .3) state.camera = end;
     }
 
-    function nearest(x, radius) {
+    function nearest(x, radius, matches) {
       let result = -1;
       for (const [index, station] of stations.entries()) {
         const distance = Math.abs(x - station.x);
-        if (distance <= radius) {
+        if (distance <= radius && matches(station)) {
           result = index;
           radius = distance;
         }
@@ -93,7 +98,7 @@
     }
 
     function updateProximity() {
-      const next = nearest(state.x, 48);
+      const next = nearest(state.x, 43, station => Math.abs(state.y - station.y) < 19);
       if (next === state.nearby) return;
       state.nearby = next;
       inspect.setAttribute('aria-disabled', String(next < 0));
@@ -122,10 +127,13 @@
     }
 
     function update(dt) {
-      const direction = [...held.values()].reduce((sum, value) => sum + value, 0);
+      const heldDirection = [...held.values()].reduce((sum, value) => sum + value, 0);
+      const direction = heldDirection || (airTravel > 0 ? airDirection : 0);
       const begin = state.x;
       if (direction) {
-        state.x = clamp(begin + Math.sign(direction) * 137 * dt, 14, worldWidth - 14);
+        const step = heldDirection ? 137 * dt : Math.min(137 * dt, airTravel);
+        state.x = clamp(begin + Math.sign(direction) * step, 14, worldWidth - 14);
+        if (!heldDirection) airTravel -= step;
       } else if (target) {
         const distance = target.x - begin;
         const forward = Math.sign(distance);
@@ -141,18 +149,32 @@
       const before = state.y;
       velocity += 452 * dt;
       state.y += velocity * dt;
-      const landing = platforms.find(platform => state.x >= platform.x && state.x <= platform.x + platform.width &&
-        before <= platform.y && state.y >= platform.y && velocity >= 0);
-      grounded = Boolean(landing) || state.y >= floor;
-      if (grounded) {
-        state.y = landing ? landing.y : floor;
+      const below = surfaces.filter(surface =>
+        state.x >= surface.x && state.x <= surface.x + surface.width && before <= surface.y);
+      const landing = velocity >= 0 && below.find(surface => state.y >= surface.y);
+      state.shadow = Math.min(...below.map(surface => surface.y), height + 10);
+      grounded = Boolean(landing);
+      if (landing) {
+        state.y = landing.y;
         velocity = 0;
+        airDirection = 0;
+        if (landing.y === floor) checkpoint = landing;
+      } else if (state.y > height + 18) {
+        // A missed jump returns to the latest bank and preserves discoveries.
+        state.x = checkpoint.x + 24;
+        state.y = floor;
+        velocity = 0;
+        grounded = true;
+        airDirection = 0;
+        target = null;
+        held.clear();
+        centerCamera(1);
       }
-      for (const [index, packet] of packetLocations.entries()) {
-        if (state.packets.has(index) || Math.abs(state.x - packet.x) >= 10 ||
-            Math.abs(state.y - 18 - packet.y) >= 11) continue;
-        state.packets.add(index);
-        packetCount.textContent = `${state.packets.size} of ${packetLocations.length} packets`;
+      for (const [index, coin] of coinLocations.entries()) {
+        if (state.coins.has(index) || Math.abs(state.x - coin.x) >= 11 ||
+            coin.y > state.y + 3 || coin.y < state.y - 34) continue;
+        state.coins.add(index);
+        coinCount.textContent = `${state.coins.size} of ${coinLocations.length} coins`;
       }
       const distance = state.x - begin;
       if (distance) state.facing = Math.sign(distance);
@@ -192,6 +214,7 @@
       if (held.has(input)) return;
       closeChoice(false);
       target = null;
+      airTravel = 0;
       held.set(input, direction);
       // A quick tap or key press should still advance at least one step.
       state.x = clamp(state.x + direction * 9, 14, worldWidth - 14);
@@ -200,11 +223,13 @@
       animate();
     }
 
-    function jump() {
+    function jump(direction = 0) {
       if (!grounded) return;
       closeChoice(false);
       grounded = false;
-      velocity = -210;
+      velocity = -223;
+      airDirection = direction;
+      airTravel = direction ? 66 : 0;
       animate();
     }
 
@@ -229,7 +254,9 @@
       animate();
     });
     inspect.addEventListener('click', () => discover(state.nearby, inspect));
-    root.querySelector('[data-map-jump]').addEventListener('click', jump);
+    root.querySelector('[data-map-jump]').addEventListener('click', event => {
+      jump(event.pointerType === 'touch' && !held.size ? state.facing : 0);
+    });
     stay.addEventListener('click', () => closeChoice(true));
 
     for (const button of root.querySelectorAll('[data-map-move]')) {
@@ -253,10 +280,26 @@
       const rect = canvas.getBoundingClientRect();
       const x = (event.clientX - rect.left) * state.width / rect.width + state.camera;
       const y = (event.clientY - rect.top) * height / rect.height;
-      const station = y >= floor - 75 && y <= floor + 9 ? nearest(x, 37) : -1;
-      closeChoice(false);
+      const station = nearest(x, 34, site => y >= site.y - 64 && y <= site.y + 5);
+      if (station >= 0) {
+        if (Math.abs(state.y - stations[station].y) < 19 && Math.abs(state.x - stations[station].x) < 53) {
+          discover(station, canvas);
+          return;
+        }
+        if (Math.abs(state.y - stations[station].y) >= 19) {
+          status.textContent = 'Jump up to the landmark to inspect it.';
+          return;
+        }
+      }
+      const surface = surfaces.find(item => item.y === state.y &&
+        state.x >= item.x && state.x <= item.x + item.width);
+      if (!surface) return;
       stopInputs();
-      target = { x: station < 0 ? clamp(x, 14, worldWidth - 14) : stations[station].x - 26, station };
+      closeChoice(false);
+      const destination = station < 0 ? x : stations[station].x - 24;
+      // Tap-to-walk stays on the current platform. Gaps require a jump.
+      const end = clamp(destination, surface.x + 14, surface.x + surface.width - 14);
+      target = { x: end, station: station >= 0 && Math.abs(end - stations[station].x) < 43 ? station : -1 };
       animate();
     });
 
